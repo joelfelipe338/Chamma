@@ -31,11 +31,11 @@ Dê dois cliques em `index.html`. Tudo funciona direto no navegador.
 
 1. Crie uma conta em pages.cloudflare.com.
 2. "Create a project" › "Direct upload" › arraste a pasta `Chamma` inteira.
-3. Em "Custom domains", adicione `www.chamma.site` e siga as instruções para apontar o domínio (no Registro.br, troque os servidores DNS pelos que a Cloudflare indicar).
+3. Em "Custom domains", adicione `chamma.site` e siga as instruções para apontar o domínio (no Registro.br, troque os servidores DNS pelos que a Cloudflare indicar).
 4. Netlify e GitHub Pages funcionam igual, se preferir.
 
 ## Depois de publicar (SEO)
 
-1. Cadastre o site no Google Search Console (search.google.com/search-console) e envie `https://www.chamma.site/sitemap.xml`.
+1. Cadastre o site no Google Search Console (search.google.com/search-console) e envie `https://chamma.site/sitemap.xml`.
 2. Crie o Perfil da Empresa no Google para a Chamma, com o link do site.
 3. Teste a velocidade em pagespeed.web.dev.

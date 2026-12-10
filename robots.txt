@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.chamma.site/sitemap.xml
+Sitemap: https://chamma.site/sitemap.xml
