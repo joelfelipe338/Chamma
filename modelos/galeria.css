@@ -189,3 +189,20 @@
 .gx-btn svg path,.gx-all svg path{fill:currentColor}
 .gx-all{top:16px;bottom:auto}
 .gx-cta__in::before{left:auto;right:-60px;bottom:auto;top:-90px}
+/* Avaliações */
+.gx-score{display:flex;align-items:center;gap:12px;margin:18px 0 22px}
+.gx-score>b{font:800 40px/1 var(--display);color:var(--a);letter-spacing:-.03em}
+.gx-score small{font-size:13px;color:#7a878a}
+.gx-revs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gx-rcard{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s,transform .3s}
+.gx-rcard:hover{border-color:var(--a2);transform:translateY(-3px)}
+.gx-rcard:first-child{grid-column:1/-1;background:var(--soft)}
+.gx-rcard blockquote{margin:0;font-size:16.5px;line-height:1.6;color:#34454a;flex:1}
+.gx-rcard:first-child blockquote{font:italic 500 21px/1.5 "Fraunces",Georgia,serif;color:var(--adeep)}
+.gx-rcard figcaption{display:flex;align-items:center;gap:10px}
+.gx-rcard i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--a2);color:var(--on2,#fff);font:800 16px var(--display);font-style:normal}
+.gx-rcard figcaption span{display:flex;flex-direction:column}
+.gx-rcard small{font-size:12.5px;color:#7a878a}
+.gx-sec .rv-note{text-align:left}
+@media (max-width:760px){.gx-revs{grid-template-columns:minmax(0,1fr)}}
+.gx-rev{display:block;text-decoration:none;color:inherit;transition:transform .3s}.gx-rev:hover{transform:translateY(-3px)}

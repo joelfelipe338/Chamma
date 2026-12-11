@@ -348,3 +348,50 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   }
 })();
+
+/* Carrossel de fotos dos quartos e visualização em tela cheia */
+(() => {
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const carros = $$('.rc'); if (!carros.length) return;
+  const go = (rc, k) => {
+    const imgs = $$('.rc__i', rc), n = imgs.length, i = ((k % n) + n) % n;
+    imgs.forEach((im, j) => { if (j === i && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('is-on', j === i); });
+    $$('.rc__dots i', rc).forEach((d, j) => d.classList.toggle('is-on', j === i));
+    const ct = rc.querySelector('.rc__count'); if (ct) ct.textContent = `${i + 1}/${n}`;
+    rc._i = i;
+  };
+  // Lightbox
+  const lb = document.createElement('div'); lb.className = 'rlb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Fotos do quarto');
+  lb.innerHTML = '<button type="button" class="rlb__x" aria-label="Fechar">×</button><img class="rlb__img" alt=""><div class="rlb__bar"><button type="button" class="rlb__nav" data-d="-1" aria-label="Foto anterior">‹</button><span><b></b> · <span class="rlb__c"></span></span><button type="button" class="rlb__nav" data-d="1" aria-label="Próxima foto">›</button></div><div class="rlb__thumbs"></div>';
+  document.body.appendChild(lb);
+  const L = { fotos: [], i: 0, nome: '' };
+  const show = (i) => {
+    const n = L.fotos.length; L.i = ((i % n) + n) % n;
+    lb.querySelector('.rlb__img').src = L.fotos[L.i]; lb.querySelector('.rlb__img').alt = `${L.nome}, foto ${L.i + 1}`;
+    lb.querySelector('.rlb__c').textContent = `${L.i + 1} de ${n}`;
+    $$('.rlb__thumbs img', lb).forEach((t, j) => t.classList.toggle('is-on', j === L.i));
+  };
+  const open = (rc) => {
+    L.fotos = rc.dataset.fotos.split(','); L.nome = rc.dataset.nome; lb.querySelector('.rlb__bar b').textContent = L.nome;
+    lb.querySelector('.rlb__thumbs').innerHTML = L.fotos.map((f, j) => `<img src="${f}" alt="" data-j="${j}">`).join('');
+    $$('.rlb__thumbs img', lb).forEach((t) => t.addEventListener('click', () => show(+t.dataset.j)));
+    show(rc._i || 0); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; lb.querySelector('.rlb__x').focus();
+  };
+  const close = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
+  lb.querySelector('.rlb__x').addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  $$('.rlb__nav', lb).forEach((b) => b.addEventListener('click', () => show(L.i + +b.dataset.d)));
+  document.addEventListener('keydown', (e) => { if (!lb.classList.contains('is-open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(L.i + 1); if (e.key === 'ArrowLeft') show(L.i - 1); });
+  let sx = 0; lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(L.i + (dx < 0 ? 1 : -1)); });
+  carros.forEach((rc) => {
+    rc._i = 0;
+    rc.querySelector('.rc__prev').addEventListener('click', (e) => { e.stopPropagation(); go(rc, rc._i - 1); });
+    rc.querySelector('.rc__next').addEventListener('click', (e) => { e.stopPropagation(); go(rc, rc._i + 1); });
+    rc.querySelector('.rc__zoom').addEventListener('click', (e) => { e.stopPropagation(); open(rc); });
+    rc.querySelector('.rc__track').addEventListener('click', () => open(rc));
+    let x0 = null;
+    rc.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    rc.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 35) go(rc, rc._i + (dx < 0 ? 1 : -1)); });
+  });
+})();
