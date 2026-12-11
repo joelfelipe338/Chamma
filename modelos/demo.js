@@ -27,6 +27,8 @@
     s.setProperty('--accent-deep', mix(a, '#17262b', 0.3));
     s.setProperty('--accent2', C2);
     s.setProperty('--accent2-ink', safe(C2));
+    s.setProperty('--on2', lum(C2) > 0.42 ? '#17262b' : '#ffffff');
+    s.setProperty('--on1', lum(C1) > 0.42 ? '#17262b' : '#ffffff');
   };
   // Amostras: escolhe até duas cores; a terceira substitui a mais antiga; não dá para ficar sem nenhuma
   const same = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
