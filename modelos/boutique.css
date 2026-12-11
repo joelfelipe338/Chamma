@@ -180,7 +180,6 @@
   .bx-mbar{display:block;position:fixed;left:12px;right:84px;bottom:14px;z-index:50;transform:translateY(140%);transition:transform .4s}
   .bx-mbar.is-on{transform:none}
   .bx-mbar .bx-btn{box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  .t-bx .dswitch{bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.js .bx-clip.rv::after{display:none}.js .bx-clip.rv .ph-img{transform:none}.bx-name,.bx-hero__a .ph-img,.bx-hero__scroll::before{animation:none}}
 .bx-hero__a{height:100%}

@@ -183,7 +183,6 @@
   .gx-mbar div{display:flex;align-items:baseline;gap:4px;font-size:12px;color:#7a878a}
   .gx-mbar b{font:800 20px var(--display);color:var(--a)}
   .gx-mbar .btn{min-height:44px;padding:0 18px;font-size:15px}
-  .t-gx .dswitch{bottom:84px}
 }
 @media (prefers-reduced-motion:reduce){.gx-strip__row{transform:none!important}.gx-title h1::after{animation:none;transform:none}}
 .gx-btn svg path,.gx-all svg path{fill:currentColor}
