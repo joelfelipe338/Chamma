@@ -194,7 +194,7 @@
 
   // Nome: efeito letra a letra nos títulos com .pn-fx
   const renderName = (el, txt) => {
-    if (!el.classList.contains('pn-fx') || !el.closest('.t-galeria')) { el.textContent = txt; return; }
+    if (!el.classList.contains('pn-fx') || !el.closest('.t-galeria, .t-gx')) { el.textContent = txt; return; }
     let i = 0;
     const words = txt.split(' ').map((w) => `<span class="w">${[...w].map((c) => `<span class="ch" style="--i:${i++}">${c.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]))}</span>`).join('')}</span>`);
     el.innerHTML = `<span class="pn-in">${words.join(' ')}</span>`;

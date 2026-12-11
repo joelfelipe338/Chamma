@@ -211,3 +211,4 @@
   .t-vx .dswitch{bottom:80px}
 }
 @media (prefers-reduced-motion:reduce){.vx-marquee>div,.vx-hero__img .ph-img,.vx-scroll span{animation:none}.js .vx-clip.rv{clip-path:none}}
+.vx-btn svg path{fill:currentColor}

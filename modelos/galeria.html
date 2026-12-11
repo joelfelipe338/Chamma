@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="t-galeria">
+<html lang="pt-BR" class="t-gx">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,12 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../modelos/demo.css">
+<link rel="stylesheet" href="../modelos/galeria.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="has-demo" data-modelo="Galeria" data-c1="#1d5f7a" data-c2="#e2725b" style="font-family:'DM Sans',system-ui,sans-serif">
+<body class="has-demo" data-modelo="Galeria" data-c1="#1d5f7a" data-c2="#e2725b">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3d4"/><stop offset="1" stop-color="#e8f3ef"/></linearGradient>
 <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f4b"/><stop offset=".55" stop-color="#4a7b80"/><stop offset=".85" stop-color="#e3a56e"/><stop offset="1" stop-color="#f4cd93"/></linearGradient>
@@ -67,47 +68,92 @@
   </div>
 </div>
 <nav class="dswitch" aria-label="Ver outro modelo"><span>Modelo</span><a href="vitrine.html">Vitrine</a><a href="galeria.html" class="is-on" aria-current="page">Galeria</a><a href="boutique.html">Boutique</a></nav>
-<header class="g-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="g-nav__name pn">Pousada Brisa Serena</span><nav aria-label="Seções"><a href="#fotos">Fotos</a><a href="#quartos">Quartos</a><a href="#comodidades">Comodidades</a></nav><a class="btn btn--acc" href="#reservar">Reservar</a></div></header>
-<main class="wrap">
-  <div class="g-head g-head--center">
-    <h1 class="pn pn-fx up">Pousada Brisa Serena</h1>
-    <div class="g-tags up up2"><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg>Litoral do RN</span><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg>200 m da praia</span><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg>Café incluso</span></div>
-    <p class="up up2">Piscina, jardim tropical e café da manhã caprichado, pertinho da praia.</p>
+<header class="gx-nav" id="gxNav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="gx-nav__name pn">Pousada Brisa Serena</span><nav aria-label="Seções"><a href="#fotos">Fotos</a><a href="#quartos">Quartos</a><a href="#comodidades">Comodidades</a><a href="#local">Localização</a></nav><a class="btn gx-btn gx-nav__cta" href="#reservar">Reservar</a></div></header>
+<main>
+<section class="gx-top"><div class="wrap">
+  <div class="gx-title">
+    <p class="gx-eyebrow up"><span></span>Pousada · Litoral do Rio Grande do Norte</p>
+    <h1 class="pn pn-fx">Pousada Brisa Serena</h1>
+    <div class="gx-tags up up2"><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg>Litoral do RN</span><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg>200 m da praia</span><span><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg>Café incluso</span></div>
+    <p class="gx-lead up up2">Piscina, jardim tropical e café da manhã caprichado, pertinho da praia.</p>
   </div>
-  <div class="g-mosaic up up3" id="fotos"><button type="button" class="g-tile g-tile--big" data-cap="A praia" aria-label="Ampliar foto: A praia"><img class="ph-img " src="fotos/praia-calcadao.webp" alt="A praia" decoding="async"><span>A praia</span></button><button type="button" class="g-tile " data-cap="Piscina" aria-label="Ampliar foto: Piscina"><img class="ph-img " src="fotos/piscina.webp" alt="Piscina" decoding="async"><span>Piscina</span></button><button type="button" class="g-tile " data-cap="Quarto" aria-label="Ampliar foto: Quarto"><img class="ph-img " src="fotos/quarto-claro.webp" alt="Quarto" decoding="async"><span>Quarto</span></button><button type="button" class="g-tile g-tile--hide" data-cap="Café da manhã" aria-label="Ampliar foto: Café da manhã"><img class="ph-img " src="fotos/cafe.webp" alt="Café da manhã" loading="lazy" decoding="async"><span>Café da manhã</span></button><button type="button" class="g-tile g-tile--hide" data-cap="Varanda com rede" aria-label="Ampliar foto: Varanda com rede"><img class="ph-img " src="fotos/varanda-rede.webp" alt="Varanda com rede" loading="lazy" decoding="async"><span>Varanda com rede</span></button></div>
-  <p class="g-note">Fotos ilustrativas. No seu site entram as fotos da sua pousada.</p>
+  <div class="gx-mosaic up up3" id="fotos"><button type="button" class="g-tile gx-t0" data-cap="A praia" aria-label="Ampliar foto: A praia"><img class="ph-img " src="fotos/praia-calcadao.webp" alt="A praia" decoding="async"><span>A praia</span></button><button type="button" class="g-tile gx-t1" data-cap="Piscina" aria-label="Ampliar foto: Piscina"><img class="ph-img " src="fotos/piscina.webp" alt="Piscina" decoding="async"><span>Piscina</span></button><button type="button" class="g-tile gx-t2" data-cap="Quarto" aria-label="Ampliar foto: Quarto"><img class="ph-img " src="fotos/quarto-claro.webp" alt="Quarto" decoding="async"><span>Quarto</span></button><button type="button" class="g-tile gx-t3" data-cap="Café da manhã" aria-label="Ampliar foto: Café da manhã"><img class="ph-img " src="fotos/cafe.webp" alt="Café da manhã" loading="lazy" decoding="async"><span>Café da manhã</span></button><button type="button" class="g-tile gx-t4" data-cap="Varanda com rede" aria-label="Ampliar foto: Varanda com rede"><img class="ph-img " src="fotos/varanda-rede.webp" alt="Varanda com rede" loading="lazy" decoding="async"><span>Varanda com rede</span></button><button type="button" class="gx-all" data-open-gallery><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Ver todas as fotos</span></button></div>
+  <div class="gx-dots" aria-hidden="true"></div>
+  <p class="gx-note">Fotos ilustrativas. No seu site entram as fotos da sua pousada.</p>
+</div></section>
 
-  <div class="g-main">
-    <div>
-      <h2 class="rv" id="comodidades">Sobre a pousada</h2>
-      <p class="g-intro rv">Uma pousada aconchegante, com atendimento de quem mora no lugar e indica os melhores passeios, restaurantes e praias da região.</p>
-      <div class="g-amen rv"><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 13a17 17 0 0 1 24 0M9 18a11 11 0 0 1 16 0M13 23a5 5 0 0 1 8 0"/><circle cx="17" cy="27" r="1.5"/></svg><span>Wi-Fi grátis</span></div><div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="7" width="26" height="10" rx="2"/><path d="M10 22q2 3 0 6M17 22q2 3 0 6M24 22q2 3 0 6"/></svg><span>Ar-condicionado</span></div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg><span>Café da manhã</span></div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22q3-3 6 0t6 0 6 0 6 0M4 28q3-3 6 0t6 0 6 0 6 0M10 20V6a3 3 0 0 1 6 0M20 20V6a3 3 0 0 1 6 0M10 12h10"/></svg><span>Piscina</span></div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 22v-5l3-7h18l3 7v5zM5 22v4M29 22v4"/><circle cx="10" cy="22" r="2"/><circle cx="24" cy="22" r="2"/></svg><span>Estacionamento</span></div><div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M17 10v7l5 3"/></svg><span>Recepção 24 horas</span></div></div>
-      <h2 class="rv" id="quartos">Quartos</h2>
-      <div class="g-rooms"><article class="g-room rv"><div class="g-room__img"><img class="ph-img " src="fotos/quarto-duplo.webp" alt="Quarto Duplo" loading="lazy" decoding="async"></div><div class="g-room__b"><div class="g-room__top"><h3>Quarto Duplo</h3><b class="g-room__price">R$ 220<small>/noite</small></b></div><p>Até 2 pessoas · Ar-condicionado · Frigobar</p><p class="g-room__desc">Cama de casal, roupa de cama branquinha e luz suave para descansar depois da praia.</p><div class="g-room__row"><a class="btn btn--acc" href="#reservar" data-room="Quarto Duplo">Escolher este quarto</a></div></div></article><article class="g-room rv"><div class="g-room__img"><img class="ph-img " src="fotos/quarto-varanda.webp" alt="Duplo com Varanda" loading="lazy" decoding="async"></div><div class="g-room__b"><div class="g-room__top"><h3>Duplo com Varanda</h3><b class="g-room__price">R$ 260<small>/noite</small></b></div><p>Até 2 pessoas · Varanda com rede · Ar-condicionado</p><p class="g-room__desc">A varanda com rede é o lugar certo para o fim de tarde.</p><div class="g-room__row"><a class="btn btn--acc" href="#reservar" data-room="Duplo com Varanda">Escolher este quarto</a></div></div></article><article class="g-room rv"><div class="g-room__img"><img class="ph-img " src="fotos/quarto-familia.webp" alt="Quarto Família" loading="lazy" decoding="async"></div><div class="g-room__b"><div class="g-room__top"><h3>Quarto Família</h3><b class="g-room__price">R$ 340<small>/noite</small></b></div><p>Até 4 pessoas · Cama de casal + solteiro · Ar-condicionado</p><p class="g-room__desc">Espaço para a família toda, com conforto e silêncio.</p><div class="g-room__row"><a class="btn btn--acc" href="#reservar" data-room="Quarto Família">Escolher este quarto</a></div></div></article></div>
-    </div>
-    <aside class="g-aside">
-      <form class="g-side bk" id="reservar" aria-label="Pedir reserva">
-        <h2>Pedir reserva</h2>
+<section class="gx-main"><div class="wrap gx-main__in">
+  <div class="gx-content">
+    <section class="gx-sec" id="sobre">
+      <p class="gx-kicker rv">A pousada</p>
+      <h2 class="rv">Uma casa com <mark>alma de praia</mark></h2>
+      <p class="gx-p rv">Uma pousada aconchegante, com atendimento de quem mora no lugar e conhece cada canto da região.</p><p class="gx-p rv">Quartos claros, piscina no meio do jardim e um café da manhã que vale acordar cedo. Daqui, a praia fica a uma caminhada curta.</p>
+    </section>
+    <section class="gx-sec" id="comodidades">
+      <p class="gx-kicker rv">Comodidades</p>
+      <h2 class="rv">Tudo o que você <mark>precisa</mark></h2>
+      <div class="gx-amens"><div class="gx-amen rv" style="--d:0ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 13a17 17 0 0 1 24 0M9 18a11 11 0 0 1 16 0M13 23a5 5 0 0 1 8 0"/><circle cx="17" cy="27" r="1.5"/></svg></i><span>Wi-Fi grátis</span></div><div class="gx-amen rv" style="--d:60ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="7" width="26" height="10" rx="2"/><path d="M10 22q2 3 0 6M17 22q2 3 0 6M24 22q2 3 0 6"/></svg></i><span>Ar-condicionado</span></div><div class="gx-amen rv" style="--d:120ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg></i><span>Café da manhã</span></div><div class="gx-amen rv" style="--d:180ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22q3-3 6 0t6 0 6 0 6 0M4 28q3-3 6 0t6 0 6 0 6 0M10 20V6a3 3 0 0 1 6 0M20 20V6a3 3 0 0 1 6 0M10 12h10"/></svg></i><span>Piscina</span></div><div class="gx-amen rv" style="--d:240ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 22v-5l3-7h18l3 7v5zM5 22v4M29 22v4"/><circle cx="10" cy="22" r="2"/><circle cx="24" cy="22" r="2"/></svg></i><span>Estacionamento</span></div><div class="gx-amen rv" style="--d:300ms"><i><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M17 10v7l5 3"/></svg></i><span>Recepção 24 horas</span></div></div>
+    </section>
+    <section class="gx-sec" id="quartos">
+      <p class="gx-kicker rv">Quartos</p>
+      <h2 class="rv">Escolha onde <mark>descansar</mark></h2>
+      <div class="g-rooms gx-rooms"><article class="gx-room rv"><div class="gx-room__img"><img class="ph-img " src="fotos/quarto-duplo.webp" alt="Quarto Duplo" loading="lazy" decoding="async"><span class="gx-room__n">01</span></div><div class="gx-room__b"><div class="gx-room__top"><h3>Quarto Duplo</h3><p class="gx-price"><small>a partir de</small><b>R$ 220</b><small>/noite</small></p></div><p>Cama de casal, roupa de cama branquinha e luz suave para descansar depois da praia.</p><ul><li>Até 2 pessoas</li><li>Ar-condicionado</li><li>Frigobar</li></ul><a class="btn gx-btn" href="#reservar" data-room="Quarto Duplo">Escolher este quarto</a></div></article><article class="gx-room rv"><div class="gx-room__img"><img class="ph-img " src="fotos/quarto-varanda.webp" alt="Duplo com Varanda" loading="lazy" decoding="async"><span class="gx-room__n">02</span></div><div class="gx-room__b"><div class="gx-room__top"><h3>Duplo com Varanda</h3><p class="gx-price"><small>a partir de</small><b>R$ 260</b><small>/noite</small></p></div><p>A varanda com rede é o lugar certo para o fim de tarde.</p><ul><li>Até 2 pessoas</li><li>Varanda com rede</li><li>Ar-condicionado</li></ul><a class="btn gx-btn" href="#reservar" data-room="Duplo com Varanda">Escolher este quarto</a></div></article><article class="gx-room rv"><div class="gx-room__img"><img class="ph-img " src="fotos/quarto-familia.webp" alt="Quarto Família" loading="lazy" decoding="async"><span class="gx-room__n">03</span></div><div class="gx-room__b"><div class="gx-room__top"><h3>Quarto Família</h3><p class="gx-price"><small>a partir de</small><b>R$ 340</b><small>/noite</small></p></div><p>Espaço para a família toda, com conforto e silêncio.</p><ul><li>Até 4 pessoas</li><li>Cama de casal + solteiro</li><li>Ar-condicionado</li></ul><a class="btn gx-btn" href="#reservar" data-room="Quarto Família">Escolher este quarto</a></div></article></div>
+    </section>
+  </div>
+  <aside class="gx-aside" id="reservar">
+    <form class="gx-book bk" aria-label="Pedir reserva">
+      <div class="gx-book__head"><small>a partir de</small><b>R$ 220</b><small>/noite</small></div>
+      <div class="gx-book__body">
         <div class="row2"><label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
 <label class="f-date">Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
 <label class="f-pax">Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
 </div>
         <label class="f-room">Quarto<select name="room"><option data-price="220">Quarto Duplo</option><option data-price="260">Duplo com Varanda</option><option data-price="340">Quarto Família</option></select></label>
         <div class="bk__est"><span></span></div>
-        <a class="btn btn--wa bk__go" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
-        <p class="bk__note">A pousada confirma a disponibilidade na conversa.</p>
-      </form>
-      <div class="g-reviews rv"><h3>Avaliações no Google</h3><div class="g-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><p>Aqui entram as avaliações reais dos seus hóspedes no Google, com a nota da pousada.</p></div>
-    </aside>
+        <a class="btn gx-btn bk__go" href="#" rel="noopener"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg><span>Pedir reserva</span></a>
+        <p class="bk__note">Sem intermediários: a pousada confirma no WhatsApp.</p>
+      </div>
+    </form>
+    <div class="gx-rev"><div class="gx-rev__stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></div><b>Avaliações no Google</b><p>Aqui entram as avaliações reais dos seus hóspedes no Google, com a nota da pousada.</p></div>
+  </aside>
+</div></section>
+
+<section class="gx-strip" aria-hidden="true"><div class="gx-strip__row" data-drift><div class="gx-strip__i"><img class="ph-img " src="fotos/piscina.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/cafe.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/varanda-rede.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/quarto-claro.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/flores.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/jardim-rede.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/praia-calcadao.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/por-do-sol.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/piscina.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/cafe.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/varanda-rede.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/quarto-claro.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/flores.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/jardim-rede.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/praia-calcadao.webp" alt="" loading="lazy" decoding="async"></div><div class="gx-strip__i"><img class="ph-img " src="fotos/por-do-sol.webp" alt="" loading="lazy" decoding="async"></div></div></section>
+
+<section class="gx-sec gx-exps"><div class="wrap">
+  <div class="gx-head"><div><p class="gx-kicker rv">Por perto</p><h2 class="rv">O que fazer <em>por perto</em></h2></div><p class="rv">Dicas da casa para aproveitar cada dia da sua viagem.</p></div>
+  <div class="gx-exps__grid"><article class="gx-exp gx-e0 rv" style="--d:0ms"><img class="ph-img " src="fotos/praia-calcadao.webp" alt="A praia a poucos passos" loading="lazy" decoding="async"><div><small>Manhã</small><h3>A praia a poucos passos</h3></div></article><article class="gx-exp gx-e1 rv" style="--d:80ms"><img class="ph-img " src="fotos/praia-duna.webp" alt="Dunas e passeios de buggy" loading="lazy" decoding="async"><div><small>Aventura</small><h3>Dunas e passeios de buggy</h3></div></article><article class="gx-exp gx-e2 rv" style="--d:160ms"><img class="ph-img " src="fotos/por-do-sol.webp" alt="O pôr do sol mais bonito" loading="lazy" decoding="async"><div><small>Fim de tarde</small><h3>O pôr do sol mais bonito</h3></div></article><article class="gx-exp gx-e3 rv" style="--d:240ms"><img class="ph-img " src="fotos/flores.webp" alt="Trilhas e natureza" loading="lazy" decoding="async"><div><small>Tarde</small><h3>Trilhas e natureza</h3></div></article></div>
+</div></section>
+
+<section class="gx-sec gx-loc" id="local"><div class="wrap gx-loc__in">
+  <div class="gx-map rv"><svg class="scene" role="img" aria-label="Mapa com a localização"><use href="#s-mapa" width="100%" height="100%"/></svg></div>
+  <div>
+    <p class="gx-kicker rv">Localização</p>
+    <h2 class="rv">Onde a <mark>gente fica</mark></h2>
+    <p class="gx-p rv">Rua da Praia, 100 · Cidade/RN</p>
+    <ul class="rv"><li><span>Praia</span><b>200 m</b></li><li><span>Centro e restaurantes</span><b>800 m</b></li><li><span>Aeroporto</span><b>30 km</b></li></ul>
   </div>
+</div></section>
+
+<section class="gx-sec gx-faq"><div class="wrap gx-faq__in">
+  <div><p class="gx-kicker rv">Dúvidas</p><h2 class="rv">Antes de <mark>reservar</mark></h2></div>
+  <div><details class="rv"><summary>Qual o horário de check-in e check-out?</summary><p>Check-in a partir das 14h e check-out até as 12h. Precisa de outro horário? É só avisar no WhatsApp.</p></details><details class="rv"><summary>O café da manhã está incluso?</summary><p>Sim, servido todos os dias com frutas da estação, tapioca, bolos e sucos.</p></details><details class="rv"><summary>Tem estacionamento?</summary><p>Sim, gratuito para hóspedes, sujeito à disponibilidade.</p></details><details class="rv"><summary>Como faço para reservar?</summary><p>Escolha as datas e o quarto aqui no site e envie o pedido pelo WhatsApp. A pousada confirma a disponibilidade e o valor na conversa.</p></details></div>
+</div></section>
+
+<section class="gx-cta"><div class="wrap gx-cta__in rv">
+  <h2>Sua próxima viagem começa com uma mensagem</h2>
+  <a class="btn gx-btn gx-btn--light" href="#reservar"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg><span>Ver datas e preços</span></a>
+</div></section>
 </main>
-<div class="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="lb__close" aria-label="Fechar">×</button><div class="lb__box"></div><p class="lb__cap"></p></div>
-<footer class="ft"><div class="wrap ft__in">
-  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Pousada Brisa Serena</span></span>
+<footer class="gx-foot"><div class="wrap gx-foot__in">
+  <div class="gx-foot__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Pousada Brisa Serena</span></div>
   <span>Rua da Praia, 100 · Cidade/RN</span>
-  <span class="ft__note">Pousada fictícia, criada para demonstração. Site feito pela <a href="../index.html">Chamma</a>.</span>
+  <p class="gx-foot__note">Pousada fictícia, criada para demonstração. Site feito pela <a href="../index.html">Chamma</a>.</p>
 </div></footer>
+<div class="gx-mbar"><div><small>a partir de</small><b>R$ 220</b><small>/noite</small></div><a href="#reservar" class="btn gx-btn">Reservar</a></div>
 <a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20modelo%20Galeria%20da%20Chamma." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="lb__close" aria-label="Fechar">×</button><div class="lb__box"></div><p class="lb__cap"></p></div>
 <script src="../modelos/demo.js" defer></script>
+<script src="../modelos/galeria.js" defer></script>
 </body>
 </html>
