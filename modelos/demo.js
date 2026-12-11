@@ -148,8 +148,8 @@
   const mCal = makeCal($('.bkc__cal', card));
 
   // Contador de hóspedes (usado no modal e nos formulários)
-  const guestHTML = `<div class="gs"><span><b>Adultos</b><small>13 anos ou mais</small></span><div><button type="button" data-g="ad" data-d="-1" aria-label="Menos adultos">−</button><output data-v="ad"></output><button type="button" data-g="ad" data-d="1" aria-label="Mais adultos">+</button></div></div>
-    <div class="gs"><span><b>Crianças</b><small>até 12 anos</small></span><div><button type="button" data-g="cr" data-d="-1" aria-label="Menos crianças">−</button><output data-v="cr"></output><button type="button" data-g="cr" data-d="1" aria-label="Mais crianças">+</button></div></div>`;
+  const guestHTML = `<div class="gs"><span><b>Adultos</b></span><div><button type="button" data-g="ad" data-d="-1" aria-label="Menos adultos">−</button><output data-v="ad"></output><button type="button" data-g="ad" data-d="1" aria-label="Mais adultos">+</button></div></div>
+    <div class="gs"><span><b>Crianças</b></span><div><button type="button" data-g="cr" data-d="-1" aria-label="Menos crianças">−</button><output data-v="cr"></output><button type="button" data-g="cr" data-d="1" aria-label="Mais crianças">+</button></div></div>`;
   const wireGuests = (root) => {
     root.insertAdjacentHTML('afterbegin', guestHTML);
     $$('[data-g]', root).forEach((b) => b.addEventListener('click', (e) => {
