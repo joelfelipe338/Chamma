@@ -102,6 +102,54 @@
     els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + 's'; io.observe(el); });
   } else els.forEach((el) => el.classList.add('in'));
 
+  // Seletor de modelos (Vitrine/Galeria/Boutique): aparece no topo e no fim da página.
+  // No computador também volta quando a pessoa rola para cima; no celular fica escondido
+  // no meio da página para não disputar espaço com a barra "Reservar" e o WhatsApp.
+  const dsw = $('.dswitch');
+  if (dsw) {
+    const mob = matchMedia('(max-width:760px)');
+    let lastY = scrollY, up = false, tk = false;
+    const upd = () => {
+      const y = scrollY, h = innerHeight, fim = document.documentElement.scrollHeight - y - h < 120;
+      if (Math.abs(y - lastY) > 6) { up = y < lastY; lastY = y; }
+      const show = y < h * 0.3 || fim || (!mob.matches && up) || dsw.contains(document.activeElement);
+      dsw.classList.toggle('is-hidden', !show);
+      tk = false;
+    };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd);
+    dsw.addEventListener('focusin', upd);
+    upd();
+  }
+
+  // Menu de seções no celular: o menu do topo some em telas estreitas, então um botão
+  // abre a mesma lista de links num painel abaixo do cabeçalho.
+  const secNav = $('header nav[aria-label="Seções"]');
+  const hdrIn = secNav && secNav.parentElement;
+  if (secNav && hdrIn) {
+    const hdr = secNav.closest('header');
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dmenu-btn';
+    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'dmenu'); btn.setAttribute('aria-label', 'Abrir menu');
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    hdrIn.appendChild(btn);
+    const pnl = document.createElement('nav');
+    pnl.className = 'dmenu'; pnl.id = 'dmenu'; pnl.hidden = true; pnl.setAttribute('aria-label', 'Seções');
+    pnl.innerHTML = $$('a', secNav).map((a) => `<a href="${a.getAttribute('href')}">${a.textContent}</a>`).join('');
+    document.body.appendChild(pnl);
+    const setM = (o) => {
+      if (o) pnl.style.top = Math.round(hdr.getBoundingClientRect().bottom + 8) + 'px';
+      pnl.hidden = !o; btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Fechar menu' : 'Abrir menu');
+      hdr.classList.toggle('menu-open', o);
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setM(pnl.hidden); });
+    pnl.addEventListener('click', (e) => { if (e.target.closest('a')) setM(false); });
+    document.addEventListener('click', (e) => { if (!pnl.hidden && !pnl.contains(e.target)) setM(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pnl.hidden) { setM(false); btn.focus(); } });
+    addEventListener('resize', () => { if (!pnl.hidden && getComputedStyle(btn).display === 'none') setM(false); });
+    addEventListener('scroll', () => { if (!pnl.hidden) pnl.style.top = Math.round(hdr.getBoundingClientRect().bottom + 8) + 'px'; }, { passive: true });
+  }
+
   // ===== Reserva =====
   // Dois caminhos com o mesmo estado: o formulário da página (datas num calendário pequeno,
   // hóspedes e quarto ali mesmo) e o modal completo, aberto pelos botões "Reservar".

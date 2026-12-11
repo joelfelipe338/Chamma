@@ -193,6 +193,8 @@
   .vx-hero__tint{background:linear-gradient(0deg,color-mix(in srgb,var(--tint) 92%,transparent) 0%,color-mix(in srgb,var(--adeep) 40%,transparent) 55%,color-mix(in srgb,var(--tint) 35%,transparent) 100%)}
   .vx-hero h1{font-size:clamp(46px,13vw,64px)}
   .vx-hero__lead{font-size:17px}
+  /* "Bem-vindos à" legível sobre a foto: sombra escura atrás das letras finas */
+  .vx-hero .vx-script{font-size:42px;text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 10px rgba(0,0,0,.55),0 0 28px rgba(0,0,0,.45)}
   .vx-scroll{display:none}
   .vx-bookwrap{margin-top:-70px}
   .vx-bar{padding:18px 16px 14px;border-radius:20px}
@@ -208,7 +210,6 @@
   .vx-mbar{display:flex;position:fixed;left:12px;right:84px;bottom:14px;z-index:50;transform:translateY(140%);transition:transform .4s}
   .vx-mbar.is-on{transform:none}
   .vx-mbar__book{flex:1;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;background:var(--a2);color:var(--on2,#fff);font-weight:700;text-decoration:none;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-  .t-vx .dswitch{bottom:80px}
 }
 @media (prefers-reduced-motion:reduce){.vx-marquee>div,.vx-hero__img .ph-img,.vx-scroll span{animation:none}.js .vx-clip.rv::after{display:none}}
 .vx-btn svg path{fill:currentColor}
