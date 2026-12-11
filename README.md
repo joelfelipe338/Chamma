@@ -19,7 +19,7 @@ modelos/          páginas de demonstração dos modelos (vitrine, galeria, bout
 
 ## Antes de publicar
 
-1. **WhatsApp:** em `index.html` e nas páginas de `modelos/` (e na constante `WHATSAPP` de `modelos/demo.js`), troque todas as ocorrências de `5584900000000` pelo seu número (55 + DDD + número, só dígitos). Troque também `(84) 90000-0000` no rodapé e `+55 84 90000-0000` no bloco de dados estruturados (perto do topo do arquivo).
+1. **WhatsApp:** em `index.html` e nas páginas de `modelos/` (e na constante `WHATSAPP` de `modelos/demo.js`), o número é `5584999183580` (55 + DDD + número, só dígitos), mostrado como `(84) 99918-3580` no rodapé e `+55 84 99918-3580` nos dados estruturados. Para trocar, substitua essas três formas em todos os arquivos.
 2. **E-mail:** confirme se `chamma-site@gmail.com` existe. Se não, troque pelo seu.
 3. **Logo nova:** se gerar outro ícone, substitua os arquivos em `img/` mantendo os mesmos nomes e tamanhos (16, 32, 180, 192, 512 px, `logo.webp`/`logo.png` com 240 px) e também `favicon.ico`.
 

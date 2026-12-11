@@ -1,8 +1,8 @@
 // Chamma: interações das páginas de demonstração
 (() => {
   // Número que recebe as mensagens das demonstrações (o mesmo da Chamma).
-  // TROQUE pelo seu: 55 + DDD + número, só dígitos.
-  const WHATSAPP = '5584900000000';
+  // 55 + DDD + número, só dígitos.
+  const WHATSAPP = '5584999183580';
   const MODELO = document.body.dataset.modelo || 'Modelo';
   let NOME = '';
   const $ = (s, r = document) => r.querySelector(s);
