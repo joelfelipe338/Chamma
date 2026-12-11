@@ -53,11 +53,14 @@
     els.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.08 + 's'; io.observe(el); });
   } else els.forEach((el) => el.classList.add('in'));
 
-  // Cartão de reserva: calendário, hóspedes, quarto e valor; envia pelo WhatsApp
-  const PRECOS = { 'Quarto Vista Mar': 320, 'Quarto Jardim': 260, 'Quarto Família': 420, 'Suíte Mar': 480, 'Suíte Jardim': 390, 'Suíte Varanda': 430 };
+  // ===== Reserva =====
+  // Dois caminhos com o mesmo estado: o formulário da página (datas num calendário pequeno,
+  // hóspedes e quarto ali mesmo) e o modal completo, aberto pelos botões "Reservar".
+  const PRECOS = {}, FOTOS = {};
   $$('select[name=room] option[data-price]').forEach((o) => { PRECOS[o.value] = +o.dataset.price; });
+  $$('.rc[data-nome]').forEach((r) => { FOTOS[r.dataset.nome] = r.dataset.fotos.split(',')[0]; });
   const ROOMS = [...new Set($$('select[name=room] option').map((o) => o.value))];
-  if (!ROOMS.length) ROOMS.push('Quarto Vista Mar');
+  if (!ROOMS.length) ROOMS.push('Quarto Duplo');
   const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const day0 = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
@@ -65,120 +68,223 @@
   const fmt = (d) => d ? `${DIAS[d.getDay()]}, ${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}` : 'Escolher';
   const dm = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
   const money = (n) => 'R$ ' + n.toLocaleString('pt-BR');
-  const bk = { ci: null, co: null, ad: 2, cr: 0, room: ROOMS[0], view: new Date(hoje.getFullYear(), hoje.getMonth(), 1), step: 'ci' };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const bk = { ci: null, co: null, ad: 2, cr: 0, room: ROOMS[0], picked: false, step: 'ci' };
   const noites = () => bk.ci && bk.co ? Math.round((bk.co - bk.ci) / 864e5) : 0;
+  const preco = () => PRECOS[bk.room] || 300;
+  const hospTxt = () => `${bk.ad} ${bk.ad > 1 ? 'adultos' : 'adulto'}${bk.cr ? `, ${bk.cr} ${bk.cr > 1 ? 'crianças' : 'criança'}` : ''}`;
+  const waLink = () => {
+    const n = noites();
+    const msg = (PROTO ? `Olá! Vi o protótipo do site da ${B.nome || 'pousada'} no modelo ${MODELO}.\n` : `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n`) +
+      `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hospTxt()}\n• Valor estimado: ${money(n * preco())}\n` +
+      `Quero um site assim para a minha pousada.`;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  };
 
+  // Calendário reutilizável (o mesmo desenho no modal e no seletor de datas)
+  const calHTML = `<div class="cal__mh"><button type="button" class="cal__p" aria-label="Mês anterior">‹</button><b class="cal__m"></b><button type="button" class="cal__n" aria-label="Próximo mês">›</button></div>
+    <div class="cal__wd"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="cal__days"></div>`;
+  const cals = [];
+  const makeCal = (root) => {
+    root.classList.add('cal'); root.innerHTML = calHTML;
+    const c = { root, view: new Date(hoje.getFullYear(), hoje.getMonth(), 1) };
+    c.draw = () => {
+      const y = c.view.getFullYear(), m = c.view.getMonth();
+      $('.cal__m', root).textContent = `${MESES[m]} ${y}`;
+      $('.cal__p', root).disabled = y === hoje.getFullYear() && m === hoje.getMonth();
+      const first = new Date(y, m, 1).getDay(), total = new Date(y, m + 1, 0).getDate();
+      let h = '<span></span>'.repeat(first);
+      for (let d = 1; d <= total; d++) {
+        const dt = new Date(y, m, d), t = +dt, cls = [];
+        if (dt < hoje) cls.push('is-past');
+        if (bk.ci && t === +bk.ci) cls.push('is-start');
+        if (bk.co && t === +bk.co) cls.push('is-end');
+        if (bk.ci && !bk.co && t === +bk.ci) cls.push('is-solo');
+        if (bk.ci && bk.co && dt > bk.ci && dt < bk.co) cls.push('is-mid');
+        if (t === +hoje) cls.push('is-today');
+        h += `<button type="button" data-t="${t}" class="${cls.join(' ')}"${dt < hoje ? ' disabled' : ''}>${d}</button>`;
+      }
+      $('.cal__days', root).innerHTML = h;
+    };
+    c.show = (d) => { if (d) c.view = new Date(d.getFullYear(), d.getMonth(), 1); c.draw(); };
+    $('.cal__p', root).addEventListener('click', () => { c.view = new Date(c.view.getFullYear(), c.view.getMonth() - 1, 1); c.draw(); });
+    $('.cal__n', root).addEventListener('click', () => { c.view = new Date(c.view.getFullYear(), c.view.getMonth() + 1, 1); c.draw(); });
+    $('.cal__days', root).addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-t]'); if (!b) return;
+      const d = new Date(+b.dataset.t);
+      if (bk.step === 'ci' || !bk.ci || d <= bk.ci) { bk.ci = d; bk.co = null; bk.step = 'co'; } else { bk.co = d; bk.step = 'ci'; }
+      sync();
+    });
+    cals.push(c); return c;
+  };
+  const shake = (el) => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+
+  // ---- Modal completo
   const card = document.createElement('div');
   card.className = 'bkc-wrap'; card.hidden = true;
   card.innerHTML = `<div class="bkc-bg" data-x></div>
   <div class="bkc" role="dialog" aria-modal="true" aria-labelledby="bkcT">
     <button type="button" class="bkc__x" data-x aria-label="Fechar">×</button>
-    <p class="bkc__t" id="bkcT">Reserve direto com a pousada</p>
-    <p class="bkc__sub">Sem intermediários: o pedido vai para o WhatsApp da pousada.</p>
-    <div class="bkc__dates"><button type="button" data-step="ci"><span>Entrada</span><b id="bkcCi"></b></button><button type="button" data-step="co"><span>Saída</span><b id="bkcCo"></b></button></div>
-    <div class="bkc__cal">
-      <div class="bkc__mh"><button type="button" id="bkcPrev" aria-label="Mês anterior">‹</button><b id="bkcMes"></b><button type="button" id="bkcNext" aria-label="Próximo mês">›</button></div>
-      <div class="bkc__wd"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
-      <div class="bkc__days" id="bkcDays"></div>
-      <p class="bkc__tip" id="bkcTip"></p>
+    <div class="bkc__hero"><img alt="" class="bkc__img"><div><p class="bkc__k">Reserva direta</p><p class="bkc__t" id="bkcT"></p><p class="bkc__pr"></p></div></div>
+    <div class="bkc__body">
+      <div class="bkc__left">
+        <p class="bkc__lbl">1. Datas</p>
+        <div class="bkc__dates"><button type="button" data-step="ci"><span>Entrada</span><b class="v-ci"></b></button><button type="button" data-step="co"><span>Saída</span><b class="v-co"></b></button></div>
+        <div class="bkc__cal"></div>
+        <p class="bkc__tip"></p>
+      </div>
+      <div class="bkc__right">
+        <p class="bkc__lbl">2. Quarto</p>
+        <div class="bkc__rooms">${ROOMS.map((r) => `<button type="button" class="bkc__rm" data-r="${esc(r)}">${FOTOS[r] ? `<img src="${FOTOS[r]}" alt="" loading="lazy">` : '<i></i>'}<span><b>${esc(r)}</b><small>${money(PRECOS[r] || 300)} / noite</small></span></button>`).join('')}</div>
+        <p class="bkc__lbl">3. Hóspedes</p>
+        <div class="bkc__guests"></div>
+        <div class="bkc__sum"><div><span class="bkc__calc"></span><b class="bkc__val"></b></div>
+          <a class="bkc__go" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Pedir reserva pelo WhatsApp</span></a>
+          <p class="bkc__hint">Sem intermediários. A pousada confirma a disponibilidade na conversa.</p></div>
+      </div>
     </div>
-    <div class="bkc__grid">
-      <div class="bkc__step"><span>Adultos</span><div><button type="button" data-g="ad" data-d="-1" aria-label="Menos adultos">−</button><b id="bkcAd"></b><button type="button" data-g="ad" data-d="1" aria-label="Mais adultos">+</button></div></div>
-      <div class="bkc__step"><span>Crianças</span><div><button type="button" data-g="cr" data-d="-1" aria-label="Menos crianças">−</button><b id="bkcCr"></b><button type="button" data-g="cr" data-d="1" aria-label="Mais crianças">+</button></div></div>
-      <label class="bkc__room"><span>Quarto</span><select id="bkcRoom">${ROOMS.map((r) => `<option value="${r}">${r} · ${money(PRECOS[r] || 300)}/noite</option>`).join('')}</select></label>
-    </div>
-    <div class="bkc__total"><span id="bkcCalc">Escolha as datas</span><b id="bkcVal">—</b></div>
-    <a class="bkc__go" id="bkcGo" href="#" rel="noopener" target="_blank">Pedir reserva pelo WhatsApp</a>
-    <p class="bkc__hint">A pousada confirma a disponibilidade na conversa.</p>
   </div>`;
   document.body.appendChild(card);
-  const q = (id) => card.querySelector('#' + id);
+  const mCal = makeCal($('.bkc__cal', card));
 
-  const sync = () => {
-    q('bkcCi').textContent = fmt(bk.ci); q('bkcCo').textContent = fmt(bk.co);
-    $$('.bkc__dates button', card).forEach((b) => b.classList.toggle('is-on', b.dataset.step === bk.step));
-    q('bkcAd').textContent = bk.ad; q('bkcCr').textContent = bk.cr; q('bkcRoom').value = bk.room;
-    q('bkcTip').textContent = bk.step === 'ci' ? 'Toque no dia de entrada.' : 'Agora toque no dia de saída.';
-    const n = noites(), p = PRECOS[bk.room] || 300, go = q('bkcGo');
-    q('bkcCalc').textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)}` : 'Escolha as datas';
-    q('bkcVal').textContent = n ? money(n * p) : '—';
-    go.classList.toggle('is-off', !n);
-    if (n) {
-      const hosp = `${bk.ad} ${bk.ad > 1 ? 'adultos' : 'adulto'}${bk.cr ? `, ${bk.cr} ${bk.cr > 1 ? 'crianças' : 'criança'}` : ''}`;
-      const msg = (PROTO ? `Olá! Vi o protótipo do site da ${B.nome || 'pousada'} no modelo ${MODELO}.\n` : `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n`) +
-        `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hosp}\n• Valor estimado: ${money(n * p)}\n` +
-        `Quero um site assim para a minha pousada.`;
-      go.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-    } else go.href = '#';
-    // Reflete nos formulários da página
-    $$('form.bk').forEach((f) => {
-      const ci = $('[name=ci]', f), co = $('[name=co]', f), pax = $('[name=pax]', f), room = $('[name=room]', f), est = $('.bk__est span', f);
-      if (ci) ci.value = bk.ci ? dm(bk.ci) : ''; if (co) co.value = bk.co ? dm(bk.co) : '';
-      if (pax) pax.selectedIndex = Math.min(bk.ad + bk.cr, pax.options.length) - 1;
-      if (room && [...room.options].some((o) => o.value === bk.room)) room.value = bk.room;
-      if (est) est.textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${dm(bk.ci)} a ${dm(bk.co)} · ${money(n * p)}` : '';
-    });
-    drawCal();
+  // Contador de hóspedes (usado no modal e nos formulários)
+  const guestHTML = `<div class="gs"><span><b>Adultos</b><small>13 anos ou mais</small></span><div><button type="button" data-g="ad" data-d="-1" aria-label="Menos adultos">−</button><output data-v="ad"></output><button type="button" data-g="ad" data-d="1" aria-label="Mais adultos">+</button></div></div>
+    <div class="gs"><span><b>Crianças</b><small>até 12 anos</small></span><div><button type="button" data-g="cr" data-d="-1" aria-label="Menos crianças">−</button><output data-v="cr"></output><button type="button" data-g="cr" data-d="1" aria-label="Mais crianças">+</button></div></div>`;
+  const wireGuests = (root) => {
+    root.insertAdjacentHTML('afterbegin', guestHTML);
+    $$('[data-g]', root).forEach((b) => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const g = b.dataset.g, lim = g === 'ad' ? [1, 10] : [0, 8];
+      bk[g] = Math.max(lim[0], Math.min(lim[1], bk[g] + +b.dataset.d)); sync();
+    }));
   };
-  const drawCal = () => {
-    const v = bk.view, y = v.getFullYear(), m = v.getMonth();
-    q('bkcMes').textContent = `${MESES[m]} ${y}`;
-    q('bkcPrev').disabled = y === hoje.getFullYear() && m === hoje.getMonth();
-    const first = new Date(y, m, 1).getDay(), total = new Date(y, m + 1, 0).getDate();
-    let h = '';
-    for (let i = 0; i < first; i++) h += '<span></span>';
-    for (let d = 1; d <= total; d++) {
-      const dt = new Date(y, m, d), t = +dt, cls = [];
-      if (dt < hoje) cls.push('is-past');
-      if (bk.ci && t === +bk.ci) cls.push('is-start');
-      if (bk.co && t === +bk.co) cls.push('is-end');
-      if (bk.ci && bk.co && dt > bk.ci && dt < bk.co) cls.push('is-mid');
-      if (t === +hoje) cls.push('is-today');
-      h += `<button type="button" data-t="${t}" class="${cls.join(' ')}"${dt < hoje ? ' disabled' : ''}>${d}</button>`;
-    }
-    q('bkcDays').innerHTML = h;
-  };
-  q('bkcDays').addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-t]'); if (!b) return;
-    const d = new Date(+b.dataset.t);
-    if (bk.step === 'ci' || !bk.ci || d <= bk.ci) { bk.ci = d; bk.co = null; bk.step = 'co'; }
-    else { bk.co = d; bk.step = 'ci'; }
-    sync();
-  });
-  q('bkcPrev').addEventListener('click', () => { bk.view = new Date(bk.view.getFullYear(), bk.view.getMonth() - 1, 1); drawCal(); });
-  q('bkcNext').addEventListener('click', () => { bk.view = new Date(bk.view.getFullYear(), bk.view.getMonth() + 1, 1); drawCal(); });
-  $$('.bkc__dates button', card).forEach((b) => b.addEventListener('click', () => {
+  wireGuests($('.bkc__guests', card));
+
+  // ---- Seletor só de datas (para o formulário da página)
+  const dp = document.createElement('div');
+  dp.className = 'dp-wrap'; dp.hidden = true;
+  dp.innerHTML = `<div class="bkc-bg" data-dx></div><div class="dp" role="dialog" aria-modal="true" aria-label="Escolher datas">
+    <div class="dp__top"><p class="dp__t">Escolha as datas</p><button type="button" class="bkc__x" data-dx aria-label="Fechar">×</button></div>
+    <div class="bkc__dates"><button type="button" data-step="ci"><span>Entrada</span><b class="v-ci"></b></button><button type="button" data-step="co"><span>Saída</span><b class="v-co"></b></button></div>
+    <div class="dp__cal"></div>
+    <div class="dp__foot"><button type="button" class="dp__clr">Limpar</button><span class="dp__n"></span><button type="button" class="dp__ok">Confirmar</button></div>
+  </div>`;
+  document.body.appendChild(dp);
+  const dCal = makeCal($('.dp__cal', dp));
+  let dpForm = null;
+
+  // Botões Entrada/Saída (modal e seletor)
+  $$('.bkc__dates button', document.body).forEach((b) => b.addEventListener('click', () => {
     bk.step = b.dataset.step;
     const ref = bk.step === 'co' ? (bk.co || bk.ci) : bk.ci;
-    if (ref) bk.view = new Date(ref.getFullYear(), ref.getMonth(), 1);
-    sync();
+    cals.forEach((c) => c.show(ref)); sync();
   }));
-  $$('[data-g]', card).forEach((b) => b.addEventListener('click', () => {
-    const g = b.dataset.g, lim = g === 'ad' ? [1, 8] : [0, 6];
-    bk[g] = Math.max(lim[0], Math.min(lim[1], bk[g] + +b.dataset.d)); sync();
-  }));
-  q('bkcRoom').addEventListener('change', () => { bk.room = q('bkcRoom').value; sync(); });
-  q('bkcGo').addEventListener('click', (e) => { if (!noites()) { e.preventDefault(); bk.step = bk.ci ? 'co' : 'ci'; sync(); q('bkcTip').classList.add('shake'); setTimeout(() => q('bkcTip').classList.remove('shake'), 500); } });
+
+  // ---- Formulários da página: troca o select de hóspedes por adultos + crianças
+  const forms = $$('form.bk');
+  forms.forEach((f) => {
+    const pax = $('[name=pax]', f);
+    if (pax) {
+      const lab = pax.closest('label');
+      const box = document.createElement('div'); box.className = 'f-gst';
+      box.innerHTML = `<span class="f-gst__l">Hóspedes</span><button type="button" class="f-gst__btn" aria-haspopup="true" aria-expanded="false"></button><div class="f-gst__pop" hidden><div class="f-gst__in"></div><button type="button" class="f-gst__ok">Pronto</button></div>`;
+      lab.replaceWith(box);
+      wireGuests($('.f-gst__in', box));
+      const btn = $('.f-gst__btn', box), pop = $('.f-gst__pop', box);
+      const setOpen = (o) => { pop.hidden = !o; btn.setAttribute('aria-expanded', String(o)); box.classList.toggle('is-open', o); };
+      btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(pop.hidden); });
+      $('.f-gst__ok', box).addEventListener('click', (e) => { e.stopPropagation(); setOpen(false); btn.focus(); });
+      pop.addEventListener('click', (e) => e.stopPropagation());
+      document.addEventListener('click', () => setOpen(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    }
+    $$('[name=ci],[name=co]', f).forEach((i) => {
+      const open = (e) => { e.preventDefault(); i.blur(); openDp(f, i.name === 'co' && bk.ci ? 'co' : 'ci'); };
+      i.addEventListener('click', open); i.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
+    });
+    const room = $('[name=room]', f);
+    if (room) room.addEventListener('change', () => { bk.room = room.value; bk.picked = true; sync(); });
+    f.addEventListener('submit', (e) => { e.preventDefault(); $('.bk__go', f)?.click(); });
+    const go = $('.bk__go', f);
+    if (go) {
+      go.target = '_blank';
+      go.addEventListener('click', (e) => { if (!noites()) { e.preventDefault(); openDp(f, bk.ci ? 'co' : 'ci'); } });
+    }
+    // aviso em todos os formulários
+    if (!$('.bk__note', f)) { const n = document.createElement('p'); n.className = 'bk__note'; f.appendChild(n); }
+    $('.bk__note', f).textContent = 'Sem intermediários. A pousada confirma a disponibilidade na conversa.';
+  });
+
+  const sync = () => {
+    const n = noites(), p = preco(), href = n ? waLink() : '#';
+    $$('.v-ci').forEach((x) => { x.textContent = fmt(bk.ci); });
+    $$('.v-co').forEach((x) => { x.textContent = fmt(bk.co); });
+    $$('.bkc__dates button').forEach((b) => b.classList.toggle('is-on', b.dataset.step === bk.step));
+    $$('output[data-v]').forEach((o) => { o.textContent = bk[o.dataset.v]; });
+    $$('[data-g="ad"][data-d="-1"]').forEach((b) => { b.disabled = bk.ad <= 1; });
+    $$('[data-g="cr"][data-d="-1"]').forEach((b) => { b.disabled = bk.cr <= 0; });
+    cals.forEach((c) => c.draw());
+    // modal
+    $('.bkc__t', card).textContent = bk.room;
+    $('.bkc__pr', card).textContent = `a partir de ${money(p)} por noite`;
+    const img = $('.bkc__img', card); if (FOTOS[bk.room]) { img.src = FOTOS[bk.room]; img.hidden = false; } else img.hidden = true;
+    $$('.bkc__rm', card).forEach((b) => b.classList.toggle('is-on', b.dataset.r === bk.room));
+    $('.bkc__tip', card).textContent = !bk.ci ? 'Toque no dia de entrada.' : !bk.co ? 'Agora toque no dia de saída.' : `${n} ${n > 1 ? 'noites' : 'noite'} selecionadas.`;
+    $('.bkc__calc', card).textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)} · ${hospTxt()}` : 'Escolha as datas para ver o valor';
+    $('.bkc__val', card).textContent = n ? money(n * p) : '';
+    const g = $('.bkc__go', card); g.href = href; g.classList.toggle('is-off', !n);
+    // seletor de datas
+    $('.dp__n', dp).textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'}` : (bk.ci ? 'Escolha a saída' : 'Escolha a entrada');
+    $('.dp__ok', dp).disabled = !n;
+    // formulários
+    forms.forEach((f) => {
+      const ci = $('[name=ci]', f), co = $('[name=co]', f), room = $('[name=room]', f), est = $('.bk__est span', f), go = $('.bk__go', f), gb = $('.f-gst__btn', f);
+      if (ci) ci.value = bk.ci ? fmt(bk.ci) : ''; if (co) co.value = bk.co ? fmt(bk.co) : '';
+      if (gb) { const t = bk.ad + bk.cr; gb.textContent = `${t} ${t > 1 ? 'hóspedes' : 'hóspede'}`; gb.title = hospTxt(); }
+      if (room && [...room.options].some((o) => o.value === bk.room)) room.value = bk.room;
+      if (est) est.innerHTML = n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${esc(bk.room)} · ${hospTxt()} · <b>${money(n * p)}</b>` : `${esc(bk.room)} · a partir de ${money(p)}/noite`;
+      if (go) { go.href = href; go.classList.toggle('is-ready', !!n); }
+    });
+    // quarto escolhido fica marcado na lista
+    $$('[data-room]').forEach((el) => {
+      const art = el.closest('article, li') || el;
+      art.classList.toggle('is-picked', bk.picked && el.dataset.room === bk.room);
+    });
+  };
+
+  $$('.bkc__rm', card).forEach((b) => b.addEventListener('click', () => { bk.room = b.dataset.r; bk.picked = true; sync(); }));
+  $('.bkc__go', card).addEventListener('click', (e) => { if (!noites()) { e.preventDefault(); bk.step = bk.ci ? 'co' : 'ci'; sync(); shake($('.bkc__tip', card)); } });
+
   let lastFocus = null;
   const openBk = (opt = {}) => {
-    if (opt.room && ROOMS.includes(opt.room)) bk.room = opt.room;
-    if (opt.step) bk.step = opt.step;
-    lastFocus = document.activeElement; card.hidden = false; document.body.classList.add('bk-open'); sync();
-    setTimeout(() => q('bkcDays').querySelector('button:not([disabled])')?.focus({ preventScroll: true }), 60);
+    if (opt.room && ROOMS.includes(opt.room)) { bk.room = opt.room; bk.picked = true; }
+    bk.step = bk.ci && !bk.co ? 'co' : bk.ci && bk.co ? 'ci' : 'ci';
+    lastFocus = document.activeElement; card.hidden = false; document.body.classList.add('bk-open');
+    mCal.show(bk.ci); sync();
+    setTimeout(() => $('.bkc__x', card).focus({ preventScroll: true }), 60);
   };
-  const closeBk = () => { card.hidden = true; document.body.classList.remove('bk-open'); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
+  const closeBk = () => { card.hidden = true; document.body.classList.remove('bk-open'); lastFocus?.focus({ preventScroll: true }); };
   $$('[data-x]', card).forEach((b) => b.addEventListener('click', closeBk));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) closeBk(); });
 
-  // Tudo que leva à reserva abre o cartão
-  $$('form.bk').forEach((f) => {
-    f.addEventListener('submit', (e) => { e.preventDefault(); openBk(); });
-    $$('[name=ci],[name=co]', f).forEach((i) => ['click', 'focus'].forEach((t) => i.addEventListener(t, (e) => { e.preventDefault(); i.blur(); openBk({ step: i.name === 'co' && bk.ci ? 'co' : 'ci' }); })));
-    const room = $('[name=room]', f); if (room) room.addEventListener('change', () => { bk.room = room.value; sync(); });
-    const pax = $('[name=pax]', f); if (pax) pax.addEventListener('change', () => { bk.ad = Math.max(1, pax.selectedIndex + 1); bk.cr = 0; sync(); });
-    const go = $('.bk__go', f); if (go) go.addEventListener('click', (e) => { e.preventDefault(); openBk(); });
+  const openDp = (f, step) => {
+    dpForm = f; bk.step = step; lastFocus = document.activeElement;
+    dp.hidden = false; document.body.classList.add('bk-open');
+    dCal.show(step === 'co' ? (bk.co || bk.ci) : bk.ci); sync();
+    setTimeout(() => $('.dp__ok', dp).focus({ preventScroll: true }), 60);
+  };
+  const closeDp = () => { dp.hidden = true; document.body.classList.remove('bk-open'); lastFocus?.focus({ preventScroll: true }); };
+  $$('[data-dx]', dp).forEach((b) => b.addEventListener('click', closeDp));
+  $('.dp__clr', dp).addEventListener('click', () => { bk.ci = bk.co = null; bk.step = 'ci'; sync(); });
+  $('.dp__ok', dp).addEventListener('click', () => {
+    closeDp();
+    const f = dpForm, gb = f && $('.f-gst__btn', f);
+    if (f) { f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 900); }
+    gb?.focus({ preventScroll: true });
   });
-  $$('a[href="#reservar"], [data-room]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openBk({ room: el.dataset.room }); }));
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!dp.hidden) closeDp(); else if (!card.hidden) closeBk(); });
+
+  // Botões "Reservar" (menu, quartos, chamadas, barra do celular) abrem o modal
+  $$('a[href="#reservar"], [data-room], [data-reservar]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openBk({ room: el.dataset.room }); }));
   $$('[data-room]').forEach((el) => { if (el.tagName === 'LI') { el.tabIndex = 0; el.setAttribute('role', 'button'); el.addEventListener('keydown', (e) => { if (e.key === 'Enter') openBk({ room: el.dataset.room }); }); } });
   sync();
 
@@ -336,23 +442,51 @@
   };
   $$('.v-rooms, .g-rooms').forEach(carousel);
 
-  // Galeria: ampliar foto
-  const lb = $('.lb');
-  if (lb) {
-    const box = $('.lb__box', lb), cap = $('.lb__cap', lb), close = $('.lb__close', lb);
-    const open = (tile) => { box.innerHTML = tile.querySelector('svg').outerHTML; cap.textContent = tile.dataset.cap || ''; lb.classList.add('open'); close.focus(); };
-    $$('.g-tile').forEach((t) => t.addEventListener('click', () => open(t)));
-    const shut = () => lb.classList.remove('open');
-    close.addEventListener('click', shut);
-    lb.addEventListener('click', (e) => { if (e.target === lb) shut(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
-  }
 })();
 
-/* Carrossel de fotos dos quartos e visualização em tela cheia */
+/* Fotos: carrossel dos quartos, mosaico da galeria e visualização em tela cheia */
 (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const carros = $$('.rc'); if (!carros.length) return;
+  // Visualizador em tela cheia
+  const lb = document.createElement('div'); lb.className = 'rlb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Fotos');
+  lb.innerHTML = '<button type="button" class="rlb__x" aria-label="Fechar">×</button><img class="rlb__img" alt=""><div class="rlb__bar"><button type="button" class="rlb__nav" data-d="-1" aria-label="Foto anterior">‹</button><span><b></b> · <span class="rlb__c"></span></span><button type="button" class="rlb__nav" data-d="1" aria-label="Próxima foto">›</button></div><p class="rlb__cap"></p><div class="rlb__thumbs"></div>';
+  document.body.appendChild(lb);
+  const L = { fotos: [], caps: [], i: 0, nome: '' };
+  const show = (i) => {
+    const n = L.fotos.length; L.i = ((i % n) + n) % n;
+    const img = lb.querySelector('.rlb__img'); img.src = L.fotos[L.i]; img.alt = L.caps[L.i] || `${L.nome}, foto ${L.i + 1}`;
+    lb.querySelector('.rlb__c').textContent = `${L.i + 1} de ${n}`;
+    lb.querySelector('.rlb__cap').textContent = L.caps[L.i] || '';
+    $$('.rlb__thumbs img', lb).forEach((t, j) => t.classList.toggle('is-on', j === L.i));
+    lb.querySelector('.rlb__thumbs img.is-on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  };
+  let back = null;
+  const open = (fotos, nome, i = 0, caps = []) => {
+    L.fotos = fotos; L.caps = caps; L.nome = nome; lb.querySelector('.rlb__bar b').textContent = nome;
+    lb.querySelector('.rlb__thumbs').innerHTML = fotos.map((f, j) => `<img src="${f}" alt="" data-j="${j}" loading="lazy">`).join('');
+    $$('.rlb__thumbs img', lb).forEach((t) => t.addEventListener('click', () => show(+t.dataset.j)));
+    back = document.activeElement; lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; show(i); lb.querySelector('.rlb__x').focus();
+  };
+  const close = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; back?.focus({ preventScroll: true }); };
+  lb.querySelector('.rlb__x').addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  $$('.rlb__nav', lb).forEach((b) => b.addEventListener('click', () => show(L.i + +b.dataset.d)));
+  document.addEventListener('keydown', (e) => { if (!lb.classList.contains('is-open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(L.i + 1); if (e.key === 'ArrowLeft') show(L.i - 1); });
+  let sx = 0; lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(L.i + (dx < 0 ? 1 : -1)); });
+
+  // Todas as fotos da pousada: primeiro as do mosaico/galeria, depois as demais da página
+  const todas = () => {
+    const seen = new Set(), fotos = [], caps = [];
+    const add = (src, cap) => { if (!src || seen.has(src)) return; seen.add(src); fotos.push(src); caps.push(cap || ''); };
+    $$('.g-tile').forEach((t) => add(t.querySelector('img')?.getAttribute('src'), t.dataset.cap));
+    $$('img.ph-img').forEach((im) => add(im.getAttribute('src'), im.alt));
+    return { fotos, caps };
+  };
+  $$('.g-tile').forEach((t) => t.addEventListener('click', () => { const { fotos, caps } = todas(); open(fotos, 'Fotos da pousada', Math.max(0, fotos.indexOf(t.querySelector('img')?.getAttribute('src'))), caps); }));
+  $$('[data-open-gallery]').forEach((b) => b.addEventListener('click', () => { const { fotos, caps } = todas(); open(fotos, 'Fotos da pousada', 0, caps); }));
+
+  // Carrossel de cada quarto
   const go = (rc, k) => {
     const imgs = $$('.rc__i', rc), n = imgs.length, i = ((k % n) + n) % n;
     imgs.forEach((im, j) => { if (j === i && im.loading === 'lazy') im.loading = 'eager'; im.classList.toggle('is-on', j === i); });
@@ -360,38 +494,15 @@
     const ct = rc.querySelector('.rc__count'); if (ct) ct.textContent = `${i + 1}/${n}`;
     rc._i = i;
   };
-  // Lightbox
-  const lb = document.createElement('div'); lb.className = 'rlb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Fotos do quarto');
-  lb.innerHTML = '<button type="button" class="rlb__x" aria-label="Fechar">×</button><img class="rlb__img" alt=""><div class="rlb__bar"><button type="button" class="rlb__nav" data-d="-1" aria-label="Foto anterior">‹</button><span><b></b> · <span class="rlb__c"></span></span><button type="button" class="rlb__nav" data-d="1" aria-label="Próxima foto">›</button></div><div class="rlb__thumbs"></div>';
-  document.body.appendChild(lb);
-  const L = { fotos: [], i: 0, nome: '' };
-  const show = (i) => {
-    const n = L.fotos.length; L.i = ((i % n) + n) % n;
-    lb.querySelector('.rlb__img').src = L.fotos[L.i]; lb.querySelector('.rlb__img').alt = `${L.nome}, foto ${L.i + 1}`;
-    lb.querySelector('.rlb__c').textContent = `${L.i + 1} de ${n}`;
-    $$('.rlb__thumbs img', lb).forEach((t, j) => t.classList.toggle('is-on', j === L.i));
-  };
-  const open = (rc) => {
-    L.fotos = rc.dataset.fotos.split(','); L.nome = rc.dataset.nome; lb.querySelector('.rlb__bar b').textContent = L.nome;
-    lb.querySelector('.rlb__thumbs').innerHTML = L.fotos.map((f, j) => `<img src="${f}" alt="" data-j="${j}">`).join('');
-    $$('.rlb__thumbs img', lb).forEach((t) => t.addEventListener('click', () => show(+t.dataset.j)));
-    show(rc._i || 0); lb.classList.add('is-open'); document.body.style.overflow = 'hidden'; lb.querySelector('.rlb__x').focus();
-  };
-  const close = () => { lb.classList.remove('is-open'); document.body.style.overflow = ''; };
-  lb.querySelector('.rlb__x').addEventListener('click', close);
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
-  $$('.rlb__nav', lb).forEach((b) => b.addEventListener('click', () => show(L.i + +b.dataset.d)));
-  document.addEventListener('keydown', (e) => { if (!lb.classList.contains('is-open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') show(L.i + 1); if (e.key === 'ArrowLeft') show(L.i - 1); });
-  let sx = 0; lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-  lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(L.i + (dx < 0 ? 1 : -1)); });
-  carros.forEach((rc) => {
+  $$('.rc').forEach((rc) => {
     rc._i = 0;
+    const abrir = () => open(rc.dataset.fotos.split(','), rc.dataset.nome, rc._i || 0);
     rc.querySelector('.rc__prev').addEventListener('click', (e) => { e.stopPropagation(); go(rc, rc._i - 1); });
     rc.querySelector('.rc__next').addEventListener('click', (e) => { e.stopPropagation(); go(rc, rc._i + 1); });
-    rc.querySelector('.rc__zoom').addEventListener('click', (e) => { e.stopPropagation(); open(rc); });
-    rc.querySelector('.rc__track').addEventListener('click', () => open(rc));
-    let x0 = null;
-    rc.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    rc.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 35) go(rc, rc._i + (dx < 0 ? 1 : -1)); });
+    rc.querySelector('.rc__zoom').addEventListener('click', (e) => { e.stopPropagation(); abrir(); });
+    let x0 = null, moved = false;
+    rc.addEventListener('pointerdown', (e) => { x0 = e.clientX; moved = false; });
+    rc.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 35) { moved = true; go(rc, rc._i + (dx < 0 ? 1 : -1)); } });
+    rc.querySelector('.rc__track').addEventListener('click', (e) => { e.stopPropagation(); if (!moved) abrir(); });
   });
 })();

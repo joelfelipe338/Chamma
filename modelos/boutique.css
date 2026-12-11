@@ -208,3 +208,4 @@
 @media (max-width:640px){.bx-revs__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none}.bx-rev{flex:0 0 84%;scroll-snap-align:center}.bx-rev blockquote{font-size:20px}}
 .bx-rev .rv-stars svg{fill:var(--a2)}
 .bx-revs .rv-note{margin-top:26px}
+.bx-card .bk__note{margin-top:12px}
