@@ -4,8 +4,10 @@
   --soft:color-mix(in srgb,var(--accent) 8%,#fff);--soft2:color-mix(in srgb,var(--accent2) 14%,#fff);--line:#ebe6de}
 .t-gx,.t-gx body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .t-gx h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.035em;color:var(--adeep);margin:0}
-.t-gx mark{background:none;color:inherit;background-image:linear-gradient(color-mix(in srgb,var(--a2) 55%,transparent),color-mix(in srgb,var(--a2) 55%,transparent));background-repeat:no-repeat;background-position:0 88%;background-size:0 .32em;transition:background-size 1s cubic-bezier(.6,0,.2,1) .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
-.t-gx .rv.in mark,.t-gx .in mark{background-size:100% .32em}
+/* Destaque: palavra em itálico serifado na cor de destaque (padrão de sites de hotelaria) */
+.t-gx mark,.t-gx h2 em{background:none;color:var(--a2);font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.02em;padding:0 .02em}
+.gx-title h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;background:var(--a2);margin:18px auto 0;transform:scaleX(0);animation:gxLine .9s 1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes gxLine{to{transform:scaleX(1)}}
 .gx-kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--a);font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .gx-kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a2)}
 .gx-p{font-size:18px;line-height:1.65;color:#46555a;margin:16px 0 0}
@@ -33,7 +35,6 @@
 .gx-eyebrow{display:flex;align-items:center;gap:10px;margin:0;font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--a)}
 .gx-eyebrow span{width:30px;height:2px;background:var(--a2)}
 .gx-title h1{font:800 clamp(50px,8vw,108px)/.95 var(--display);letter-spacing:-.045em;color:var(--adeep);margin:0}
-.gx-title h1 .pn-in{background:linear-gradient(color-mix(in srgb,var(--a2) 60%,transparent),color-mix(in srgb,var(--a2) 60%,transparent)) no-repeat 0 86%/0 .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:hl 1s .7s ease-out forwards}
 .gx-title h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);animation:chIn .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * 32ms)}
 .gx-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .gx-tags span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
@@ -184,7 +185,7 @@
   .gx-mbar .btn{min-height:44px;padding:0 18px;font-size:15px}
   .t-gx .dswitch{bottom:84px}
 }
-@media (prefers-reduced-motion:reduce){.gx-strip__row{transform:none!important}.t-gx mark{transition:none;background-size:100% .32em}}
+@media (prefers-reduced-motion:reduce){.gx-strip__row{transform:none!important}.gx-title h1::after{animation:none;transform:none}}
 .gx-btn svg path,.gx-all svg path{fill:currentColor}
 .gx-all{top:16px;bottom:auto}
 .gx-cta__in::before{left:auto;right:-60px;bottom:auto;top:-90px}
