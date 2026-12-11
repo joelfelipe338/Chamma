@@ -343,14 +343,7 @@
         <h2>Três modelos. As cores são sempre as da sua logo.</h2>
         <p class="muted">Cada modelo é um jeito diferente de apresentar a pousada. Abra a demonstração, envie a sua logo e veja o site com as suas cores na hora.</p>
       </div>
-      <div class="swatches-box reveal"><div class="swatches" role="group" aria-label="Escolha até duas cores de logo">
-        <button type="button" class="swatch" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor azul"></button>
-        <button type="button" class="swatch" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor dourado"></button>
-        <button type="button" class="swatch" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor terracota"></button>
-        <button type="button" class="swatch" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor verde"></button>
-        <button type="button" class="swatch" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor marinho"></button>
-        <button type="button" class="swatch" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor coral"></button>
-      </div><p class="swatches__tip">Escolha até 2 cores: <b>1</b> principal, <b>2</b> destaque</p></div>
+      <div class="cpk reveal"><div class="cpk__row"><span class="cpk__lbl"><i class="cpk__dot" data-dot="c1"></i><span><b>Cor principal</b><small>botões, títulos e menu</small></span></span><div class="swatches" role="group" aria-label="Cor principal"><button type="button" class="swatch" data-role="c1" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor principal: azul"></button><button type="button" class="swatch" data-role="c1" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor principal: dourado"></button><button type="button" class="swatch" data-role="c1" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor principal: terracota"></button><button type="button" class="swatch" data-role="c1" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor principal: verde"></button><button type="button" class="swatch" data-role="c1" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor principal: marinho"></button><button type="button" class="swatch" data-role="c1" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor principal: coral"></button><label class="swatch swatch--any" title="Outra cor"><input type="color" data-role="c1" aria-label="Cor principal: outra cor"></label></div></div><div class="cpk__row"><span class="cpk__lbl"><i class="cpk__dot" data-dot="c2"></i><span><b>Cor de destaque</b><small>detalhes e realces</small></span></span><div class="swatches" role="group" aria-label="Cor de destaque"><button type="button" class="swatch" data-role="c2" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor de destaque: azul"></button><button type="button" class="swatch" data-role="c2" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor de destaque: dourado"></button><button type="button" class="swatch" data-role="c2" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor de destaque: terracota"></button><button type="button" class="swatch" data-role="c2" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor de destaque: verde"></button><button type="button" class="swatch" data-role="c2" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor de destaque: marinho"></button><button type="button" class="swatch" data-role="c2" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor de destaque: coral"></button><label class="swatch swatch--any" title="Outra cor"><input type="color" data-role="c2" aria-label="Cor de destaque: outra cor"></label><button type="button" class="swatch swatch--none" data-role="c2" data-none aria-pressed="false" aria-label="Sem cor de destaque" title="Sem cor de destaque"></button></div></div></div>
     </div>
 
     <div class="models" id="models">
@@ -358,12 +351,12 @@
         <div class="browser" aria-hidden="true">
           <div class="browser__bar"><i></i><i></i><i></i><span>areiaclara.com.br</span></div>
           <div class="mv">
-            <svg viewBox="0 0 400 210" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t1s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4e0"/><stop offset="1" stop-color="#e9f3ef"/></linearGradient></defs><rect width="400" height="210" fill="url(#t1s)"/><rect y="120" width="400" height="40" fill="#3f9db0"/><path d="M0 155Q200 140 400 158V210H0Z" fill="#efdcb5"/><path d="M330 175C332 140 330 120 324 100" stroke="#2b3b33" stroke-width="4" fill="none"/><path d="M324 100q-30-4-46 14q26-18 46-14zM324 100q30-8 46 10q-24-16-46-10zM324 100q-12-22-38-26q26 4 38 26z" fill="#2b3b33"/></svg>
+            <img class="mv__img" src="modelos/fotos/praia-principal.webp" alt="" loading="lazy">
             <div class="mv__nav"><b class="acc-deep">Areia Clara</b><span>Quartos · Fotos · Contato</span></div>
             <p class="mv__title">Pé na areia em Ponta Negra</p>
             <div class="mv__bar"><span>Entrada<br><b>27/12</b></span><span>Saída<br><b>30/12</b></span><span class="acc-bg">Reservar</span></div>
           </div>
-          <div class="mv__thumbs"><i style="background:linear-gradient(160deg,#e8d5b5,#c79e72)"></i><i style="background:linear-gradient(160deg,#a9d5de,#4b97a6)"></i><i style="background:linear-gradient(160deg,#f1e3c8,#d9b27c)"></i></div>
+          <div class="mv__thumbs"><img src="modelos/fotos/quarto-duplo.webp" alt="" loading="lazy"><img src="modelos/fotos/piscina.webp" alt="" loading="lazy"><img src="modelos/fotos/cafe-da-manha.webp" alt="" loading="lazy"></div>
         </div>
         <h3>Vitrine</h3>
         <p>Uma foto grande ocupa a tela, com a busca de datas por cima, como nos sites de reserva. Para quem tem uma vista que vende sozinha.</p>
@@ -375,9 +368,9 @@
           <div class="browser__bar"><i></i><i></i><i></i><span>casafalesia.com.br</span></div>
           <div class="mg__nav"><b class="acc-deep">Casa Falésia · Pipa</b><span class="acc-bg">Reservar</span></div>
           <div class="mg__grid">
-            <div class="mg__big"><svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMid slice"><rect width="260" height="170" fill="#f2c995"/><path d="M0 90C60 40 120 30 180 70 210 50 240 55 260 70V170H0Z" fill="#c26b45"/><path d="M0 90C60 40 120 30 180 70L170 170H0Z" fill="#a8553a"/><rect y="130" width="260" height="40" fill="#2f8aa0"/></svg><small>Vista das falésias</small></div>
-            <div class="mg__tile" style="background:linear-gradient(160deg,#9ed7df,#3c96aa)"><small>Piscina</small></div>
-            <div class="mg__tile" style="background:linear-gradient(160deg,#f3e6cf,#d8b48a)"><small style="color:#17262b">Café</small></div>
+            <div class="mg__big"><img src="modelos/fotos/piscina.webp" alt="" loading="lazy"><small>Piscina</small></div>
+            <div class="mg__tile"><img src="modelos/fotos/quarto-varanda.webp" alt="" loading="lazy"><small>Suítes</small></div>
+            <div class="mg__tile"><img src="modelos/fotos/cafe-da-manha.webp" alt="" loading="lazy"><small>Café</small></div>
           </div>
           <div class="mg__rooms"><span>Suíte Jardim<br><b class="acc-deep">R$ 290</b></span><span>Vista Mar<br><b class="acc-deep">R$ 420</b></span><span>Família<br><b class="acc-deep">R$ 520</b></span></div>
         </div>
@@ -394,11 +387,10 @@
               <b class="acc-deep">Vila Coral</b>
               <p class="mb__title">Seis suítes, um jardim e o mar de Gostoso.</p>
               <p class="mb__p">Café da manhã servido na varanda e passeios de kitesurf combinados na recepção.</p>
-              <span class="acc-bg">Reservar pelo WhatsApp</span>
+              <span class="acc-bg">Reservar</span>
             </div>
             <div class="mb__pics">
-              <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice"><rect width="200" height="130" fill="#d6ecea"/><rect y="70" width="200" height="60" fill="#4aa3ad"/><path d="M120 70l30-40 30 40z" fill="#f2f2f2"/><path d="M150 30v40" stroke="#33403f" stroke-width="2"/></svg>
-              <svg viewBox="0 0 200 130" preserveAspectRatio="xMidYMid slice"><rect width="200" height="130" fill="#efe2cc"/><rect x="30" y="60" width="120" height="45" rx="6" fill="#fff"/><rect x="30" y="50" width="120" height="16" rx="6" fill="#c9a77d"/><rect x="150" y="20" width="36" height="50" fill="#bfe0e6"/></svg>
+              <img src="modelos/fotos/jardim-vertical.webp" alt="" loading="lazy"><img src="modelos/fotos/quarto-varanda.webp" alt="" loading="lazy">
             </div>
           </div>
         </div>
@@ -415,7 +407,7 @@
         </div>
       </aside>
     </div>
-    <p class="small muted">Pousadas fictícias, com ilustrações no lugar das fotos. No site de verdade entram as fotos, os quartos e a logo da sua pousada.</p>
+    <p class="small muted">Pousadas fictícias, com fotos ilustrativas. No site de verdade entram as fotos, os quartos e a logo da sua pousada.</p>
   </div>
 </section>
 

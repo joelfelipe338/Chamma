@@ -18,7 +18,7 @@
   const lum = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
   // Escurece até o texto branco (ou a cor sobre fundo claro) ter contraste de 4,5:1
   const safe = (c) => { let x = c, i = 0; while (1.05 / (lum(x) + .05) < 4.5 && i++ < 24) x = mix(x, '#000000', .08); return x; };
-  let C1 = '#1f6f8b', C2 = '#e0a43a';
+  let C1 = '#1f6f8b', C2 = '#e0a43a', cpRefresh = () => {};
   const setColors = (c1, c2) => {
     C1 = c1 || C1; C2 = c2 || C2;
     const a = safe(C1), s = document.documentElement.style;
@@ -29,6 +29,7 @@
     s.setProperty('--accent2-ink', safe(C2));
     s.setProperty('--on2', lum(C2) > 0.42 ? '#17262b' : '#ffffff');
     s.setProperty('--on1', lum(C1) > 0.42 ? '#17262b' : '#ffffff');
+    cpRefresh();
   };
   // Amostras: escolhe até duas cores; a terceira substitui a mais antiga; não dá para ficar sem nenhuma
   const same = (a, b) => a && b && a.toLowerCase() === b.toLowerCase();
@@ -45,6 +46,54 @@
   };
   const B = document.body.dataset, DEF1 = B.c1 || '#1f6f8b', DEF2 = B.c2 || '#e0a43a', PROTO = B.proto || '';
   setColors(DEF1, DEF2); markSw();
+  const PAL = $$('.sw').map((x) => x.dataset.c);
+  const semDestaque = () => same(C1, C2);
+
+  // Barra da demonstração: dois botões, "Principal" e "Destaque"; cada um abre as cores só dele
+  const swBox = $('.demo__sw');
+  if (swBox) {
+    swBox.innerHTML = '<span>Cores:</span>' + ['c1', 'c2'].map((r) => `<button type="button" class="cp__chip" data-role="${r}" aria-haspopup="true" aria-expanded="false"><i></i><span>${r === 'c1' ? 'Principal' : 'Destaque'}</span></button>`).join('');
+    const pop = document.createElement('div'); pop.className = 'cp-pop'; pop.hidden = true;
+    pop.innerHTML = `<p class="cp-pop__t"></p><p class="cp-pop__s"></p><div class="cp-pop__sw">${PAL.map((c) => `<button type="button" data-c="${c}" style="--c:${c}" aria-label="${c}"></button>`).join('')}<label class="cp-pop__any" title="Outra cor"><input type="color" aria-label="Outra cor"></label></div><button type="button" class="cp-pop__none">Sem cor de destaque</button>`;
+    document.body.appendChild(pop);
+    let role = null;
+    const place = (chip) => { const r = chip.getBoundingClientRect(); pop.style.top = (r.bottom + 10) + 'px'; pop.style.left = Math.max(10, Math.min(window.innerWidth - pop.offsetWidth - 10, r.left + r.width / 2 - pop.offsetWidth / 2)) + 'px'; };
+    const close = () => { pop.hidden = true; role = null; $$('.cp__chip').forEach((c) => { c.classList.remove('is-act'); c.setAttribute('aria-expanded', 'false'); }); };
+    const set = (c) => {
+      if (role === 'c1') setColors(c, semDestaque() ? c : C2); else setColors(C1, c);
+      markSw(); document.dispatchEvent(new Event('chamma:cores'));
+    };
+    cpRefresh = () => {
+      $$('.cp__chip').forEach((ch) => {
+        const r = ch.dataset.role, off = r === 'c2' && semDestaque();
+        ch.querySelector('i').style.background = off ? '#fff repeating-linear-gradient(135deg,transparent 0 3px,#c9c1b2 3px 4.5px)' : (r === 'c1' ? C1 : C2);
+        ch.classList.toggle('is-off', off); ch.title = off ? 'Sem cor de destaque' : '';
+      });
+      if (!role) return;
+      const cur = role === 'c1' ? C1 : C2, off = role === 'c2' && semDestaque();
+      $$('.cp-pop__sw button', pop).forEach((b) => b.classList.toggle('is-on', !off && same(b.dataset.c, cur)));
+      $('.cp-pop__any', pop).classList.toggle('is-on', !off && !PAL.some((c) => same(c, cur)));
+      $('.cp-pop__any input', pop).value = cur;
+      $('.cp-pop__none', pop).classList.toggle('is-on', off);
+    };
+    $$('.cp__chip').forEach((ch) => ch.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (role === ch.dataset.role) return close();
+      close(); role = ch.dataset.role; ch.classList.add('is-act'); ch.setAttribute('aria-expanded', 'true');
+      $('.cp-pop__t', pop).textContent = role === 'c1' ? 'Cor principal' : 'Cor de destaque';
+      $('.cp-pop__s', pop).textContent = role === 'c1' ? 'Botões, títulos e menu.' : 'Detalhes e realces.';
+      $('.cp-pop__none', pop).hidden = role !== 'c2';
+      pop.hidden = false; place(ch); cpRefresh();
+    }));
+    $$('.cp-pop__sw button', pop).forEach((b) => b.addEventListener('click', () => { set(b.dataset.c); close(); }));
+    $('.cp-pop__any input', pop).addEventListener('input', (e) => set(e.target.value));
+    $('.cp-pop__none', pop).addEventListener('click', () => { setColors(C1, C1); markSw(); document.dispatchEvent(new Event('chamma:cores')); close(); });
+    pop.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    window.addEventListener('resize', close);
+    cpRefresh();
+  }
 
   // Revelação ao rolar
   const els = $$('.rv');
@@ -359,7 +408,7 @@
 
     const paint = () => {
       ['c1', 'c2'].forEach((role) => {
-        const cur = role === 'c1' ? C1 : C2, list = found.length ? found : $$('.sw').map((x) => x.dataset.c);
+        const cur = role === 'c1' ? C1 : C2, list = found.length ? found : PAL;
         opts[role].innerHTML = '';
         list.forEach((c) => {
           const b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.dataset.c = c;
@@ -368,16 +417,17 @@
           b.addEventListener('click', () => choose(role, c));
           opts[role].appendChild(b);
         });
+        if (role === 'c2') { const nb = document.createElement('button'); nb.type = 'button'; nb.className = 'none'; nb.title = 'Sem cor de destaque'; nb.setAttribute('aria-label', 'Sem cor de destaque'); nb.classList.toggle('is-on', semDestaque()); nb.addEventListener('click', () => { setColors(C1, C1); save(); paint(); }); opts.c2.appendChild(nb); if (semDestaque()) $$('button:not(.none)', opts.c2).forEach((x) => x.classList.remove('is-on')); }
         picks[role].value = cur;
         picks[role].parentElement.style.boxShadow = list.some((c) => c.toLowerCase() === cur.toLowerCase()) ? '' : `0 0 0 2px ${cur}`;
       });
     };
     const save = () => { st.c1 = C1; st.c2 = C2; store.set(st); };
-    const choose = (role, c) => { role === 'c1' ? setColors(c, C2) : setColors(C1, c); markSw(); save(); paint(); };
+    const choose = (role, c) => { role === 'c1' ? setColors(c, semDestaque() ? c : C2) : setColors(C1, c); markSw(); save(); paint(); };
+    document.addEventListener('chamma:cores', () => { save(); paint(); });
     picks.c1.addEventListener('input', () => choose('c1', picks.c1.value));
     picks.c2.addEventListener('input', () => choose('c2', picks.c2.value));
     $('#meSwap').addEventListener('click', () => { setColors(C2, C1); markSw(); save(); paint(); });
-    $$('.sw').forEach((b) => b.addEventListener('click', () => { if (pickSw(b.dataset.c)) { save(); paint(); } }));
 
     const applyLogo = (src) => phs.forEach((e) => { e.classList.add('has-img'); e.innerHTML = ''; const im = new Image(); im.src = src; im.alt = 'Logo da pousada'; e.appendChild(im); });
     const markSet = () => { const on = !!(st.logo || st.nome); meBtn.classList.toggle('is-set', on); meBtn.querySelector('span').textContent = on ? 'Minha marca ✓' : 'Usar minha logo'; };

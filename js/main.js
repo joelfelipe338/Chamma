@@ -68,30 +68,34 @@
   const lum = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
   const safe = (c) => { let x = c, i = 0; while (1.05 / (lum(x) + .05) < 4.5 && i++ < 24) x = mix(x, '#000000', .08); return x; };
   const models = document.getElementById('modelos');
-  const swatches = [...document.querySelectorAll('.swatch')];
   const same = (a, b) => a.toLowerCase() === b.toLowerCase();
-  let sel = ['#1f6f8b', '#e0a43a'];
+  // Uma linha para cada cor: principal (sempre tem) e destaque (pode ficar sem)
+  const cor = { c1: '#1f6f8b', c2: '#e0a43a' };
   const apply = () => {
-    const c1 = sel[0], c2 = sel[1] || sel[0], a = safe(c1);
+    const c1 = cor.c1, c2 = cor.c2 || cor.c1, a = safe(c1);
     models.style.setProperty('--accent', a);
     models.style.setProperty('--accent-soft', mix(c1, '#ffffff', 0.86));
     models.style.setProperty('--accent-deep', mix(a, '#17262b', 0.3));
     models.style.setProperty('--accent2', c2);
     models.style.setProperty('--accent2-ink', safe(c2));
-    swatches.forEach((x) => {
-      const n = sel.findIndex((c) => same(c, x.dataset.c)) + 1;
-      x.classList.toggle('is-on', n > 0); x.dataset.n = n || ''; x.setAttribute('aria-pressed', String(n > 0));
+    document.querySelectorAll('.cpk .swatch[data-c]').forEach((x) => {
+      const on = !!cor[x.dataset.role] && same(cor[x.dataset.role], x.dataset.c);
+      x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on));
     });
-  };
-  // Até duas cores: a terceira substitui a mais antiga; tocar numa marcada desmarca, mas sempre fica uma
-  swatches.forEach((sw) => sw.addEventListener('click', () => {
-    const c = sw.dataset.c;
-    if (sel.some((x) => same(x, c))) { if (sel.length < 2) return; sel = sel.filter((x) => !same(x, c)); }
-    else { sel.push(c); if (sel.length > 2) sel.shift(); }
-    apply();
+    document.querySelectorAll('.cpk [data-none]').forEach((x) => { x.classList.toggle('is-on', !cor.c2); x.setAttribute('aria-pressed', String(!cor.c2)); });
+    document.querySelectorAll('.cpk .swatch--any').forEach((l) => {
+      const inp = l.querySelector('input'), v = cor[inp.dataset.role];
+      const custom = v && ![...document.querySelectorAll(`.cpk .swatch[data-role=${inp.dataset.role}][data-c]`)].some((x) => same(x.dataset.c, v));
+      l.classList.toggle('is-on', !!custom); if (v) inp.value = v;
+    });
+    document.querySelectorAll('[data-dot]').forEach((d) => { const v = cor[d.dataset.dot]; d.style.setProperty('--d', v || '#fff'); d.style.backgroundImage = v ? '' : 'repeating-linear-gradient(135deg,transparent 0 3px,#cfc7b8 3px 4px)'; });
     // Leva as cores escolhidas para as demonstrações
-    try { const k = 'chamma-demo-marca', st = JSON.parse(localStorage.getItem(k)) || {}; st.c1 = sel[0]; st.c2 = sel[1] || sel[0]; localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
-  }));
+    try { const k = 'chamma-demo-marca', st = JSON.parse(localStorage.getItem(k)) || {}; st.c1 = cor.c1; st.c2 = cor.c2 || cor.c1; localStorage.setItem(k, JSON.stringify(st)); } catch (e) {}
+  };
+  document.querySelectorAll('.cpk .swatch[data-c]').forEach((sw) => sw.addEventListener('click', () => { cor[sw.dataset.role] = sw.dataset.c; apply(); }));
+  document.querySelectorAll('.cpk [data-none]').forEach((b) => b.addEventListener('click', () => { cor.c2 = null; apply(); }));
+  document.querySelectorAll('.cpk input[type=color]').forEach((i) => i.addEventListener('input', () => { cor[i.dataset.role] = i.value; apply(); }));
+  try { const st = JSON.parse(localStorage.getItem('chamma-demo-marca')) || {}; if (st.c1) { cor.c1 = st.c1; cor.c2 = st.c2 && !same(st.c2, st.c1) ? st.c2 : null; } } catch (e) {}
   apply();
 
   // Carrossel no celular: pontinhos que acompanham a rolagem
