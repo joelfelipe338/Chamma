@@ -41,7 +41,8 @@
     else { sel.push(c); if (sel.length > 2) sel.shift(); }
     setColors(sel[0], sel[1] || sel[0]); markSw(); return true;
   };
-  setColors('#1f6f8b', '#e0a43a'); markSw();
+  const B = document.body.dataset, DEF1 = B.c1 || '#1f6f8b', DEF2 = B.c2 || '#e0a43a', PROTO = B.proto || '';
+  setColors(DEF1, DEF2); markSw();
 
   // Revelação ao rolar
   const els = $$('.rv');
@@ -52,6 +53,7 @@
 
   // Cartão de reserva: calendário, hóspedes, quarto e valor; envia pelo WhatsApp
   const PRECOS = { 'Quarto Vista Mar': 320, 'Quarto Jardim': 260, 'Quarto Família': 420, 'Suíte Mar': 480, 'Suíte Jardim': 390, 'Suíte Varanda': 430 };
+  $$('select[name=room] option[data-price]').forEach((o) => { PRECOS[o.value] = +o.dataset.price; });
   const ROOMS = [...new Set($$('select[name=room] option').map((o) => o.value))];
   if (!ROOMS.length) ROOMS.push('Quarto Vista Mar');
   const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -101,7 +103,7 @@
     go.classList.toggle('is-off', !n);
     if (n) {
       const hosp = `${bk.ad} ${bk.ad > 1 ? 'adultos' : 'adulto'}${bk.cr ? `, ${bk.cr} ${bk.cr > 1 ? 'crianças' : 'criança'}` : ''}`;
-      const msg = `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n` +
+      const msg = (PROTO ? `Olá! Vi o protótipo do site da ${B.nome || 'pousada'} no modelo ${MODELO}.\n` : `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n`) +
         `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hosp}\n• Valor estimado: ${money(n * p)}\n` +
         `Quero um site assim para a minha pousada.`;
       go.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -180,7 +182,7 @@
 
   // Marca do visitante: logo, nome e as duas cores (tudo no navegador)
   const panel = $('#mePanel'), meBtn = $('#meBtn'), bg = $('#meBg');
-  const KEY = 'chamma-demo-marca';
+  const KEY = 'chamma-demo-marca' + (PROTO ? ':' + PROTO : '');
   const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } },
     set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
     del() { try { localStorage.removeItem(KEY); } catch (e) {} } };
@@ -306,7 +308,7 @@
       store.del(); st = {}; found = []; fileIn.value = ''; nomeIn.value = ''; fileTxt.textContent = 'Escolher a logo'; drop.classList.remove('has-file');
       phs.forEach((e, i) => { e.classList.remove('has-img'); e.innerHTML = orig.ph[i]; });
       applyNome(''); msg.textContent = '';
-      setColors('#1f6f8b', '#e0a43a'); markSw(); paint(); markSet();
+      setColors(DEF1, DEF2); markSw(); paint(); markSet();
     });
 
     // Restaura o que a pessoa já colocou em outro modelo
@@ -317,7 +319,7 @@
     paint(); markSet();
     // Ao abrir a demonstração, convida a usar a logo (uma vez por visita)
     let visto = false; try { visto = !!sessionStorage.getItem('chamma-demo-visto'); } catch (e) {}
-    if (!st.logo && !visto) setTimeout(() => open(true), 700);
+    if (!PROTO && !st.logo && !visto) setTimeout(() => open(true), 700);
   }
 
   // Carrossel no celular: pontinhos que acompanham a rolagem

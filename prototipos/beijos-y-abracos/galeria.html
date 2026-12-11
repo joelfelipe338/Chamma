@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="t-galeria">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pousada Beijos y Abraços · protótipo Galeria | Chamma</title>
+<meta name="description" content="Protótipo de site da Pousada Beijos y Abraços feito pela Chamma. Não é o site oficial da pousada.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../modelos/demo.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="has-demo" data-modelo="Galeria" data-proto="beijos-y-abracos" data-nome="Pousada Beijos y Abraços" data-c1="#1d5f7a" data-c2="#e2725b" style="font-family:'DM Sans',system-ui,sans-serif">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3d4"/><stop offset="1" stop-color="#e8f3ef"/></linearGradient>
+<linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f4b"/><stop offset=".55" stop-color="#4a7b80"/><stop offset=".85" stop-color="#e3a56e"/><stop offset="1" stop-color="#f4cd93"/></linearGradient>
+<linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f97ac"/><stop offset="1" stop-color="#1d6f80"/></linearGradient>
+<linearGradient id="g-pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd6e2"/><stop offset="1" stop-color="#2a9bb0"/></linearGradient>
+<linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe3"/><stop offset="1" stop-color="#e9dcc6"/></linearGradient>
+<symbol id="palm" viewBox="0 0 120 200"><path d="M64 200C68 140 66 100 56 60" stroke="#24382f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M56 60q-46-6-68 20q38-26 68-20zM56 60q46-14 70 12q-36-24-70-12zM56 60q-20-34-58-40q40 6 58 40zM56 60q26-38 66-38q-42 8-66 38zM56 60q4-34-10-56q20 20 10 56z" fill="#24382f"/></symbol>
+
+<symbol id="s-praia" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#g-sky)"/><circle cx="620" cy="140" r="56" fill="#fff4d6"/><path d="M0 300Q200 280 400 296T800 290V380H0Z" fill="url(#g-sea)"/><path d="M40 330h90M260 350h60M480 322h110M660 345h80" stroke="#fff" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M0 380Q400 350 800 390V600H0Z" fill="#f1dfba"/><path d="M0 440Q400 410 800 450V600H0Z" fill="#e8cfa2"/><use href="#palm" x="560" y="150" width="200" height="330"/><use href="#palm" x="650" y="210" width="150" height="250"/><path d="M220 470l0-110" stroke="#5a4636" stroke-width="5"/><path d="M140 372Q220 300 300 372Z" fill="var(--accent)"/><path d="M140 372Q180 340 220 372Z" fill="#fff" opacity=".35"/><rect x="170" y="470" width="110" height="14" rx="4" fill="#fff"/><rect x="170" y="462" width="110" height="10" rx="4" fill="var(--accent)" opacity=".7"/></symbol>
+
+<symbol id="s-por" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#g-dusk)"/><circle cx="560" cy="380" r="64" fill="#f9dca9"/><path d="M0 330C120 220 240 200 360 270 450 230 560 240 640 330Z" fill="#b8744e"/><path d="M0 330C120 220 240 200 360 270L340 330Z" fill="#9a5c3d"/><rect y="400" width="800" height="90" fill="#2c6672"/><path d="M60 430h90M300 450h70M520 425h120" stroke="#f3c98e" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/><path d="M0 480Q400 450 800 485V600H0Z" fill="#d9b985"/><use href="#palm" x="40" y="240" width="190" height="320"/></symbol>
+
+<symbol id="s-piscina" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#efe6d6"/><rect x="0" y="0" width="800" height="230" fill="url(#g-sky)"/><path d="M0 230h800v40H0z" fill="#e2d4bd"/><rect x="90" y="300" width="620" height="230" rx="26" fill="url(#g-pool)"/><path d="M140 360q60-18 120 0t120 0 120 0 120 0" stroke="#fff" stroke-opacity=".55" stroke-width="5" fill="none"/><path d="M180 440q60-18 120 0t120 0 120 0" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none"/><g transform="translate(110 250)"><rect width="150" height="18" rx="6" fill="#fff"/><rect x="0" y="-20" width="44" height="22" rx="6" fill="#fff" transform="rotate(-20 0 0)"/><rect x="10" y="4" width="130" height="10" rx="4" fill="var(--accent)" opacity=".8"/></g><g transform="translate(540 250)"><rect width="150" height="18" rx="6" fill="#fff"/><rect x="10" y="4" width="130" height="10" rx="4" fill="var(--accent)" opacity=".8"/></g><use href="#palm" x="650" y="20" width="170" height="280"/></symbol>
+
+<symbol id="s-quarto" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#g-wall)"/><rect x="470" y="70" width="250" height="260" rx="6" fill="#fff"/><rect x="484" y="84" width="222" height="232" fill="url(#g-sky)"/><rect x="484" y="230" width="222" height="40" fill="url(#g-sea)"/><rect x="484" y="270" width="222" height="46" fill="#f1dfba"/><path d="M595 84v232" stroke="#fff" stroke-width="8"/><rect x="0" y="470" width="800" height="130" fill="#d9c3a2"/><rect x="80" y="300" width="360" height="40" rx="10" fill="#8a6a4f"/><rect x="70" y="330" width="380" height="150" rx="18" fill="#fff"/><rect x="70" y="390" width="380" height="90" rx="18" fill="var(--accent)" opacity=".85"/><rect x="100" y="320" width="120" height="50" rx="16" fill="#fbf6ee"/><rect x="240" y="320" width="120" height="50" rx="16" fill="#fbf6ee"/><rect x="470" y="400" width="70" height="80" rx="8" fill="#a58460"/><path d="M505 400v-60" stroke="#5a4636" stroke-width="4"/><path d="M480 340h50l-10-40h-30z" fill="#f6d9a6"/></symbol>
+
+<symbol id="s-varanda" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="url(#g-sky)"/><path d="M0 330Q400 310 800 330V420H0Z" fill="url(#g-sea)"/><path d="M0 410Q400 395 800 415V600H0Z" fill="#f1dfba"/><rect x="0" y="0" width="800" height="60" fill="#8a6a4f"/><rect x="60" y="60" width="18" height="420" fill="#8a6a4f"/><rect x="720" y="60" width="18" height="420" fill="#8a6a4f"/><path d="M78 160Q400 360 720 160" stroke="#f6f0e4" stroke-width="10" fill="none"/><path d="M110 190Q400 380 690 190L700 210Q400 410 100 210Z" fill="var(--accent)" opacity=".85"/><path d="M0 470h800v130H0z" fill="#c9a77d"/><path d="M0 470h800" stroke="#a8895f" stroke-width="6"/></symbol>
+
+<symbol id="s-cafe" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#ead9bd"/><path d="M0 0h800v600H0z" fill="#e3cfae"/><g opacity=".25" stroke="#b9996f" stroke-width="3"><path d="M0 100h800M0 220h800M0 340h800M0 460h800"/></g><circle cx="300" cy="300" r="140" fill="#fff"/><circle cx="300" cy="300" r="105" fill="#f7f1e6"/><circle cx="260" cy="270" r="40" fill="#f3b25f"/><circle cx="330" cy="330" r="34" fill="#e7704d"/><path d="M240 340q40 30 90-6" stroke="#7aa34f" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="580" cy="200" r="70" fill="#fff"/><circle cx="580" cy="200" r="52" fill="#6b4630"/><path d="M650 190q40 0 40 30t-40 25" stroke="#fff" stroke-width="16" fill="none"/><rect x="520" y="360" width="190" height="120" rx="14" fill="var(--accent)" opacity=".85"/><rect x="540" y="380" width="150" height="80" rx="10" fill="#f6e3c3"/><circle cx="130" cy="500" r="50" fill="#fff"/><circle cx="130" cy="500" r="34" fill="#c9506a"/></symbol>
+
+<symbol id="s-jardim" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#cfe8df"/><path d="M0 380Q400 340 800 380V600H0Z" fill="#9cc59a"/><path d="M0 450Q400 420 800 455V600H0Z" fill="#7fb07e"/><use href="#palm" x="40" y="80" width="230" height="400"/><use href="#palm" x="560" y="60" width="240" height="420"/><path d="M150 300Q400 460 650 300" stroke="#f6f0e4" stroke-width="8" fill="none"/><path d="M170 320Q400 470 630 320L640 340Q400 500 160 340Z" fill="var(--accent)" opacity=".85"/><circle cx="400" cy="520" r="20" fill="#f3b25f"/><circle cx="440" cy="530" r="14" fill="#e7704d"/></symbol>
+
+<symbol id="s-noite" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect width="800" height="600" fill="#132a3a"/><circle cx="640" cy="110" r="40" fill="#f6eac9"/><g fill="#fff" opacity=".7"><circle cx="120" cy="80" r="2"/><circle cx="260" cy="140" r="2"/><circle cx="420" cy="60" r="2"/><circle cx="520" cy="170" r="2"/><circle cx="720" cy="220" r="2"/></g><rect x="160" y="250" width="480" height="240" fill="#efe3cf"/><path d="M130 250 400 120 670 250Z" fill="#6e4532"/><g fill="#f6c26b"><rect x="200" y="300" width="70" height="70"/><rect x="310" y="300" width="70" height="70"/><rect x="420" y="300" width="70" height="70"/><rect x="530" y="300" width="70" height="70"/></g><rect x="370" y="400" width="60" height="90" fill="var(--accent)"/><path d="M0 490h800v110H0z" fill="#1d3b2f"/><use href="#palm" x="20" y="200" width="170" height="300"/></symbol>
+
+<symbol id="s-mapa" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice"><rect width="500" height="400" fill="#eef2e6"/><path d="M0 0H500V120Q250 170 0 110Z" fill="#9fd2dc"/><path d="M60 330C160 260 300 300 460 220" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M200 400C220 300 260 220 240 150" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#d8e3c9"><rect x="40" y="170" width="90" height="60" rx="8"/><rect x="320" y="280" width="120" height="70" rx="8"/><rect x="300" y="150" width="80" height="50" rx="8"/></g><circle cx="250" cy="240" r="40" fill="var(--accent)" opacity=".18"/><path d="M250 250s-26-24-26-44a26 26 0 0 1 52 0c0 20-26 44-26 44z" fill="var(--accent)"/><circle cx="250" cy="206" r="9" fill="#fff"/></symbol>
+</defs></svg>
+<div class="demo" role="region" aria-label="Barra da demonstração">
+  <div class="demo__in">
+    <a class="demo__back" href="../../index.html#modelos"><img src="../../img/logo.png" alt="" width="26" height="26"><span>Voltar à Chamma</span></a>
+    <span class="demo__label">Protótipo para a Pousada Beijos y Abraços · modelo Galeria · fotos ilustrativas</span>
+    <div class="demo__sw" role="group" aria-label="Escolha até duas cores"><span>Cores:</span><button type="button" class="sw" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor azul"></button><button type="button" class="sw" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor dourado"></button><button type="button" class="sw" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor terracota"></button><button type="button" class="sw" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor verde"></button><button type="button" class="sw" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor marinho"></button><button type="button" class="sw" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor coral"></button></div>
+    <button type="button" class="demo__me" id="meBtn" aria-expanded="false" aria-controls="mePanel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 5h16v14H4zM15 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Usar minha logo</span></button>
+    <a class="demo__cta" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os%20e%20gostei%20do%20modelo%20Galeria." rel="noopener">Gostei deste</a>
+  </div>
+  <div class="me-bg" id="meBg" hidden></div>
+  <div class="me" id="mePanel" role="dialog" aria-labelledby="meT" hidden>
+    <button type="button" class="me__x" id="meX" aria-label="Fechar">×</button>
+    <p class="me__eyebrow">Demonstração do modelo Galeria</p>
+    <p class="me__t" id="meT">Veja este site com a sua marca</p>
+    <p class="me__intro">Envie a logo da pousada: o site troca a logo e puxa as cores dela na hora.</p>
+    <label class="me__file" id="meDrop"><input type="file" id="meLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="me__fileIco" aria-hidden="true">＋</span><span id="meFileTxt">Escolher a logo</span><small>PNG, JPG ou SVG</small></label>
+    <label class="me__lbl">Beijos y Abraços<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
+    <div class="me__cores">
+      <div class="me__role"><span>Cor principal</span><div class="me__opts" data-role="c1"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c1" aria-label="Escolher a cor principal"></label></div>
+      <div class="me__role"><span>Cor de destaque</span><div class="me__opts" data-role="c2"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c2" aria-label="Escolher a cor de destaque"></label></div>
+      <button type="button" class="me__swap" id="meSwap">⇄ Inverter as cores</button>
+    </div>
+    <p class="me__msg" id="meMsg" role="status"></p>
+    <div class="me__row"><button type="button" class="me__clear" id="meClear">Limpar</button><button type="button" class="me__ok" id="meOk">Ver o site</button></div>
+    <p class="me__priv">A imagem fica só no seu navegador. Nada é enviado.</p>
+  </div>
+</div>
+<nav class="dswitch" aria-label="Ver outro modelo"><span>Modelo</span><a href="vitrine.html">Vitrine</a><a href="galeria.html" class="is-on" aria-current="page">Galeria</a><a href="boutique.html">Boutique</a></nav>
+<header class="g-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="g-nav__name pn">Beijos y Abraços</span><nav aria-label="Seções"><a href="#fotos">Fotos</a><a href="#quartos">Quartos</a><a href="#comodidades">Comodidades</a></nav><a class="btn btn--acc" href="#reservar">Reservar</a></div></header>
+<main class="wrap">
+  <div class="g-head">
+    <div class="up">
+      <h1 class="pn pn-fx">Beijos y Abraços</h1>
+      <div class="g-tags"><span>Ponta Negra · Natal</span><span>9 min a pé da praia</span><span>Café incluso</span></div>
+    </div>
+    <p class="up up2">Piscina, jardim e café da manhã em buffet, pertinho da praia de Ponta Negra.</p>
+  </div>
+  <div class="g-mosaic up up3" id="fotos"><button type="button" class="g-tile g-tile--big" data-cap="Praia de Ponta Negra" aria-label="Ampliar foto: Praia de Ponta Negra"><svg class="scene" aria-hidden="true"><use href="#s-por" width="100%" height="100%"/></svg><span>Praia de Ponta Negra</span></button><button type="button" class="g-tile " data-cap="Piscina" aria-label="Ampliar foto: Piscina"><svg class="scene" aria-hidden="true"><use href="#s-piscina" width="100%" height="100%"/></svg><span>Piscina</span></button><button type="button" class="g-tile " data-cap="Quarto Família" aria-label="Ampliar foto: Quarto Família"><svg class="scene" aria-hidden="true"><use href="#s-quarto" width="100%" height="100%"/></svg><span>Quarto Família</span></button><button type="button" class="g-tile g-tile--hide" data-cap="Café da manhã" aria-label="Ampliar foto: Café da manhã"><svg class="scene" aria-hidden="true"><use href="#s-cafe" width="100%" height="100%"/></svg><span>Café da manhã</span></button><button type="button" class="g-tile g-tile--hide" data-cap="Varanda" aria-label="Ampliar foto: Varanda"><svg class="scene" aria-hidden="true"><use href="#s-varanda" width="100%" height="100%"/></svg><span>Varanda</span></button></div>
+
+  <div class="g-main">
+    <div>
+      <h2 class="rv" id="comodidades">Sobre a pousada</h2>
+      <p class="g-intro rv">Numa rua tranquila de Ponta Negra, a poucos minutos a pé da Escadaria e do calçadão. Quartos com ar-condicionado, piscina ao ar livre, jardim e recepção 24 horas para chegar a qualquer hora. Ilustrações no lugar das fotos: no site entram as fotos da pousada.</p>
+      <div class="g-amen rv"><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 13a17 17 0 0 1 24 0M9 18a11 11 0 0 1 16 0M13 23a5 5 0 0 1 8 0"/><circle cx="17" cy="27" r="1.5"/></svg>Wi-Fi grátis</div><div><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="7" width="26" height="10" rx="2"/><path d="M10 22q2 3 0 6M17 22q2 3 0 6M24 22q2 3 0 6"/></svg>Ar-condicionado</div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg>Café da manhã</div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22q3-3 6 0t6 0 6 0 6 0M4 28q3-3 6 0t6 0 6 0 6 0M10 20V6a3 3 0 0 1 6 0M20 20V6a3 3 0 0 1 6 0M10 12h10"/></svg>Piscina</div><div><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5 22v-5l3-7h18l3 7v5zM5 22v4M29 22v4"/><circle cx="10" cy="22" r="2"/><circle cx="24" cy="22" r="2"/></svg>Estacionamento grátis</div><div><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12"/><path d="M17 10v7l5 3"/></svg>Recepção 24 horas</div></div>
+      <h2 class="rv" id="quartos">Quartos</h2>
+      <div class="g-rooms"><article class="g-room rv"><div class="g-room__img"><svg class="scene" aria-hidden="true"><use href="#s-quarto" width="100%" height="100%"/></svg></div><div class="g-room__b"><h3>Quarto Duplo</h3><p>Até 2 pessoas · Ar-condicionado · Frigobar e TV</p><div class="g-room__row"><b>R$ 220 <small class="muted" style="font:400 14px Inter,sans-serif">/noite</small></b><a class="btn btn--acc" href="#reservar" data-room="Quarto Duplo">Escolher</a></div></div></article><article class="g-room rv"><div class="g-room__img"><svg class="scene" aria-hidden="true"><use href="#s-varanda" width="100%" height="100%"/></svg></div><div class="g-room__b"><h3>Duplo com Varanda</h3><p>Até 2 pessoas · Varanda · Cofre e frigobar</p><div class="g-room__row"><b>R$ 260 <small class="muted" style="font:400 14px Inter,sans-serif">/noite</small></b><a class="btn btn--acc" href="#reservar" data-room="Duplo com Varanda">Escolher</a></div></div></article><article class="g-room rv"><div class="g-room__img"><svg class="scene" aria-hidden="true"><use href="#s-jardim" width="100%" height="100%"/></svg></div><div class="g-room__b"><h3>Quarto Família</h3><p>Até 4 pessoas · Ar-condicionado · Frigobar e TV</p><div class="g-room__row"><b>R$ 340 <small class="muted" style="font:400 14px Inter,sans-serif">/noite</small></b><a class="btn btn--acc" href="#reservar" data-room="Quarto Família">Escolher</a></div></div></article></div>
+      <div class="g-reviews rv"><h3 style="font-size:24px">Avaliações no Google</h3><p>Aqui entram as avaliações reais dos hóspedes da Beijos y Abraços no Google, com a nota da pousada.</p></div>
+    </div>
+    <form class="g-side bk" id="reservar" aria-label="Pedir reserva">
+      <h2>Pedir reserva</h2>
+      <div class="row2"><label>Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
+<label>Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
+<label>Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
+</div>
+      <label>Quarto<select name="room"><option data-price="220">Quarto Duplo</option><option data-price="260">Duplo com Varanda</option><option data-price="340">Quarto Família</option></select></label>
+      <div class="bk__est"><span></span></div>
+      <a class="btn btn--wa bk__go" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
+      <p class="bk__note">A pousada confirma a disponibilidade na conversa.</p>
+    </form>
+  </div>
+</main>
+<div class="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="lb__close" aria-label="Fechar">×</button><div class="lb__box"></div><p class="lb__cap"></p></div>
+<footer class="ft"><div class="wrap ft__in">
+  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="ph pn">Beijos y Abraços</span></span>
+  <span>Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</span>
+  <span>Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
+</div></footer>
+<a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<script src="../../modelos/demo.js" defer></script>
+</body>
+</html>
