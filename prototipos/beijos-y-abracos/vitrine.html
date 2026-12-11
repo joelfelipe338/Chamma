@@ -9,7 +9,7 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../modelos/demo.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -46,7 +46,7 @@
     <span class="demo__label">Protótipo para a Pousada Beijos y Abraços · modelo Vitrine · fotos ilustrativas</span>
     <div class="demo__sw" role="group" aria-label="Escolha até duas cores"><span>Cores:</span><button type="button" class="sw" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor azul"></button><button type="button" class="sw" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor dourado"></button><button type="button" class="sw" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor terracota"></button><button type="button" class="sw" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor verde"></button><button type="button" class="sw" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor marinho"></button><button type="button" class="sw" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor coral"></button></div>
     <button type="button" class="demo__me" id="meBtn" aria-expanded="false" aria-controls="mePanel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 5h16v14H4zM15 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Usar minha logo</span></button>
-    <a class="demo__cta" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os%20e%20gostei%20do%20modelo%20Vitrine." rel="noopener">Gostei deste</a>
+    <a class="demo__cta" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20o%20prot%C3%B3tipo%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os%20e%20gostei%20do%20modelo%20Vitrine." rel="noopener">Gostei deste</a>
   </div>
   <div class="me-bg" id="meBg" hidden></div>
   <div class="me" id="mePanel" role="dialog" aria-labelledby="meT" hidden>
@@ -55,7 +55,7 @@
     <p class="me__t" id="meT">Veja este site com a sua marca</p>
     <p class="me__intro">Envie a logo da pousada: o site troca a logo e puxa as cores dela na hora.</p>
     <label class="me__file" id="meDrop"><input type="file" id="meLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="me__fileIco" aria-hidden="true">＋</span><span id="meFileTxt">Escolher a logo</span><small>PNG, JPG ou SVG</small></label>
-    <label class="me__lbl">Beijos y Abraços<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
+    <label class="me__lbl">Nome da pousada<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
     <div class="me__cores">
       <div class="me__role"><span>Cor principal</span><div class="me__opts" data-role="c1"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c1" aria-label="Escolher a cor principal"></label></div>
       <div class="me__role"><span>Cor de destaque</span><div class="me__opts" data-role="c2"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c2" aria-label="Escolher a cor de destaque"></label></div>
@@ -70,15 +70,15 @@
 <header class="v-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="v-nav__name pn">Beijos y Abraços</span><nav aria-label="Seções"><a href="#sobre">A pousada</a><a href="#quartos">Quartos</a><a href="#fotos">Fotos</a><a href="#local">Como chegar</a></nav></div></header>
 <main>
 <section class="v-hero">
-  <div class="v-hero__img"><svg class="scene" role="img" aria-label="Praia de Ponta Negra"><use href="#s-praia" width="100%" height="100%"/></svg></div>
+  <div class="v-hero__img"><img class="ph-img " src="../../modelos/fotos/praia-duna.webp" alt="Praia de Ponta Negra com o Morro do Careca" decoding="async"></div>
   <div class="wrap v-hero__in">
     <p class="v-eyebrow up">Ponta Negra · Natal/RN</p>
     <h1 class="up pn pn-fx">Beijos y Abraços</h1>
     <p class="v-hero__lead up up2">Piscina, café da manhã caprichado e a praia de Ponta Negra a poucos passos. O seu cantinho para curtir Natal.</p>
     <form class="v-bar bk up up3" id="reservar" aria-label="Pedir reserva">
-      <label>Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
-<label>Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
-<label>Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
+      <label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-date">Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-pax">Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
 <label>Quarto<select name="room"><option data-price="220">Quarto Duplo</option><option data-price="260">Duplo com Varanda</option><option data-price="340">Quarto Família</option></select></label>
       <a class="btn btn--wa bk__go" href="#" rel="noopener">Pedir reserva</a>
       <div class="v-bar__foot bk__est"><span></span><small class="muted">A pousada confirma a disponibilidade no WhatsApp.</small></div>
@@ -88,45 +88,42 @@
 
 <section class="v-sec" id="sobre"><div class="wrap v-about">
   <div class="rv">
+    <p class="kicker">A pousada</p>
     <h2>Seu cantinho em Ponta Negra</h2>
-    <p>A Beijos y Abraços fica numa rua tranquila de Ponta Negra, perto da Escadaria que desce para a praia e com restaurantes e o calçadão ao alcance de uma caminhada.</p>
-    <p>Depois de um dia de sol, a piscina e o jardim esperam por você. De manhã, café em buffet; à noite, a recepção 24 horas e o Wi-Fi grátis deixam tudo mais fácil.</p>
-    <div class="v-feats"><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg><b>Café da manhã</b><span>Buffet das 7h30 às 10h</span></div><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg><b>Perto da praia</b><span>Ponta Negra a poucos minutos a pé</span></div><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22q3-3 6 0t6 0 6 0 6 0M4 28q3-3 6 0t6 0 6 0 6 0M10 20V6a3 3 0 0 1 6 0M20 20V6a3 3 0 0 1 6 0M10 12h10"/></svg><b>Piscina</b><span>Ao ar livre, com jardim</span></div></div>
+    <p>A Beijos y Abraços fica numa rua tranquila de Ponta Negra, perto da Escadaria que desce para a praia e com restaurantes e o calçadão ao alcance de uma caminhada.</p><p>Depois de um dia de sol, a piscina e o jardim esperam por você. De manhã, café em buffet; a qualquer hora, recepção 24 horas e Wi-Fi grátis.</p>
+    <div class="v-feats"><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M6 13h18v8a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a4 4 0 0 1 0 8h-2M11 4c0 2 2 2 2 4M16 4c0 2 2 2 2 4"/></svg><b>Café da manhã</b><span>Buffet das 7h30 às 10h</span></div><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26q6-4 13 0t13 0"/><path d="M16 22V8M6 12a10 10 0 0 1 20 0z"/></svg><b>Perto da praia</b><span>Ponta Negra a 9 min a pé</span></div><div class="v-feat"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M4 22q3-3 6 0t6 0 6 0 6 0M4 28q3-3 6 0t6 0 6 0 6 0M10 20V6a3 3 0 0 1 6 0M20 20V6a3 3 0 0 1 6 0M10 12h10"/></svg><b>Piscina</b><span>Ao ar livre, com jardim</span></div></div>
   </div>
-  <div class="v-about__img rv"><svg class="scene" role="img" aria-label="Pôr do sol na praia"><use href="#s-por" width="100%" height="100%"/></svg></div>
+  <div class="v-about__img rv"><img class="ph-img " src="../../modelos/fotos/piscina-jardim.webp" alt="Piscina cercada de jardim tropical" loading="lazy" decoding="async"></div>
 </div></section>
 
-<section class="v-sec" id="quartos" style="padding-top:0"><div class="wrap">
-  <h2 class="rv">Quartos</h2>
-  <p class="muted rv" style="margin-top:10px">Todos com ar-condicionado, TV, frigobar e banheiro privativo. Preços ilustrativos.</p>
-  <div class="v-rooms"><article class="v-room rv"><div class="v-room__img"><svg class="scene" aria-hidden="true"><use href="#s-quarto" width="100%" height="100%"/></svg></div><div class="v-room__b"><h3>Quarto Duplo</h3><ul><li>Até 2 pessoas</li><li>Ar-condicionado</li><li>Frigobar e TV</li></ul><div class="v-room__row"><span class="v-price">R$ 220 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Quarto Duplo">Escolher</a></div></div></article><article class="v-room rv"><div class="v-room__img"><svg class="scene" aria-hidden="true"><use href="#s-varanda" width="100%" height="100%"/></svg></div><div class="v-room__b"><h3>Duplo com Varanda</h3><ul><li>Até 2 pessoas</li><li>Varanda</li><li>Cofre e frigobar</li></ul><div class="v-room__row"><span class="v-price">R$ 260 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Duplo com Varanda">Escolher</a></div></div></article><article class="v-room rv"><div class="v-room__img"><svg class="scene" aria-hidden="true"><use href="#s-jardim" width="100%" height="100%"/></svg></div><div class="v-room__b"><h3>Quarto Família</h3><ul><li>Até 4 pessoas</li><li>Ar-condicionado</li><li>Frigobar e TV</li></ul><div class="v-room__row"><span class="v-price">R$ 340 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Quarto Família">Escolher</a></div></div></article></div>
+<section class="v-sec v-sec--soft" id="quartos"><div class="wrap">
+  <div class="v-head rv"><div><p class="kicker">Hospedagem</p><h2>Quartos</h2></div><p class="muted">Todos com ar-condicionado, TV, frigobar e banheiro privativo. Preços ilustrativos.</p></div>
+  <div class="v-rooms"><article class="v-room rv"><div class="v-room__img"><img class="ph-img " src="../../modelos/fotos/quarto-duplo.webp" alt="Quarto Duplo" loading="lazy" decoding="async"></div><div class="v-room__b"><h3>Quarto Duplo</h3><ul><li>Até 2 pessoas</li><li>Ar-condicionado</li><li>Frigobar</li></ul><div class="v-room__row"><span class="v-price">R$ 220 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Quarto Duplo">Escolher</a></div></div></article><article class="v-room rv"><div class="v-room__img"><img class="ph-img " src="../../modelos/fotos/quarto-varanda.webp" alt="Duplo com Varanda" loading="lazy" decoding="async"></div><div class="v-room__b"><h3>Duplo com Varanda</h3><ul><li>Até 2 pessoas</li><li>Varanda com rede</li><li>Ar-condicionado</li></ul><div class="v-room__row"><span class="v-price">R$ 260 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Duplo com Varanda">Escolher</a></div></div></article><article class="v-room rv"><div class="v-room__img"><img class="ph-img " src="../../modelos/fotos/quarto-familia.webp" alt="Quarto Família" loading="lazy" decoding="async"></div><div class="v-room__b"><h3>Quarto Família</h3><ul><li>Até 4 pessoas</li><li>Cama de casal + solteiro</li><li>Ar-condicionado</li></ul><div class="v-room__row"><span class="v-price">R$ 340 <small>por noite</small></span><a class="btn btn--acc" href="#reservar" data-room="Quarto Família">Escolher</a></div></div></article></div>
 </div></section>
 
-<section class="v-sec" id="fotos" style="padding-top:0"><div class="wrap">
-  <h2 class="rv">Fotos</h2>
-  <p class="muted rv" style="margin-top:10px">Ilustrações no lugar das fotos. No site entram as fotos da pousada.</p>
-  <div class="v-gal rv"><div><svg class="scene" role="img" aria-label="Piscina"><use href="#s-piscina" width="100%" height="100%"/></svg></div><div><svg class="scene" role="img" aria-label="Café da manhã"><use href="#s-cafe" width="100%" height="100%"/></svg></div><div><svg class="scene" role="img" aria-label="Varanda com rede"><use href="#s-varanda" width="100%" height="100%"/></svg></div><div><svg class="scene" role="img" aria-label="Fachada à noite"><use href="#s-noite" width="100%" height="100%"/></svg></div><div><svg class="scene" role="img" aria-label="Jardim"><use href="#s-jardim" width="100%" height="100%"/></svg></div></div>
+<section class="v-sec" id="fotos"><div class="wrap">
+  <div class="v-head rv"><div><p class="kicker">Galeria</p><h2>Fotos</h2></div><p class="muted">Fotos ilustrativas. No site entram as fotos da pousada.</p></div>
+  <div class="v-gal rv"><div><img class="ph-img " src="../../modelos/fotos/piscina.webp" alt="Piscina" loading="lazy" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/cafe-mesa.webp" alt="Café da manhã" loading="lazy" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/varanda-rede.webp" alt="Varanda com rede" loading="lazy" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/fachada-noite.webp" alt="A pousada à noite" loading="lazy" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/flores.webp" alt="Jardim" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <section class="v-sec" id="local" style="padding-top:0"><div class="wrap v-loc">
   <div class="rv">
+    <p class="kicker">Localização</p>
     <h2>Como chegar</h2>
-    <p class="muted" style="margin-top:12px">Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN</p>
+    <p class="muted" style="margin-top:12px">Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</p>
     <ul><li><span>Praia de Ponta Negra</span><b>9 min a pé</b></li><li><span>Morro do Careca</span><b>1,4 km</b></li><li><span>Aeroporto de Natal</span><b>25 km</b></li></ul>
   </div>
-  <div class="v-map rv"><svg class="scene" role="img" aria-label="Mapa com a localização da pousada"><use href="#s-mapa" width="100%" height="100%"/></svg></div>
+  <div class="v-map rv"><svg class="scene" role="img" aria-label="Mapa com a localização"><use href="#s-mapa" width="100%" height="100%"/></svg></div>
 </div></section>
 
-<section class="v-sec" style="padding-top:0"><div class="wrap">
-  <div class="v-cta rv"><h2>Reserve direto com a Beijos y Abraços</h2><a class="btn btn--wa" href="#reservar">Pedir reserva pelo WhatsApp</a></div>
-</div></section>
+<section class="v-cta-wrap"><div class="v-cta-bg"><img class="ph-img " src="../../modelos/fotos/por-do-sol.webp" alt="" loading="lazy" decoding="async"></div><div class="wrap v-cta rv"><div><p class="kicker">Reserva direta</p><h2>Reserve direto com a Beijos y Abraços</h2><p>Sem intermediários: o seu pedido chega direto na recepção.</p></div><a class="btn btn--wa" href="#reservar">Pedir reserva pelo WhatsApp</a></div></section>
 </main>
 <footer class="ft"><div class="wrap ft__in">
-  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="ph pn">Beijos y Abraços</span></span>
+  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Beijos y Abraços</span></span>
   <span>Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</span>
-  <span>Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
+  <span class="ft__note">Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
 </div></footer>
-<a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
 <script src="../../modelos/demo.js" defer></script>
 </body>
 </html>

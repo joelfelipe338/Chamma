@@ -46,7 +46,7 @@
     <span class="demo__label">Protótipo para a Pousada Beijos y Abraços · modelo Boutique · fotos ilustrativas</span>
     <div class="demo__sw" role="group" aria-label="Escolha até duas cores"><span>Cores:</span><button type="button" class="sw" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor azul"></button><button type="button" class="sw" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor dourado"></button><button type="button" class="sw" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor terracota"></button><button type="button" class="sw" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor verde"></button><button type="button" class="sw" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor marinho"></button><button type="button" class="sw" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor coral"></button></div>
     <button type="button" class="demo__me" id="meBtn" aria-expanded="false" aria-controls="mePanel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 5h16v14H4zM15 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Usar minha logo</span></button>
-    <a class="demo__cta" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os%20e%20gostei%20do%20modelo%20Boutique." rel="noopener">Gostei deste</a>
+    <a class="demo__cta" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20o%20prot%C3%B3tipo%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os%20e%20gostei%20do%20modelo%20Boutique." rel="noopener">Gostei deste</a>
   </div>
   <div class="me-bg" id="meBg" hidden></div>
   <div class="me" id="mePanel" role="dialog" aria-labelledby="meT" hidden>
@@ -55,7 +55,7 @@
     <p class="me__t" id="meT">Veja este site com a sua marca</p>
     <p class="me__intro">Envie a logo da pousada: o site troca a logo e puxa as cores dela na hora.</p>
     <label class="me__file" id="meDrop"><input type="file" id="meLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="me__fileIco" aria-hidden="true">＋</span><span id="meFileTxt">Escolher a logo</span><small>PNG, JPG ou SVG</small></label>
-    <label class="me__lbl">Beijos y Abraços<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
+    <label class="me__lbl">Nome da pousada<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
     <div class="me__cores">
       <div class="me__role"><span>Cor principal</span><div class="me__opts" data-role="c1"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c1" aria-label="Escolher a cor principal"></label></div>
       <div class="me__role"><span>Cor de destaque</span><div class="me__opts" data-role="c2"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c2" aria-label="Escolher a cor de destaque"></label></div>
@@ -67,7 +67,7 @@
   </div>
 </div>
 <nav class="dswitch" aria-label="Ver outro modelo"><span>Modelo</span><a href="vitrine.html">Vitrine</a><a href="galeria.html">Galeria</a><a href="boutique.html" class="is-on" aria-current="page">Boutique</a></nav>
-<header class="b-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="b-nav__name pn">Beijos y Abraços</span><nav aria-label="Seções"><a href="#casa">A casa</a><a href="#suites">Quartos</a><a href="#reservar">Reservas</a></nav></div></header>
+<header class="b-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="b-nav__name pn">Beijos y Abraços</span><nav aria-label="Seções"><a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#reservar">Reservas</a></nav></div></header>
 <main>
 <section class="b-hero">
   <div class="b-hero__text">
@@ -75,28 +75,27 @@
     <p class="b-kicker up">Ponta Negra · Natal · Rio Grande do Norte</p>
     <h1 class="up up2">Beijos, abraços e <em>mar</em> em Ponta Negra.</h1>
     <p class="up up3">Uma pousada com nome de carinho, piscina no jardim e a praia mais famosa de Natal a poucos minutos a pé.</p>
-    <div class="up up3"><a class="btn btn--acc" style="border-radius:2px" href="#reservar">Pedir reserva</a></div>
+    <div class="up up3"><a class="btn btn--acc b-btn" href="#reservar">Pedir reserva</a></div>
   </div>
-  <div class="b-hero__pics"><div class="top"><svg class="scene" role="img" aria-label="Jardim da pousada"><use href="#s-jardim" width="100%" height="100%"/></svg></div><div><svg class="scene" role="img" aria-label="Praia"><use href="#s-praia" width="100%" height="100%"/></svg></div></div>
+  <div class="b-hero__pics"><div class="top"><img class="ph-img " src="../../modelos/fotos/jardim-rede.webp" alt="Rede no jardim tropical" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/por-do-sol.webp" alt="Pôr do sol na praia" decoding="async"></div></div>
 </section>
 
 <div class="wrap">
   <section class="b-split" id="casa">
-    <div class="b-split__img rv"><svg class="scene" role="img" aria-label="Varanda com rede"><use href="#s-varanda" width="100%" height="100%"/></svg></div>
+    <div class="b-split__img rv"><img class="ph-img " src="../../modelos/fotos/varanda.webp" alt="Varanda de madeira com rede" loading="lazy" decoding="async"></div>
     <div class="rv">
-      <p class="b-kicker">A casa</p>
-      <h2>Feita para quem quer Natal sem pressa</h2>
-      <p>Manhãs com café em buffet, tardes entre a praia e a piscina, noites no calçadão de Ponta Negra. A Beijos y Abraços é o ponto de partida tranquilo para tudo isso.</p>
-      <p>Recepção 24 horas, Wi-Fi e estacionamento grátis: o básico bem feito para você só pensar em aproveitar.</p>
+      <p class="b-kicker b-kicker--line">A casa</p>
+      <h2>Feita para quem quer <em>Natal sem pressa</em></h2>
+      <p>Manhãs com café em buffet, tardes entre a praia e a piscina, noites no calçadão de Ponta Negra. A Beijos y Abraços é o ponto de partida tranquilo para tudo isso.</p><p>Recepção 24 horas, Wi-Fi e estacionamento grátis: o básico bem feito para você só pensar em aproveitar.</p>
     </div>
   </section>
 
-  <section class="b-split b-split--rev" id="suites" style="padding-top:0">
-    <div class="b-split__img rv"><svg class="scene" role="img" aria-label="Suíte com vista para o mar"><use href="#s-quarto" width="100%" height="100%"/></svg></div>
+  <section class="b-split b-split--rev" id="quartos" style="padding-top:0">
+    <div class="b-split__img rv"><img class="ph-img " src="../../modelos/fotos/quarto-palha.webp" alt="Quarto com cabeceira de palha e luz natural" loading="lazy" decoding="async"></div>
     <div class="rv">
-      <p class="b-kicker">Os quartos</p>
-      <h2>Escolha o seu jeito de ficar</h2>
-      <ul class="b-list"><li data-room="Quarto Duplo"><b>Quarto Duplo</b><span>a partir de R$ 220</span></li><li data-room="Duplo com Varanda"><b>Duplo com Varanda</b><span>a partir de R$ 260</span></li><li data-room="Quarto Família"><b>Quarto Família</b><span>a partir de R$ 340</span></li></ul>
+      <p class="b-kicker b-kicker--line">Os quartos</p>
+      <h2>Escolha o seu <em>jeito de ficar</em></h2>
+      <ul class="b-list"><li data-room="Quarto Duplo"><b>Quarto Duplo</b><span>a partir de <strong>R$ 220</strong></span></li><li data-room="Duplo com Varanda"><b>Duplo com Varanda</b><span>a partir de <strong>R$ 260</strong></span></li><li data-room="Quarto Família"><b>Quarto Família</b><span>a partir de <strong>R$ 340</strong></span></li></ul>
     </div>
   </section>
 </div>
@@ -107,22 +106,22 @@
   <form class="b-book__card bk rv" aria-label="Pedir reserva">
     <p class="b-kicker">Reservas</p>
     <h2>Fale direto com a casa</h2>
-    <div class="b-book__grid"><label>Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
-<label>Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
-<label>Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
+    <div class="b-book__grid"><label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-date">Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-pax">Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
 <label>Quarto<select name="room"><option data-price="220">Quarto Duplo</option><option data-price="260">Duplo com Varanda</option><option data-price="340">Quarto Família</option></select></label></div>
     <div class="bk__est" style="justify-content:center;margin-bottom:16px"><span></span></div>
-    <a class="btn btn--acc bk__go" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
+    <a class="btn btn--acc bk__go b-btn" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
     <p class="bk__note" style="margin-top:12px">A pousada confirma a disponibilidade na conversa.</p>
   </form>
 </div></section>
 </main>
 <footer class="ft"><div class="wrap ft__in">
-  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="ph pn">Beijos y Abraços</span></span>
+  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Beijos y Abraços</span></span>
   <span>Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</span>
-  <span>Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
+  <span class="ft__note">Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
 </div></footer>
-<a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1!%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
 <script src="../../modelos/demo.js" defer></script>
 </body>
 </html>
