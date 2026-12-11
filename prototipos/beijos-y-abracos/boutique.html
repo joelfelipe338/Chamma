@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="t-boutique">
+<html lang="pt-BR" class="t-bx">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,11 +9,12 @@
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../modelos/demo.css">
+<link rel="stylesheet" href="../../modelos/boutique.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="has-demo" data-modelo="Boutique" data-proto="beijos-y-abracos" data-nome="Pousada Beijos y Abraços" data-c1="#1d5f7a" data-c2="#e2725b" style="font-family:'Jost',system-ui,sans-serif">
+<body class="has-demo" data-modelo="Boutique" data-proto="beijos-y-abracos" data-nome="Pousada Beijos y Abraços" data-c1="#1d5f7a" data-c2="#e2725b">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc3d4"/><stop offset="1" stop-color="#e8f3ef"/></linearGradient>
 <linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173f4b"/><stop offset=".55" stop-color="#4a7b80"/><stop offset=".85" stop-color="#e3a56e"/><stop offset="1" stop-color="#f4cd93"/></linearGradient>
@@ -67,61 +68,103 @@
   </div>
 </div>
 <nav class="dswitch" aria-label="Ver outro modelo"><span>Modelo</span><a href="vitrine.html">Vitrine</a><a href="galeria.html">Galeria</a><a href="boutique.html" class="is-on" aria-current="page">Boutique</a></nav>
-<header class="b-nav"><div class="wrap"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="b-nav__name pn">Beijos y Abraços</span><nav aria-label="Seções"><a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#reservar">Reservas</a></nav></div></header>
+<header class="bx-nav" id="bxNav"><div class="wrap">
+  <nav aria-label="Seções"><a href="#casa">A casa</a><a href="#quartos">Quartos</a><a href="#experiencias">Experiências</a></nav>
+  <span class="bx-nav__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="bx-nav__name pn">Beijos y Abraços</span></span>
+  <a class="bx-nav__cta" href="#reservar">Reservas</a>
+</div></header>
 <main>
-<section class="b-hero">
-  <div class="b-hero__text">
-    <p class="b-name pn pn-fx up">Beijos y Abraços</p>
-    <p class="b-kicker up">Ponta Negra · Natal · Rio Grande do Norte</p>
-    <h1 class="up up2">Beijos, abraços e <em>mar</em> em Ponta Negra.</h1>
-    <p class="up up3">Uma pousada com nome de carinho, piscina no jardim e a praia mais famosa de Natal a poucos minutos a pé.</p>
-    <div class="up up3"><a class="btn btn--acc b-btn" href="#reservar">Pedir reserva</a></div>
+<section class="bx-hero">
+  <div class="bx-hero__panel">
+    <div class="bx-hero__in">
+      <p class="bx-kick up">Ponta Negra · Natal · Rio Grande do Norte</p>
+      <p class="bx-name pn pn-fx up">Beijos y Abraços</p>
+      <h1 class="up up2">Beijos, abraços e <em>mar</em> em Ponta Negra.</h1>
+      <p class="bx-hero__lead up up3">Uma pousada com nome de carinho, piscina no jardim e a praia mais famosa de Natal a poucos minutos a pé.</p>
+      <a class="bx-btn bx-btn--light up up3" href="#reservar">Consultar datas</a>
+    </div>
+    <span class="bx-hero__scroll" aria-hidden="true">Role para conhecer</span>
   </div>
-  <div class="b-hero__pics"><div class="top"><img class="ph-img " src="../../modelos/fotos/jardim-rede.webp" alt="Rede no jardim tropical" decoding="async"></div><div><img class="ph-img " src="../../modelos/fotos/por-do-sol.webp" alt="Pôr do sol na praia" decoding="async"></div></div>
+  <div class="bx-hero__pics">
+    <div class="bx-hero__a" data-parallax="0.12"><img class="ph-img " src="../../modelos/fotos/varanda.webp" alt="Rede no jardim tropical" decoding="async"></div>
+    <div class="bx-hero__b" data-parallax="-0.08"><img class="ph-img " src="../../modelos/fotos/por-do-sol.webp" alt="Pôr do sol na praia" decoding="async"></div>
+  </div>
 </section>
 
-<div class="wrap">
-  <section class="b-split" id="casa">
-    <div class="b-split__img rv"><img class="ph-img " src="../../modelos/fotos/varanda.webp" alt="Varanda de madeira com rede" loading="lazy" decoding="async"></div>
-    <div class="rv">
-      <p class="b-kicker b-kicker--line">A casa</p>
-      <h2>Feita para quem quer <em>Natal sem pressa</em></h2>
-      <p>Manhãs com café em buffet, tardes entre a praia e a piscina, noites no calçadão de Ponta Negra. A Beijos y Abraços é o ponto de partida tranquilo para tudo isso.</p><p>Recepção 24 horas, Wi-Fi e estacionamento grátis: o básico bem feito para você só pensar em aproveitar.</p>
-    </div>
-  </section>
+<section class="bx-sec bx-casa" id="casa"><div class="wrap">
+  <p class="bx-chap rv"><span>I</span>A casa</p>
+  <p class="bx-lede rv">Desde 2006, a Beijos y Abraços recebe hóspedes de todo o mundo em Ponta Negra, a poucos minutos a pé da praia e com o Morro do Careca ali perto.</p>
+  <div class="bx-casa__grid">
+    <div class="bx-casa__img bx-clip rv"><img class="ph-img " src="../../modelos/fotos/jardim-rede.webp" alt="Varanda de madeira com rede" loading="lazy" decoding="async"></div>
+    <div class="bx-casa__txt rv"><h2>Feita para quem quer <em>Natal sem pressa</em></h2><p>Manhãs com café em buffet, tardes entre a praia e a piscina, noites no calçadão. Recepção 24 horas, Wi-Fi e estacionamento grátis para você só pensar em aproveitar.</p><p class="bx-sign">Equipe Beijos y Abraços</p></div>
+  </div>
+</div></section>
 
-  <section class="b-split b-split--rev" id="quartos" style="padding-top:0">
-    <div class="b-split__img rv"><img class="ph-img " src="../../modelos/fotos/quarto-palha.webp" alt="Quarto com cabeceira de palha e luz natural" loading="lazy" decoding="async"></div>
-    <div class="rv">
-      <p class="b-kicker b-kicker--line">Os quartos</p>
-      <h2>Escolha o seu <em>jeito de ficar</em></h2>
-      <ul class="b-list"><li data-room="Quarto Duplo"><b>Quarto Duplo</b><span>a partir de <strong>R$ 220</strong></span></li><li data-room="Duplo com Varanda"><b>Duplo com Varanda</b><span>a partir de <strong>R$ 260</strong></span></li><li data-room="Quarto Família"><b>Quarto Família</b><span>a partir de <strong>R$ 340</strong></span></li></ul>
-    </div>
-  </section>
-</div>
+<section class="bx-sec bx-quartos" id="quartos"><div class="wrap">
+  <p class="bx-chap rv"><span>II</span>Os quartos</p>
+  <h2 class="bx-center rv">Escolha o seu <em>jeito de ficar</em></h2>
+  <div class="bx-rooms"><article class="bx-room">
+      <div class="bx-room__img bx-clip rv"><img class="ph-img " src="../../modelos/fotos/quarto-duplo.webp" alt="Quarto Duplo" loading="lazy" decoding="async"></div>
+      <div class="bx-room__txt rv"><span class="bx-num">01</span><h3>Quarto Duplo</h3><p>Cama de casal, roupa de cama branquinha e luz suave para descansar depois da praia.</p>
+        <ul><li>Até 2 pessoas</li><li>Ar-condicionado</li><li>Frigobar</li></ul>
+        <div class="bx-room__row"><span class="bx-price">a partir de <b>R$ 220</b> por noite</span><a class="bx-btn" href="#reservar" data-room="Quarto Duplo">Reservar</a></div></div>
+    </article><article class="bx-room bx-room--rev">
+      <div class="bx-room__img bx-clip rv"><img class="ph-img " src="../../modelos/fotos/quarto-varanda.webp" alt="Duplo com Varanda" loading="lazy" decoding="async"></div>
+      <div class="bx-room__txt rv"><span class="bx-num">02</span><h3>Duplo com Varanda</h3><p>A varanda com rede é o lugar certo para o fim de tarde.</p>
+        <ul><li>Até 2 pessoas</li><li>Varanda com rede</li><li>Ar-condicionado</li></ul>
+        <div class="bx-room__row"><span class="bx-price">a partir de <b>R$ 260</b> por noite</span><a class="bx-btn" href="#reservar" data-room="Duplo com Varanda">Reservar</a></div></div>
+    </article><article class="bx-room">
+      <div class="bx-room__img bx-clip rv"><img class="ph-img " src="../../modelos/fotos/quarto-familia.webp" alt="Quarto Família" loading="lazy" decoding="async"></div>
+      <div class="bx-room__txt rv"><span class="bx-num">03</span><h3>Quarto Família</h3><p>Espaço para a família toda, com conforto e silêncio.</p>
+        <ul><li>Até 4 pessoas</li><li>Cama de casal + solteiro</li><li>Ar-condicionado</li></ul>
+        <div class="bx-room__row"><span class="bx-price">a partir de <b>R$ 340</b> por noite</span><a class="bx-btn" href="#reservar" data-room="Quarto Família">Reservar</a></div></div>
+    </article></div>
+</div></section>
 
-<section class="b-quote"><div class="wrap rv"><p>Chegue como hóspede, vá embora com saudade.</p><small>Pousada Beijos y Abraços · Ponta Negra</small></div></section>
+<section class="bx-quote">
+  <div class="bx-quote__img" data-parallax="0.22"><img class="ph-img " src="../../modelos/fotos/piscina-jardim.webp" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap bx-quote__in rv"><span class="bx-quote__mark" aria-hidden="true">“</span><blockquote>Amizade, gentileza, paz e amor: é o ar que se respira por aqui.</blockquote><small>Pousada Beijos y Abraços · Ponta Negra</small></div>
+</section>
 
-<section class="b-book" id="reservar"><div class="wrap">
-  <form class="b-book__card bk rv" aria-label="Pedir reserva">
-    <p class="b-kicker">Reservas</p>
-    <h2>Fale direto com a casa</h2>
-    <div class="b-book__grid"><label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
+<section class="bx-sec bx-exps" id="experiencias"><div class="wrap">
+  <p class="bx-chap rv"><span>III</span>Experiências</p>
+  <h2 class="bx-center rv">Natal <em>pertinho de você</em></h2>
+  <ul class="bx-exps__list"><li class="bx-exp rv" data-img="../../modelos/fotos/praia-calcadao.webp"><span class="bx-exp__n">I</span><span class="bx-exp__t">Praia de Ponta Negra</span><span class="bx-exp__d">9 min a pé</span><span class="bx-exp__thumb"><img class="ph-img " src="../../modelos/fotos/praia-calcadao.webp" alt="Praia de Ponta Negra" loading="lazy" decoding="async"></span></li><li class="bx-exp rv" data-img="../../modelos/fotos/praia-duna.webp"><span class="bx-exp__n">II</span><span class="bx-exp__t">Morro do Careca</span><span class="bx-exp__d">1,4 km</span><span class="bx-exp__thumb"><img class="ph-img " src="../../modelos/fotos/praia-duna.webp" alt="Morro do Careca" loading="lazy" decoding="async"></span></li><li class="bx-exp rv" data-img="../../modelos/fotos/por-do-sol.webp"><span class="bx-exp__n">III</span><span class="bx-exp__t">Fim de tarde no calçadão</span><span class="bx-exp__d">Ponta Negra</span><span class="bx-exp__thumb"><img class="ph-img " src="../../modelos/fotos/por-do-sol.webp" alt="Fim de tarde no calçadão" loading="lazy" decoding="async"></span></li><li class="bx-exp rv" data-img="../../modelos/fotos/flores.webp"><span class="bx-exp__n">IV</span><span class="bx-exp__t">Dunas e passeios de buggy</span><span class="bx-exp__d">Litoral norte</span><span class="bx-exp__thumb"><img class="ph-img " src="../../modelos/fotos/flores.webp" alt="Dunas e passeios de buggy" loading="lazy" decoding="async"></span></li></ul>
+  <div class="bx-float" aria-hidden="true"><img alt=""></div>
+</div></section>
+
+<section class="bx-sec bx-trio"><div class="wrap bx-trio__in"><div class="bx-trio__i bx-clip rv" style="--d:0ms"><img class="ph-img " src="../../modelos/fotos/varanda-rede.webp" alt="A rede" loading="lazy" decoding="async"><span>A rede</span></div><div class="bx-trio__i bx-clip rv" style="--d:150ms"><img class="ph-img " src="../../modelos/fotos/cafe-mesa.webp" alt="O café" loading="lazy" decoding="async"><span>O café</span></div><div class="bx-trio__i bx-clip rv" style="--d:300ms"><img class="ph-img " src="../../modelos/fotos/fachada-noite.webp" alt="A casa à noite" loading="lazy" decoding="async"><span>A casa à noite</span></div></div><p class="bx-note">Fotos ilustrativas. No site entram as fotos da pousada.</p></section>
+
+<section class="bx-sec bx-book" id="reservar"><div class="wrap bx-book__in">
+  <div class="bx-book__txt rv">
+    <p class="bx-chap"><span>IV</span>Reservas</p>
+    <h2>Fale direto <em>com a casa</em></h2>
+    <p>Escolha as datas e o quarto. O pedido chega no WhatsApp da pousada, sem intermediários, e a confirmação vem na conversa.</p>
+    <p class="bx-loc">Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544<br>Praia de Ponta Negra <b>9 min a pé</b> · Morro do Careca <b>1,4 km</b> · Aeroporto de Natal <b>25 km</b></p>
+  </div>
+  <form class="bx-card bk rv" aria-label="Pedir reserva">
+    <div class="bx-card__grid"><label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
 <label class="f-date">Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
 <label class="f-pax">Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
 <label>Quarto<select name="room"><option data-price="220">Quarto Duplo</option><option data-price="260">Duplo com Varanda</option><option data-price="340">Quarto Família</option></select></label></div>
-    <div class="bk__est" style="justify-content:center;margin-bottom:16px"><span></span></div>
-    <a class="btn btn--acc bk__go b-btn" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
-    <p class="bk__note" style="margin-top:12px">A pousada confirma a disponibilidade na conversa.</p>
+    <div class="bk__est"><span></span></div>
+    <a class="bx-btn bx-btn--full bk__go" href="#" rel="noopener">Pedir reserva pelo WhatsApp</a>
   </form>
 </div></section>
+
+<section class="bx-sec bx-faq"><div class="wrap bx-faq__in">
+  <p class="bx-chap rv"><span>V</span>Antes de vir</p>
+  <div class="bx-faq__list rv"><details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in a partir das 14h e check-out até as 12h.</p></details><details><summary>O café da manhã está incluso?</summary><p>Sim, em buffet, das 7h30 às 10h.</p></details><details><summary>Tem estacionamento?</summary><p>Sim, gratuito, sujeito à disponibilidade de vagas.</p></details><details><summary>Aceita animais?</summary><p>Não aceitamos animais de estimação, apenas animais de serviço.</p></details></div>
+</div></section>
 </main>
-<footer class="ft"><div class="wrap ft__in">
-  <span class="ft__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Beijos y Abraços</span></span>
-  <span>Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</span>
-  <span class="ft__note">Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</span>
+<footer class="bx-foot"><div class="wrap">
+  <div class="bx-foot__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Beijos y Abraços</span></div>
+  <p>Rua Vereador Manoel Sátiro, 135 · Ponta Negra · Natal/RN · (84) 3219-2544</p>
+  <p class="bx-foot__note">Protótipo feito pela <a href="../../index.html">Chamma</a> para apresentação. Não é o site oficial da pousada.</p>
 </div></footer>
+<div class="bx-mbar"><a href="#reservar" class="bx-btn bx-btn--full">Consultar datas</a></div>
 <a class="wa-float" href="https://wa.me/5584900000000?text=Ol%C3%A1%21%20Vi%20o%20prot%C3%B3tipo%20do%20site%20da%20Pousada%20Beijos%20y%20Abra%C3%A7os." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
 <script src="../../modelos/demo.js" defer></script>
+<script src="../../modelos/boutique.js" defer></script>
 </body>
 </html>
