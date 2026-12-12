@@ -169,11 +169,50 @@
   const bk = { ci: null, co: null, ad: 2, cr: 0, room: ROOMS[0], picked: false, step: 'ci' };
   const noites = () => bk.ci && bk.co ? Math.round((bk.co - bk.ci) / 864e5) : 0;
   const preco = () => PRECOS[bk.room] || 300;
+
+  // ---- Reserva direta segura (body data-reserva="direta"): datas ocupadas, preço por noite e pagamento no site.
+  // Na pousada real, a agenda e os preços vêm do motor de reservas, ligado ao Booking e ao Airbnb.
+  const DIRETA = B.reserva === 'direta';
+  const ymd = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const OCUP = {};
+  if (DIRETA) {
+    // Agenda fictícia e estável: blocos de 2 a 4 noites ocupadas por quarto
+    const rng = (a) => () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    ROOMS.forEach((r, i) => {
+      const rnd = rng(9173 * (i + 1) + hoje.getMonth()), set = OCUP[r] = new Set();
+      let d = addD(hoje, 1 + Math.floor(rnd() * 3));
+      const fim = addD(hoje, 420);
+      while (d < fim) {
+        const len = 2 + Math.floor(rnd() * 3);
+        for (let k = 0; k < len; k++) set.add(ymd(addD(d, k)));
+        d = addD(d, len + 3 + Math.floor(rnd() * 8));
+      }
+    });
+  }
+  const livre = (r, d) => !DIRETA || !OCUP[r] || !OCUP[r].has(ymd(d));
+  const alta = (d) => (d.getMonth() === 11 && d.getDate() >= 26) || (d.getMonth() === 0 && d.getDate() <= 6);
+  const precoNoite = (r, d) => {
+    const b = PRECOS[r] || 300; if (!DIRETA) return b;
+    let f = 1; if (d.getDay() === 5 || d.getDay() === 6) f += .15; if (alta(d)) f += .3;
+    return Math.round(b * f / 10) * 10;
+  };
+  const noitesDe = (ci, co) => { const a = []; for (let d = ci; d < co; d = addD(d, 1)) a.push(d); return a; };
+  const totalDe = (r) => bk.ci && bk.co ? noitesDe(bk.ci, bk.co).reduce((s, d) => s + precoNoite(r, d), 0) : 0;
+  const total = () => DIRETA ? totalDe(bk.room) : noites() * preco();
+  const cabe = (r) => !bk.ci || !bk.co || noitesDe(bk.ci, bk.co).every((d) => livre(r, d));
+  // Última saída possível: o dia da primeira noite ocupada depois da entrada (no máximo 30 noites)
+  const limiteSaida = () => { let d = addD(bk.ci, 1); for (let k = 0; k < 29 && livre(bk.room, d); k++) d = addD(d, 1); return d; };
+  let aviso = '';
+  const setRoom = (r) => {
+    bk.room = r; bk.picked = true; aviso = '';
+    if (DIRETA && !cabe(r)) { aviso = `O ${r} está ocupado em parte dessas datas. Escolha outras.`; bk.ci = bk.co = null; bk.step = 'ci'; }
+  };
   const hospTxt = () => `${bk.ad} ${bk.ad > 1 ? 'adultos' : 'adulto'}${bk.cr ? `, ${bk.cr} ${bk.cr > 1 ? 'crianças' : 'criança'}` : ''}`;
   const waLink = () => {
     const n = noites();
     const msg = (PROTO ? `Olá! Vi o protótipo do site da ${B.nome || 'pousada'} no modelo ${MODELO}.\n` : `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n`) +
-      `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hospTxt()}\n• Valor estimado: ${money(n * preco())}\n` +
+      `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hospTxt()}\n• Valor estimado: ${money(total())}\n` +
       `Quero um site assim para a minha pousada.`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   };
@@ -183,7 +222,7 @@
     <div class="cal__wd"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="cal__days"></div>`;
   const cals = [];
   const makeCal = (root) => {
-    root.classList.add('cal'); root.innerHTML = calHTML;
+    root.classList.add('cal'); if (DIRETA) root.classList.add('cal--direta'); root.innerHTML = calHTML;
     const c = { root, view: new Date(hoje.getFullYear(), hoje.getMonth(), 1) };
     c.draw = () => {
       const y = c.view.getFullYear(), m = c.view.getMonth();
@@ -191,15 +230,20 @@
       $('.cal__p', root).disabled = y === hoje.getFullYear() && m === hoje.getMonth();
       const first = new Date(y, m, 1).getDay(), total = new Date(y, m + 1, 0).getDate();
       let h = '<span></span>'.repeat(first);
+      const inCo = DIRETA && bk.step === 'co' && bk.ci, lim = inCo ? limiteSaida() : null;
       for (let d = 1; d <= total; d++) {
         const dt = new Date(y, m, d), t = +dt, cls = [];
-        if (dt < hoje) cls.push('is-past');
+        const past = dt < hoje, ocup = DIRETA && !livre(bk.room, dt);
+        const full = DIRETA && !past && (inCo && dt > bk.ci ? dt > lim : ocup);
+        const pr = DIRETA && !past && !ocup ? precoNoite(bk.room, dt) : 0;
+        if (past) cls.push('is-past');
+        if (full) cls.push('is-full');
         if (bk.ci && t === +bk.ci) cls.push('is-start');
         if (bk.co && t === +bk.co) cls.push('is-end');
         if (bk.ci && !bk.co && t === +bk.ci) cls.push('is-solo');
         if (bk.ci && bk.co && dt > bk.ci && dt < bk.co) cls.push('is-mid');
         if (t === +hoje) cls.push('is-today');
-        h += `<button type="button" data-t="${t}" class="${cls.join(' ')}"${dt < hoje ? ' disabled' : ''}>${d}</button>`;
+        h += `<button type="button" data-t="${t}" class="${cls.join(' ')}"${past || full ? ' disabled' : ''}${full ? ' aria-label="' + d + ', ocupado"' : ''}>${d}${pr ? `<small>${pr}</small>` : ''}</button>`;
       }
       $('.cal__days', root).innerHTML = h;
     };
@@ -209,6 +253,7 @@
     $('.cal__days', root).addEventListener('click', (e) => {
       const b = e.target.closest('button[data-t]'); if (!b) return;
       const d = new Date(+b.dataset.t);
+      aviso = '';
       if (bk.step === 'ci' || !bk.ci || d <= bk.ci) { bk.ci = d; bk.co = null; bk.step = 'co'; } else { bk.co = d; bk.step = 'ci'; }
       sync();
     });
@@ -236,8 +281,9 @@
         <p class="bkc__lbl">3. Hóspedes</p>
         <div class="bkc__guests"></div>
         <div class="bkc__sum"><div><span class="bkc__calc"></span><b class="bkc__val"></b></div>
-          <a class="bkc__go" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Pedir reserva pelo WhatsApp</span></a>
-          <p class="bkc__hint">Sem intermediários. A pousada confirma a disponibilidade na conversa.</p></div>
+          ${DIRETA ? `<a class="bkc__go bkc__go--pay" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg><span>Continuar para o pagamento</span></a>
+          <p class="bkc__hint">Pix ou cartão no CNPJ da pousada. Voucher na hora.</p></div>` : `<a class="bkc__go" href="#" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span>Pedir reserva pelo WhatsApp</span></a>
+          <p class="bkc__hint">Sem intermediários. A pousada confirma a disponibilidade na conversa.</p></div>`}
       </div>
     </div>
   </div>`;
@@ -300,20 +346,23 @@
       i.addEventListener('click', open); i.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') open(e); });
     });
     const room = $('[name=room]', f);
-    if (room) room.addEventListener('change', () => { bk.room = room.value; bk.picked = true; sync(); });
+    if (room) room.addEventListener('change', () => { setRoom(room.value); sync(); });
     f.addEventListener('submit', (e) => { e.preventDefault(); $('.bk__go', f)?.click(); });
     const go = $('.bk__go', f);
     if (go) {
-      go.target = '_blank';
-      go.addEventListener('click', (e) => { if (!noites()) { e.preventDefault(); openDp(f, bk.ci ? 'co' : 'ci'); } });
+      if (!DIRETA) go.target = '_blank';
+      go.addEventListener('click', (e) => {
+        if (!noites()) { e.preventDefault(); openDp(f, bk.ci ? 'co' : 'ci'); return; }
+        if (DIRETA) { e.preventDefault(); pagar(); }
+      });
     }
     // aviso em todos os formulários
     if (!$('.bk__note', f)) { const n = document.createElement('p'); n.className = 'bk__note'; f.appendChild(n); }
-    $('.bk__note', f).textContent = 'Sem intermediários. A pousada confirma a disponibilidade na conversa.';
+    $('.bk__note', f).textContent = DIRETA ? 'Pague por Pix ou cartão no CNPJ da pousada e receba o voucher na hora.' : 'Sem intermediários. A pousada confirma a disponibilidade na conversa.';
   });
 
   const sync = () => {
-    const n = noites(), p = preco(), href = n ? waLink() : '#';
+    const n = noites(), p = preco(), tot = total(), href = n && !DIRETA ? waLink() : '#';
     $$('.v-ci').forEach((x) => { x.textContent = fmt(bk.ci); });
     $$('.v-co').forEach((x) => { x.textContent = fmt(bk.co); });
     $$('.bkc__dates button').forEach((b) => b.classList.toggle('is-on', b.dataset.step === bk.step));
@@ -326,9 +375,14 @@
     $('.bkc__pr', card).textContent = `a partir de ${money(p)} por noite`;
     const img = $('.bkc__img', card); if (FOTOS[bk.room]) { img.src = FOTOS[bk.room]; img.hidden = false; } else img.hidden = true;
     $$('.bkc__rm', card).forEach((b) => b.classList.toggle('is-on', b.dataset.r === bk.room));
-    $('.bkc__tip', card).textContent = !bk.ci ? 'Toque no dia de entrada.' : !bk.co ? 'Agora toque no dia de saída.' : `${n} ${n > 1 ? 'noites' : 'noite'} selecionadas.`;
-    $('.bkc__calc', card).textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)} · ${hospTxt()}` : 'Escolha as datas para ver o valor';
-    $('.bkc__val', card).textContent = n ? money(n * p) : '';
+    $('.bkc__tip', card).textContent = aviso || (!bk.ci ? (DIRETA ? 'Toque no dia de entrada. Dias riscados já estão ocupados.' : 'Toque no dia de entrada.') : !bk.co ? 'Agora toque no dia de saída.' : `${n} ${n > 1 ? 'noites' : 'noite'} selecionadas.`);
+    $('.bkc__calc', card).textContent = n ? (DIRETA ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${hospTxt()}` : `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)} · ${hospTxt()}`) : 'Escolha as datas para ver o valor';
+    $('.bkc__val', card).textContent = n ? money(tot) : '';
+    if (DIRETA) $$('.bkc__rm', card).forEach((b) => {
+      const r = b.dataset.r, ok = cabe(r);
+      b.classList.toggle('is-busy', !ok);
+      $('small', b).textContent = n ? (ok ? `${money(totalDe(r))} no total` : 'Ocupado nessas datas') : `a partir de ${money(PRECOS[r] || 300)} / noite`;
+    });
     const g = $('.bkc__go', card); g.href = href; g.classList.toggle('is-off', !n);
     // seletor de datas
     $('.dp__n', dp).textContent = n ? `${n} ${n > 1 ? 'noites' : 'noite'}` : (bk.ci ? 'Escolha a saída' : 'Escolha a entrada');
@@ -339,7 +393,7 @@
       if (ci) ci.value = bk.ci ? fmt(bk.ci) : ''; if (co) co.value = bk.co ? fmt(bk.co) : '';
       if (gb) { const t = bk.ad + bk.cr; gb.textContent = `${t} ${t > 1 ? 'hóspedes' : 'hóspede'}`; gb.title = hospTxt(); }
       if (room && [...room.options].some((o) => o.value === bk.room)) room.value = bk.room;
-      if (est) est.innerHTML = n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${esc(bk.room)} · ${hospTxt()} · <b>${money(n * p)}</b>` : `${esc(bk.room)} · a partir de ${money(p)}/noite`;
+      if (est) est.innerHTML = aviso ? `<em class="bk__warn">${esc(aviso)}</em>` : n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${esc(bk.room)} · ${hospTxt()} · <b>${money(tot)}</b>` : `${esc(bk.room)} · a partir de ${money(p)}/noite`;
       if (go) { go.href = href; go.classList.toggle('is-ready', !!n); }
     });
     // quarto escolhido fica marcado na lista
@@ -349,12 +403,29 @@
     });
   };
 
-  $$('.bkc__rm', card).forEach((b) => b.addEventListener('click', () => { bk.room = b.dataset.r; bk.picked = true; sync(); }));
-  $('.bkc__go', card).addEventListener('click', (e) => { if (!noites()) { e.preventDefault(); bk.step = bk.ci ? 'co' : 'ci'; sync(); shake($('.bkc__tip', card)); } });
+  $$('.bkc__rm', card).forEach((b) => b.addEventListener('click', () => { setRoom(b.dataset.r); if (aviso) mCal.show(hoje); sync(); }));
+  $('.bkc__go', card).addEventListener('click', (e) => {
+    if (!noites()) { e.preventDefault(); bk.step = bk.ci ? 'co' : 'ci'; sync(); shake($('.bkc__tip', card)); return; }
+    if (DIRETA) { e.preventDefault(); closeBk(); pagar(); }
+  });
+
+  // Pagamento e voucher (modelos/checkout.js). Ao confirmar, as datas ficam ocupadas na agenda de exemplo.
+  const pagar = () => {
+    if (!window.ChammaCheckout) return;
+    const r = bk.room, ns = noitesDe(bk.ci, bk.co);
+    window.ChammaCheckout.open({
+      pousada: ($('.pn')?.textContent || 'Pousada').trim(),
+      endereco: B.endereco || '', cnpj: B.cnpj || '',
+      quarto: r, foto: FOTOS[r] || '', ci: bk.ci, co: bk.co,
+      noites: ns.map((d) => ({ d, v: precoNoite(r, d) })), total: totalDe(r), hosp: hospTxt(),
+      cta: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá! Testei a reserva direta no modelo ${MODELO} da Chamma e quero isso na minha pousada.`)}`,
+      onConfirm: () => { ns.forEach((d) => OCUP[r]?.add(ymd(d))); bk.ci = bk.co = null; bk.step = 'ci'; sync(); },
+    });
+  };
 
   let lastFocus = null;
   const openBk = (opt = {}) => {
-    if (opt.room && ROOMS.includes(opt.room)) { bk.room = opt.room; bk.picked = true; }
+    if (opt.room && ROOMS.includes(opt.room)) setRoom(opt.room);
     bk.step = bk.ci && !bk.co ? 'co' : bk.ci && bk.co ? 'ci' : 'ci';
     lastFocus = document.activeElement; card.hidden = false; document.body.classList.add('bk-open');
     mCal.show(bk.ci); sync();

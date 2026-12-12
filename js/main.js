@@ -37,8 +37,12 @@
   const $ = (id) => document.getElementById(id);
   const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
   const num = (id) => { const n = parseFloat($(id).value); return isNaN(n) || n < 0 ? 0 : n; };
-  const PRECO = 200;
+  const NOME = { 200: 'Chamma Essencial', 349: 'Chamma Reserva Direta' };
   const calc = () => {
+    const plano = document.querySelector('input[name="cPlano"]:checked');
+    const PRECO = plano ? Number(plano.value) : 200;
+    $('rPlano').textContent = NOME[PRECO] || 'Chamma';
+    $('rPreco').textContent = brl(PRECO);
     const valor = num('cDiaria') * num('cNoites');
     const porReserva = valor * num('cPct') / 100;
     const mensal = porReserva * num('cReservas');

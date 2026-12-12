@@ -1,0 +1,169 @@
+/* Chamma: reserva direta segura (pagamento e voucher da demonstração) */
+.ck-wrap{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;font:15px/1.45 "Inter",system-ui,sans-serif;color:#17262b}
+.ck-wrap[hidden]{display:none}
+.ck-bg{position:absolute;inset:0;background:rgba(8,30,36,.62);backdrop-filter:blur(4px);animation:fadeIn .25s}
+.ck{position:relative;width:min(980px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffdf8;border-radius:24px;box-shadow:0 40px 90px rgba(0,0,0,.4);animation:bkIn .32s cubic-bezier(.2,.8,.2,1)}
+.ck svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ck__top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:18px;padding:16px 64px 16px 26px;background:#fffdf8;border-bottom:1px solid #ece4d6}
+.ck__brand{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;font-size:14px;color:#1a7a4a;white-space:nowrap}
+.ck__steps{display:flex;gap:6px;margin:0 0 0 auto;padding:0;list-style:none;counter-reset:s}
+.ck__steps li{counter-increment:s;display:flex;align-items:center;gap:6px;font-size:13px;color:#8a9597;font-weight:600}
+.ck__steps li::before{content:counter(s);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #d9d0c0;font-size:12px}
+.ck__steps li+li::after{content:none}
+.ck__steps li+li{margin-left:10px}
+.ck__steps li.is-on{color:#17262b}.ck__steps li.is-on::before{border-color:#1a7a4a;background:#1a7a4a;color:#fff}
+.ck__steps li.is-done{color:#1a7a4a}.ck__steps li.is-done::before{content:"✓";border-color:#1a7a4a;color:#1a7a4a}
+.ck__x{position:absolute;top:12px;right:14px;width:38px;height:38px;border:0;border-radius:50%;background:#f1ebe0;font-size:24px;line-height:1;cursor:pointer;color:#17262b}
+.ck__body{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:24px 26px 10px}
+.ck__h{margin:0 0 16px;font:600 26px/1.15 Georgia,"Fraunces",serif;color:#17262b}
+.ck__demo{margin:0;padding:10px 26px 18px;font-size:12.5px;color:#8a9597;text-align:center}
+
+/* Resumo */
+.ck__side{align-self:start;position:sticky;top:76px;border:1px solid #ece4d6;border-radius:18px;background:#fff;overflow:hidden}
+.ck-sum__img{display:block;width:100%;height:130px;object-fit:cover}
+.ck-sum{padding:16px 18px 6px}
+.ck-sum p{margin:0}
+.ck-sum__k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5d6b6e}
+.ck-sum__t{font:600 21px/1.2 Georgia,serif;margin-top:2px!important}
+.ck-sum__d{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px!important;font-size:13.5px}
+.ck-sum__d span{display:grid;gap:1px}.ck-sum__d small{font-size:11.5px;color:#8a9597;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.ck-sum__g{margin-top:8px!important;font-size:13.5px;color:#5d6b6e}
+.ck-sum__n{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px dashed #ddd3c2;display:grid;gap:4px;font-size:13.5px;color:#5d6b6e}
+.ck-sum__n li{display:flex;justify-content:space-between;gap:10px}.ck-sum__n b{color:#17262b;font-weight:600}
+.ck-sum__tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px!important;padding-top:10px;border-top:1px solid #ece4d6}
+.ck-sum__tot b{font:600 26px Georgia,serif}
+.ck-sum__ok{display:flex;align-items:center;gap:6px;margin:10px 0 8px!important;font-size:12.5px;color:#1a7a4a;font-weight:600}
+
+/* Selo de reserva direta segura (também usado na página do modelo) */
+.rds{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:16px;background:#eef7f1;border:1px solid #bfe0cb;color:#17262b;text-align:left}
+.rds>svg{width:34px;height:34px;color:#1a7a4a;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rds b{display:block;font:700 15px "Inter",sans-serif;color:#145c38}
+.rds span{display:block;font:400 13px/1.45 "Inter",sans-serif;color:#3d4d50;margin-top:2px}
+.rds ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font:400 13.5px/1.4 "Inter",sans-serif;color:#2b3b3e}
+.rds li{display:flex;gap:7px}.rds li::before{content:"✓";color:#1a7a4a;font-weight:700}
+.rds--mini{margin:0 12px 12px;padding:12px 14px;border-radius:12px}.rds--mini>svg{width:24px;height:24px}
+
+/* Formulário */
+.ck-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.ck-f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#5d6b6e}
+.ck-f--full{grid-column:1/-1}
+.ck-f input{font:500 16px "Inter",sans-serif;min-height:48px;padding:0 14px;border:1.5px solid #e3dccf;border-radius:12px;background:#fff;color:#17262b;width:100%}
+.ck-f input:focus{outline:none;border-color:#1a7a4a;box-shadow:0 0 0 3px rgba(26,122,74,.15)}
+.ck-pol{border:1px solid #ece4d6;border-radius:14px;background:#fff;padding:12px 16px;font-size:13.5px;color:#3d4d50}
+.ck-pol__t{margin:0;font-weight:700;color:#17262b}
+.ck-pol ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.ck-pol__ex{margin:8px 0 0;font-size:12px;color:#8a9597}
+.ck-chk{display:flex;gap:10px;align-items:center;font-size:14.5px;cursor:pointer}
+.ck-chk input{width:20px;height:20px;accent-color:#1a7a4a;flex:none}
+.ck-err{margin:0;min-height:1em;color:#b3402a;font-weight:600;font-size:14px}
+.ck-act{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}
+.ck-act--v{justify-content:flex-end}
+.ck-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:#1a7a4a;color:#fff;font:600 16px "Inter",sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+.ck-btn:hover{background:#145c38;transform:translateY(-1px)}
+.ck-btn:disabled{opacity:.7;cursor:default;transform:none}
+.ck-btn--wa{width:100%;margin-top:14px;background:var(--accent,#1f6f8b)}
+.ck-btn--wa:hover{background:var(--accent-deep,#18536a)}
+.ck-link{border:0;background:none;padding:8px 4px;font:600 14px "Inter",sans-serif;color:#1f6f8b;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* Pagamento */
+.ck-ops{display:grid;gap:10px}
+.ck-op{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1.5px solid #e3dccf;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ck-op:has(input:checked){border-color:#1a7a4a;box-shadow:0 0 0 3px rgba(26,122,74,.14)}
+.ck-op input{width:20px;height:20px;accent-color:#1a7a4a;flex:none}
+.ck-op__in{display:grid;gap:2px;flex:1}
+.ck-op__in b{font-size:15.5px}.ck-op__in i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1a7a4a;background:#e1f2e8;border-radius:999px;padding:2px 8px;margin-left:4px;vertical-align:2px}
+.ck-op__in small{font-size:13px;color:#5d6b6e}
+.ck-op strong{font:600 19px Georgia,serif;white-space:nowrap}
+.ck-rec{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:#f4efe6;font-size:13.5px}
+.ck-rec svg{width:24px;height:24px;color:#1a7a4a}
+.ck-rec p{margin:0;display:grid;gap:2px}.ck-rec span{color:#5d6b6e}
+.ck-qr{display:flex;gap:20px;align-items:center;padding:16px;border:1.5px solid #e3dccf;border-radius:16px;background:#fff}
+.ck-qr__img{position:relative;flex:none;width:180px}
+.ck-qr__svg{width:180px!important;height:180px!important;display:block;stroke:none!important}
+.ck-qr__img span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);background:#fff;border:2px solid #b3402a;color:#b3402a;font:800 13px "Inter",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:6px}
+.ck-qr__txt p{margin:0 0 8px;font-size:14px;color:#3d4d50}
+.ck-qr__v{font:600 30px Georgia,serif!important;color:#17262b!important}
+.ck-qr__wait{display:flex;align-items:center;gap:8px;font-weight:600;color:#1a7a4a!important}
+.ck-qr__wait i{width:14px;height:14px;border-radius:50%;border:2px solid #bfe0cb;border-top-color:#1a7a4a;animation:ckspin .8s linear infinite}
+.ck-qr__demo,.ck-card__demo{font-size:12.5px!important;color:#b3402a!important;font-weight:600}
+@keyframes ckspin{to{transform:rotate(360deg)}}
+.ck-card{padding:18px;border:1.5px solid #e3dccf;border-radius:16px;background:#fff;font-size:14px;color:#3d4d50}
+.ck-card p{margin:0 0 8px}
+.ck-card__t{display:flex;align-items:center;gap:8px;font-weight:700;color:#17262b}
+.ck-card__v{font:600 28px Georgia,serif;color:#17262b;margin-top:10px!important}.ck-card__v small{font:400 14px "Inter",sans-serif;color:#5d6b6e}
+
+/* Confirmação e voucher */
+.ck-done{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.ck-done .ck__h{margin:0}
+.ck-done p{margin:2px 0 0;font-size:14px;color:#5d6b6e}
+.ck-done__ico{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#1a7a4a;color:#fff;flex:none;animation:ckpop .5s cubic-bezier(.2,1.4,.4,1)}
+.ck-done__ico svg{width:28px;height:28px;stroke-width:2.6}
+@keyframes ckpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.ck-v{border:1.5px solid #e3dccf;border-radius:18px;background:#fff;overflow:hidden}
+.ck-v__h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding:16px 20px;background:linear-gradient(120deg,var(--accent-deep,#18536a),var(--accent,#1f6f8b));color:#fff}
+.ck-v__h p{margin:0}
+.ck-v__k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ck-v__p{font:600 22px/1.15 Georgia,serif}
+.ck-v__code{text-align:right;font:700 18px "Inter",sans-serif;letter-spacing:.06em}
+.ck-v__code small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.ck-v__g{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:0;padding:16px 20px}
+.ck-v__g div{display:grid;gap:1px}
+.ck-v__g dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a9597}
+.ck-v__g dd{margin:0;font-size:14.5px;font-weight:500}
+.ck-v__pol{margin:0 20px;padding:12px 0;border-top:1px dashed #ddd3c2;font-size:12.5px;color:#5d6b6e}
+.ck-v__pol p{margin:0;font-weight:700;color:#17262b}
+.ck-v__pol ul{margin:4px 0 0;padding-left:16px}
+.ck-v__f{display:flex;gap:10px;align-items:center;padding:12px 20px;background:#eef7f1;font-size:12.5px;color:#3d4d50}
+.ck-v__f svg{width:22px;height:22px;color:#1a7a4a}
+.ck-v__f b{color:#145c38}
+.ck-why{padding:18px;background:#17262b;color:#fff;border-radius:18px}
+.ck-why p{margin:0}
+.ck-why__k{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f2d39a}
+.ck-why__t{font:600 20px/1.2 Georgia,serif;margin-top:4px!important}
+.ck-why ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;font-size:14px;color:rgba(255,255,255,.88)}
+.ck-why li{display:flex;gap:8px;align-items:flex-start}
+.ck-why li svg{color:#7fd3a3;margin-top:1px}
+.ck-why__cmp{margin-top:16px;padding:14px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;gap:2px}
+.ck-why__cmp span{font-size:13px;color:rgba(255,255,255,.75)}
+.ck-why__cmp b{font:700 34px Georgia,serif;color:#7fd3a3}
+.ck-why__cmp small{font-size:13px;color:rgba(255,255,255,.75)}
+.ck__body:has(.ck-why) .ck__side{border:0;background:none}
+
+/* Calendário com dias ocupados e preço por noite */
+.cal--direta .cal__days button{height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.cal--direta .cal__days small{font-size:9.5px;font-weight:500;color:#5d6b6e}
+.cal--direta .cal__days .is-start small,.cal--direta .cal__days .is-end small{color:rgba(255,255,255,.85)}
+.cal--direta .cal__days .is-mid small{color:#145c38}
+.cal__days button.is-full{color:#b9b0a3;text-decoration:line-through;cursor:not-allowed;background:repeating-linear-gradient(135deg,transparent 0 5px,#f1ebe0 5px 7px)}
+.bkc__rm.is-busy{opacity:.6}
+.bkc__rm.is-busy small{color:#b3402a}
+.bkc__go--pay{background:#1a7a4a}
+.bkc__go svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk__warn{font-style:normal;color:#b3402a;font-weight:600}
+
+@media (max-width:820px){
+  .ck-wrap{padding:0;align-items:stretch}
+  .ck{border-radius:0;max-height:none;height:100%}
+  .ck__top{padding:12px 58px 12px 16px;flex-wrap:wrap;gap:8px}
+  .ck__steps{margin:0;width:100%}
+  .ck__body{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px}
+  .ck__side{position:static;order:-1}
+  .ck__body:has(.ck-why) .ck__side{order:0}
+  .ck-sum__img{height:90px}
+  .ck-form{grid-template-columns:1fr}
+  .ck-qr{flex-direction:column;text-align:center}
+  .ck-qr__wait{justify-content:center}
+  .ck-v__g{grid-template-columns:1fr}
+  .ck-act .ck-btn{flex:1 1 100%}
+}
+
+/* Imprimir só o voucher */
+@media print{
+  body.ck-print>*:not(.ck-wrap){display:none!important}
+  body.ck-print .ck-wrap{position:static;padding:0;display:block}
+  body.ck-print .ck-bg,body.ck-print .ck__top,body.ck-print .ck__side,body.ck-print .ck-act,body.ck-print .ck__demo,body.ck-print .ck-done p{display:none!important}
+  body.ck-print .ck{box-shadow:none;max-height:none;overflow:visible;width:100%;border-radius:0}
+  body.ck-print .ck__body{display:block;padding:0}
+  body.ck-print .ck-v__h,body.ck-print .ck-v__f{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+body.ck-open{overflow:hidden}
