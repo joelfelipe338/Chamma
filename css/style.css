@@ -72,7 +72,7 @@ p{margin:0}
 .hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero__card-wrap{flex:0 1 380px;min-width:0;position:relative}
 .booking{background:var(--paper);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:float 7s ease-in-out infinite}
-.booking__title{font-family:var(--serif);font-size:23px;font-weight:700}
+.booking__title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em}
 .booking__sub{font-size:14px;color:var(--muted);margin:2px 0 16px}
 .booking__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .booking__grid div{border:1px solid #e2d8c6;border-radius:12px;padding:10px 12px}
@@ -161,7 +161,7 @@ p{margin:0}
 .mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:280px}
 .mb__text{padding:16px 14px;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .mb__text b{font-size:12px}
-.mb__title{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.1;color:var(--ink)}
+.mb__title{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.1;color:var(--ink)}
 .mb__p{font-size:10px;line-height:1.45}
 .mb__text .acc-bg{align-self:flex-start;padding:5px 11px;font-size:10px;margin-top:4px}
 .mb__pics{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:5px;padding:5px}
