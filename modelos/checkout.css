@@ -167,3 +167,4 @@
   body.ck-print .ck-v__h,body.ck-print .ck-v__f{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 body.ck-open{overflow:hidden}
+.ck-wrap [hidden]{display:none!important}
