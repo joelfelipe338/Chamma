@@ -206,3 +206,5 @@
 @media (max-width:760px){.gx-revs{grid-template-columns:minmax(0,1fr)}}
 .gx-rev{display:block;text-decoration:none;color:inherit;transition:transform .3s}.gx-rev:hover{transform:translateY(-3px)}
 .gx-amen span{min-width:0}
+/* Selo de reserva direta segura */
+.gx-seal{border-radius:20px}
