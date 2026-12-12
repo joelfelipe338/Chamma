@@ -230,3 +230,6 @@
 @media (max-width:900px){.vx-revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1 * max(4vw,20px));padding:4px max(4vw,20px) 10px;scrollbar-width:none}.vx-rcard{flex:0 0 84%;scroll-snap-align:center}}
 .vx-bar .bk__note{grid-column:1/-1;margin:0;text-align:left}
 .vx-bar__foot{font-size:14px}
+/* Selo de reserva direta segura */
+.vx-seal{margin-top:18px}
+@media (min-width:821px){.vx-seal ul{grid-template-columns:1fr 1fr;column-gap:22px}}
