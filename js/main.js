@@ -35,7 +35,7 @@
 
   // Calculadora de comissão
   const $ = (id) => document.getElementById(id);
-  const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const brl = (n) => 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR');
   const num = (id) => { const n = parseFloat($(id).value); return isNaN(n) || n < 0 ? 0 : n; };
   const NOME = { 200: 'Chamma Essencial', 399: 'Chamma Reserva Direta' };
   const calc = () => {
@@ -57,7 +57,11 @@
     $('rSaldoLabel').textContent = saldo >= 0 ? 'Sobra para você, todo mês' : 'Falta para se pagar';
     $('rSaldo').textContent = brl(Math.abs(saldo));
     $('rNota').textContent = `Cada reserva de ${brl(valor)} deixaria ${brl(porReserva)} de comissão. ` +
-      (saldo >= 0 ? 'O site se paga e ainda sobra.' : 'Nesse mês a garantia cobre a diferença.');
+      (saldo >= 0 ? 'O site se paga e ainda sobra.'
+        : PRECO === 399 && num('cReservas') < 3 ? 'Com menos de 3 reservas pagas no mês, você não paga o mês (garantia).'
+        : PRECO === 399 ? 'Nesse cenário, o plano custa mais do que a comissão que você economiza.'
+        : 'Nesse cenário, o plano custa mais do que a comissão. Se o site não gerar 10 pedidos de reserva no mês, você não paga o mês.');
+    $('rSaldo').parentElement.classList.toggle('is-neg', saldo < 0);
   };
   $('calcForm').addEventListener('input', calc);
   calc();
