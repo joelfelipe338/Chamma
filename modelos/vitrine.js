@@ -26,7 +26,7 @@
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (!en.isIntersecting) return; io.unobserve(en.target);
       const el = en.target, end = +el.dataset.count, start = end > 1900 ? end - 30 : 0, t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 1400), v = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(step); };
+      const step = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 1400)), v = Math.round(start + (end - start) * (1 - Math.pow(1 - k, 3))); el.textContent = v; if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step);
     }), { threshold: 0.6 });
     nums.forEach((b) => io.observe(b));

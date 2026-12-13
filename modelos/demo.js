@@ -596,7 +596,7 @@
     paint(); markSet();
     // Ao abrir a demonstração, convida a usar a logo (uma vez por visita)
     let visto = false; try { visto = !!sessionStorage.getItem('chamma-demo-visto'); } catch (e) {}
-    if (!PROTO && !st.logo && !visto) setTimeout(() => open(true), 700);
+    if (!PROTO && !st.logo && !visto && location.hash !== '#reservar') setTimeout(() => open(true), 700);
   }
 
   // Carrossel no celular: pontinhos que acompanham a rolagem
