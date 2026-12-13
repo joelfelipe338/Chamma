@@ -37,7 +37,7 @@
   const $ = (id) => document.getElementById(id);
   const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
   const num = (id) => { const n = parseFloat($(id).value); return isNaN(n) || n < 0 ? 0 : n; };
-  const NOME = { 200: 'Chamma Essencial', 349: 'Chamma Reserva Direta' };
+  const NOME = { 200: 'Chamma Essencial', 399: 'Chamma Reserva Direta' };
   const calc = () => {
     const plano = document.querySelector('input[name="cPlano"]:checked');
     const PRECO = plano ? Number(plano.value) : 200;
