@@ -15,7 +15,7 @@
 <meta property="og:title" content="Chamma | Mais reservas diretas para a sua pousada, sem comissão">
 <meta property="og:description" content="Site que fecha a reserva sozinho, com pagamento no CNPJ da pousada, Google configurado e acompanhamento todo mês. A partir de R$ 200/mês, sem porcentagem sobre as diárias.">
 <meta property="og:url" content="https://chamma.site/">
-<meta property="og:image" content="https://chamma.site/img/og-image.jpg">
+<meta property="og:image" content="https://chamma.site/img/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chamma: sites de reserva direta para pousadas">
@@ -53,11 +53,11 @@
    "name": "Chamma",
    "url": "https://chamma.site/",
    "logo": "https://chamma.site/img/icon-512.png",
-   "image": "https://chamma.site/img/og-image.jpg",
+   "image": "https://chamma.site/img/og-image.jpg?v=2",
    "description": "Sites de reserva direta para pousadas e hotéis pequenos, com motor de reservas, pagamento no CNPJ da pousada, Google configurado e acompanhamento mensal.",
    "email": "contato.chammasite@gmail.com",
    "telephone": "+55 84 99918-3580",
-   "priceRange": "R$ 200 a R$ 349/mês",
+   "priceRange": "R$ 200 a R$ 399/mês",
    "sameAs": [
     "https://www.instagram.com/chamma.site/"
    ],
@@ -113,29 +113,54 @@
      "name": "Brasil"
     }
    ],
-   "makesOffer": {
-    "@type": "Offer",
-    "name": "Site de reserva direta para pousadas",
-    "price": "200",
-    "priceCurrency": "BRL",
-    "priceSpecification": {
-     "@type": "UnitPriceSpecification",
+   "makesOffer": [
+    {
+     "@type": "Offer",
+     "name": "Chamma Essencial",
      "price": "200",
      "priceCurrency": "BRL",
-     "unitText": "mês"
-    },
-    "availability": "https://schema.org/InStock",
-    "url": "https://chamma.site/",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Site para pousada com reserva pelo WhatsApp",
-     "serviceType": "Criação e manutenção de site para pousadas",
-     "provider": {
-      "@id": "https://chamma.site/#empresa"
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "200",
+      "priceCurrency": "BRL",
+      "unitText": "mês"
      },
-     "description": "Site com reserva pelo WhatsApp, domínio e hospedagem, Google configurado, atualizações e relatório mensal. 30 dias sem custo, sem fidelidade."
+     "availability": "https://schema.org/InStock",
+     "url": "https://chamma.site/#economia",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Site para pousada com reserva pelo WhatsApp",
+      "serviceType": "Criação e manutenção de site para pousadas",
+      "provider": {
+       "@id": "https://chamma.site/#empresa"
+      },
+      "description": "Site com reserva pelo WhatsApp, domínio e hospedagem, Google configurado, atualizações e relatório mensal. 30 dias sem custo, sem fidelidade."
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "Chamma Reserva Direta",
+     "price": "399",
+     "priceCurrency": "BRL",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "399",
+      "priceCurrency": "BRL",
+      "unitText": "mês"
+     },
+     "availability": "https://schema.org/InStock",
+     "url": "https://chamma.site/#reserva-direta",
+     "itemOffered": {
+      "@type": "Service",
+      "name": "Site para pousada com motor de reservas e pagamento no CNPJ",
+      "serviceType": "Criação e manutenção de site para pousadas",
+      "provider": {
+       "@id": "https://chamma.site/#empresa"
+      },
+      "description": "Site com motor de reservas, pagamento por Pix ou cartão no CNPJ da pousada, voucher automático, preço no Google Hotéis e sincronia com Booking e Airbnb. 30 dias sem custo, sem fidelidade."
+     }
     }
-   },
+   ],
    "slogan": "Mais reservas diretas para a sua pousada, sem pagar comissão.",
    "knowsAbout": [
     "site para pousada",
@@ -185,7 +210,7 @@
      "name": "O preço de lançamento vai acabar?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Sim. Os preços de lançamento valem só nesta fase, e o encerramento pode acontecer a qualquer momento. Depois, novos clientes pagam R$ 300 por mês no Essencial (hoje R$ 200) e R$ 499 por mês no Reserva Direta (hoje R$ 349). Quem já é cliente continua com o preço que assinou enquanto mantiver a assinatura."
+      "text": "Sim. Os preços de lançamento valem só nesta fase, e o encerramento pode acontecer a qualquer momento. Depois, novos clientes pagam R$ 300 por mês no Essencial (hoje R$ 200) e R$ 499 por mês no Reserva Direta (hoje R$ 399). Quem já é cliente continua com o preço que assinou enquanto mantiver a assinatura."
      }
     },
     {
@@ -336,7 +361,7 @@
       <form class="calc__fields" id="calcForm" onsubmit="return false">
         <fieldset class="calc__plan"><legend>Plano da Chamma</legend>
           <label><input type="radio" name="cPlano" value="200" checked><span>Essencial <b>R$ 200</b></span></label>
-          <label><input type="radio" name="cPlano" value="349"><span>Reserva Direta <b>R$ 349</b></span></label>
+          <label><input type="radio" name="cPlano" value="399"><span>Reserva Direta <b>R$ 399</b></span></label>
         </fieldset>
         <label>Diária média (R$)<input type="number" id="cDiaria" min="50" step="10" value="280" inputmode="numeric"></label>
         <label>Noites por reserva<input type="number" id="cNoites" min="1" step="1" value="3" inputmode="numeric"></label>
@@ -404,8 +429,8 @@
       </ul>
       <div class="rd__card reveal">
         <p class="rd__tag">Preço de lançamento</p>
-        <p class="rd__price"><span class="launch__cur">R$</span>349<span class="launch__per">/mês</span></p>
-        <p class="rd__after">Quando o lançamento acabar, novos clientes pagam <b>R$&nbsp;499</b> por mês. Quem assinar agora fica com R$&nbsp;349 enquanto for cliente.</p>
+        <p class="rd__price"><span class="launch__cur">R$</span>399<span class="launch__per">/mês</span></p>
+        <p class="rd__after">Quando o lançamento acabar, novos clientes pagam <b>R$&nbsp;499</b> por mês. Quem assinar agora fica com R$&nbsp;399 enquanto for cliente.</p>
         <ul class="rd__inc"><li>Motor de reservas incluso</li><li>Tudo do plano Essencial</li><li>Setup grátis e 30 dias sem custo</li><li>Sem fidelidade: avise com 30 dias</li></ul>
         <div class="rd__gar"><svg width="34" height="34" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 4l16 6v12c0 10-7 18-16 21C14 40 7 32 7 22V10z"/><path d="M15 23l5 5 11-11"/></svg><p><strong>Só paga se o site se pagar.</strong> Se em algum mês o site não trouxer pelo menos 3 reservas pagas, aquele mês é por nossa conta.</p></div>
         <a class="btn btn--shine rd__cta" href="https://wa.me/5584999183580?text=Ol%C3%A1!%20Quero%20o%20plano%20Reserva%20Direta%20da%20Chamma%20para%20a%20minha%20pousada." rel="noopener">Quero o Reserva Direta</a>
@@ -425,7 +450,7 @@
           <tr><th scope="row">Hóspede de volta</th><td>plaquinha QR</td><td>plaquinha, lista de hóspedes e 3 campanhas por ano</td></tr>
           <tr><th scope="row">Relatório mensal</th><td>visitas e pedidos de reserva</td><td>reservas, valor vendido e comissão economizada</td></tr>
           <tr><th scope="row">Garantia: só paga se</th><td>gerar 10 pedidos de reserva no mês</td><td>trouxer 3 reservas pagas no mês</td></tr>
-          <tr><th scope="row">Preço de lançamento</th><td>R$ 200/mês (depois, R$ 300)</td><td>R$ 349/mês (depois, R$ 499)</td></tr>
+          <tr><th scope="row">Preço de lançamento</th><td>R$ 200/mês (depois, R$ 300)</td><td>R$ 399/mês (depois, R$ 499)</td></tr>
         </tbody>
       </table>
     </div>
@@ -515,7 +540,7 @@
       <li class="reveal"><span class="steps__n">01</span><h3>Demonstração sem custo</h3><p>Montamos o site com as fotos e os quartos da sua pousada.</p></li>
       <li class="reveal"><span class="steps__n">02</span><h3>Você escolhe o modelo</h3><p>Ajustamos textos e fotos até ficar com a cara da pousada.</p></li>
       <li class="reveal"><span class="steps__n">03</span><h3>30 dias no ar, sem custo</h3><p>Site publicado e Google configurado. Você vê os pedidos chegando.</p></li>
-      <li class="reveal"><span class="steps__n">04</span><h3>A partir de R$ 200/mês, sem fidelidade</h3><p>Essencial a R$ 200 ou Reserva Direta a R$ 349, preço de lançamento garantido enquanto você for cliente. Quer parar? Avise com 30 dias.</p></li>
+      <li class="reveal"><span class="steps__n">04</span><h3>A partir de R$ 200/mês, sem fidelidade</h3><p>Essencial a R$ 200 ou Reserva Direta a R$ 399, preço de lançamento garantido enquanto você for cliente. Quer parar? Avise com 30 dias.</p></li>
     </ol>
     <div class="guarantee reveal">
       <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 4l16 6v12c0 10-7 18-16 21C14 40 7 32 7 22V10z"/><path d="M15 23l5 5 11-11"/></svg>
@@ -532,7 +557,7 @@
       <details class="reveal"><summary>Preciso entender de computador?</summary><p>Não. Você manda as mudanças pelo WhatsApp e a gente faz.</p></details>
       <details class="reveal"><summary>Em quanto tempo fica pronto?</summary><p>A demonstração sai em até 2 dias. Depois da sua aprovação, o site vai ao ar em até 5 dias úteis.</p></details>
       <details class="reveal"><summary>E o perfil da pousada no Google?</summary><p>Você nos adiciona como administradores do perfil, sem passar senha. Se ainda não existe, a gente cria e te orienta na verificação que o Google pede ao dono.</p></details>
-      <details class="reveal"><summary>O preço de lançamento vai acabar?</summary><p>Sim. Os preços de lançamento valem só nesta fase, e o encerramento pode acontecer a qualquer momento. Depois, novos clientes pagam R$ 300 por mês no Essencial (hoje R$ 200) e R$ 499 por mês no Reserva Direta (hoje R$ 349). Quem já é cliente continua com o preço que assinou enquanto mantiver a assinatura.</p></details>
+      <details class="reveal"><summary>O preço de lançamento vai acabar?</summary><p>Sim. Os preços de lançamento valem só nesta fase, e o encerramento pode acontecer a qualquer momento. Depois, novos clientes pagam R$ 300 por mês no Essencial (hoje R$ 200) e R$ 499 por mês no Reserva Direta (hoje R$ 399). Quem já é cliente continua com o preço que assinou enquanto mantiver a assinatura.</p></details>
       <details class="reveal"><summary>Se eu cancelar, o que acontece com o site?</summary><p>O site sai do ar no fim do mês pago. Se quiser ficar com ele, o site é seu por R$ 600, em pagamento único, com todos os arquivos.</p></details>
       <details class="reveal"><summary>Qual a diferença entre o Essencial e o Reserva Direta?</summary><p>No Essencial, o hóspede escolhe as datas e manda o pedido pelo WhatsApp, e a pousada confirma na conversa. No Reserva Direta, o site fecha a reserva sozinho: mostra as datas livres e o preço, recebe o pagamento por Pix ou cartão na conta da pousada e manda o voucher na hora. Ele também põe o preço da pousada no Google Hotéis e conversa com o Booking e o Airbnb para não vender o mesmo quarto duas vezes.</p></details>
       <details class="reveal"><summary>O dinheiro das reservas passa pela Chamma?</summary><p>Não. No Reserva Direta, o pagamento cai na conta da pousada, aberta no CNPJ dela. A Chamma não toca no dinheiro do hóspede. As taxas do Pix e do cartão são as da operadora de pagamento: numa reserva de R$ 900, cerca de R$ 11 no Pix ou R$ 36 no cartão, contra R$ 162 de comissão a 18%.</p></details>
@@ -584,6 +609,6 @@
   <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg>
 </a>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
