@@ -71,16 +71,16 @@ p{margin:0}
 .hero__lead{font-size:19px;margin-top:24px;max-width:31em;color:rgba(255,255,255,.86)}
 .hero__ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .hero__card-wrap{flex:0 1 380px;min-width:0;position:relative}
-.booking{background:var(--paper);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:float 7s ease-in-out infinite}
-.booking__title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em}
-.booking__sub{font-size:14px;color:var(--muted);margin:2px 0 16px}
-.booking__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.booking__grid div{border:1px solid #e2d8c6;border-radius:12px;padding:10px 12px}
-.booking__grid span{display:block;font-size:12px;color:var(--muted)}
-.booking__grid b{font-weight:600}
-.booking__total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;border-top:1px solid #ece3d3;padding-top:14px;color:var(--muted);font-size:15px}
-.booking__total b{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--ink)}
-.booking__btn{background:var(--wa);color:#fff;text-align:center;border-radius:12px;padding:13px;font-weight:600}
+.pedido-card{background:var(--paper);color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);animation:float 7s ease-in-out infinite}
+.pedido-card__title{font-family:var(--serif);font-size:21px;font-weight:700;letter-spacing:-.01em}
+.pedido-card__sub{font-size:14px;color:var(--muted);margin:2px 0 16px}
+.pedido-card__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pedido-card__grid div{border:1px solid #e2d8c6;border-radius:12px;padding:10px 12px}
+.pedido-card__grid span{display:block;font-size:12px;color:var(--muted)}
+.pedido-card__grid b{font-weight:600}
+.pedido-card__total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 14px;border-top:1px solid #ece3d3;padding-top:14px;color:var(--muted);font-size:15px}
+.pedido-card__total b{font-family:var(--serif);font-weight:700;font-size:26px;color:var(--ink)}
+.pedido-card__btn{background:var(--wa);color:#fff;text-align:center;border-radius:12px;padding:13px;font-weight:600}
 .toast{position:absolute;left:-36px;top:-30px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 14px;box-shadow:0 16px 36px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:14px;animation:toast 8s ease-in-out 1.2s infinite both}
 .toast__icon{width:34px;height:34px;border-radius:50%;background:#e7f4ec;display:flex;align-items:center;justify-content:center;flex:none}
 .toast b{display:block;font-weight:600}.toast small{color:var(--muted);font-size:14px}
@@ -254,7 +254,7 @@ p{margin:0}
 }
 
 /* Aviso abaixo do botão de reserva */
-.booking__hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.pedido-card__hint{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
 
 /* Faixa "novos modelos em breve" */
 .soon{grid-column:1/-1;display:flex;gap:22px;align-items:center;border:2px dashed #cdbfa6;border-radius:var(--r);padding:26px 30px}

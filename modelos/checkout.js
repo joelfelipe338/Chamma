@@ -180,11 +180,11 @@
         <p class="ck-why__t">O que aconteceu sem o dono mexer em nada</p>
         <ul>
           <li>${ICO.check}O dinheiro caiu na conta da pousada, no CNPJ dela.</li>
-          <li>${ICO.check}As datas saíram do site, do Booking e do Airbnb ao mesmo tempo.</li>
+          <li>${ICO.check}As datas saíram do site e das plataformas de reserva ao mesmo tempo.</li>
           <li>${ICO.check}O voucher foi por e-mail e WhatsApp para o hóspede.</li>
           <li>${ICO.check}A recepção recebeu o aviso com os dados da reserva.</li>
         </ul>
-        <div class="ck-why__cmp"><span>Comissão desta reserva</span><b>R$ 0</b><small>Pelo Booking, a 18%, seriam ${money(com)}.</small></div>
+        <div class="ck-why__cmp"><span>Comissão desta reserva</span><b>R$ 0</b><small>Por uma plataforma de reserva, a 18%, seriam ${money(com)}.</small></div>
         ${R.cta ? `<a class="ck-btn ck-btn--wa" href="${esc(R.cta)}" rel="noopener" target="_blank">Quero isso na minha pousada</a>` : ''}
       </div>`;
     $$('[data-ckx]', main).forEach((b) => b.addEventListener('click', fechar));
