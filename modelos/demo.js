@@ -171,7 +171,7 @@
   const preco = () => PRECOS[bk.room] || 300;
 
   // ---- Reserva direta segura (body data-reserva="direta"): datas ocupadas, preço por noite e pagamento no site.
-  // Na pousada real, a agenda e os preços vêm do motor de reservas, ligado ao Booking e ao Airbnb.
+  // Na pousada real, a agenda e os preços vêm do motor de reservas, ligado às plataformas de reserva.
   const DIRETA = B.reserva === 'direta';
   const ymd = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
   const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
