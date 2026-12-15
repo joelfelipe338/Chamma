@@ -39,3 +39,7 @@ Dê dois cliques em `index.html`. Tudo funciona direto no navegador.
 1. Cadastre o site no Google Search Console (search.google.com/search-console) e envie `https://chamma.site/sitemap.xml`.
 2. Crie o Perfil da Empresa no Google para a Chamma, com o link do site.
 3. Teste a velocidade em pagespeed.web.dev.
+
+## Prévias para pousadas
+
+Cada prévia fica em `previa/<nome-da-pousada>.html`, com as fotos em `previa/<nome-da-pousada>/`. A pasta `previa/` não é indexada pelo Google (`robots.txt`). Quando um endereço muda, o antigo vira uma página pequena que redireciona para o novo, para não quebrar links já enviados.
