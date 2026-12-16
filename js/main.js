@@ -121,3 +121,9 @@
   // Ano no rodapé
   $('ano').textContent = new Date().getFullYear();
 })();
+
+/* Abre a dúvida certa quando o link aponta para ela (ex.: #agente-bloqueio) */
+(function(){
+  function abrir(){var el=location.hash&&document.querySelector('details'+location.hash);if(el){el.open=true;}}
+  window.addEventListener('hashchange',abrir);abrir();
+})();
