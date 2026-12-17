@@ -169,6 +169,7 @@
   const bk = { ci: null, co: null, ad: 2, cr: 0, room: ROOMS[0], picked: false, step: 'ci' };
   const noites = () => bk.ci && bk.co ? Math.round((bk.co - bk.ci) / 864e5) : 0;
   const preco = () => PRECOS[bk.room] || 300;
+  const semPreco = (r = bk.room) => !DIRETA && !PRECOS[r];
 
   // ---- Reserva direta segura (body data-reserva="direta"): datas ocupadas, preço por noite e pagamento no site.
   // Na pousada real, a agenda e os preços vêm do motor de reservas, ligado às plataformas de reserva.
@@ -212,7 +213,7 @@
   const waLink = () => {
     const n = noites();
     const msg = (PROTO ? `Olá! Vi o protótipo do site da ${B.nome || 'pousada'} no modelo ${MODELO}.\n` : `Olá! Testei a demonstração do modelo ${MODELO} da Chamma${NOME ? ' com a ' + NOME : ''}.\n`) +
-      `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hospTxt()}\n• Valor estimado: ${money(total())}\n` +
+      `Pedido de exemplo:\n• ${bk.room}\n• Entrada: ${fmt(bk.ci)} (${dm(bk.ci)})\n• Saída: ${fmt(bk.co)} (${dm(bk.co)}), ${n} ${n > 1 ? 'noites' : 'noite'}\n• ${hospTxt()}\n` + (semPreco() ? '' : `• Valor estimado: ${money(total())}\n`) +
       `Quero um site assim para a minha pousada.`;
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
   };
@@ -277,7 +278,7 @@
       </div>
       <div class="bkc__right">
         <p class="bkc__lbl">2. Quarto</p>
-        <div class="bkc__rooms">${ROOMS.map((r) => `<button type="button" class="bkc__rm" data-r="${esc(r)}">${FOTOS[r] ? `<img src="${FOTOS[r]}" alt="" loading="lazy">` : '<i></i>'}<span><b>${esc(r)}</b><small>${money(PRECOS[r] || 300)} / noite</small></span></button>`).join('')}</div>
+        <div class="bkc__rooms">${ROOMS.map((r) => `<button type="button" class="bkc__rm" data-r="${esc(r)}">${FOTOS[r] ? `<img src="${FOTOS[r]}" alt="" loading="lazy">` : '<i></i>'}<span><b>${esc(r)}</b><small>${semPreco(r) ? 'valor sob consulta' : money(PRECOS[r] || 300) + ' / noite'}</small></span></button>`).join('')}</div>
         <p class="bkc__lbl">3. Hóspedes</p>
         <div class="bkc__guests"></div>
         <div class="bkc__sum"><div><span class="bkc__calc"></span><b class="bkc__val"></b></div>
@@ -372,12 +373,12 @@
     cals.forEach((c) => c.draw());
     // modal
     $('.bkc__t', card).textContent = bk.room;
-    $('.bkc__pr', card).textContent = `a partir de ${money(p)} por noite`;
+    $('.bkc__pr', card).textContent = semPreco() ? 'valor sob consulta' : `a partir de ${money(p)} por noite`;
     const img = $('.bkc__img', card); if (FOTOS[bk.room]) { img.src = FOTOS[bk.room]; img.hidden = false; } else img.hidden = true;
     $$('.bkc__rm', card).forEach((b) => b.classList.toggle('is-on', b.dataset.r === bk.room));
     $('.bkc__tip', card).textContent = aviso || (!bk.ci ? (DIRETA ? 'Toque no dia de entrada. Dias riscados já estão ocupados.' : 'Toque no dia de entrada.') : !bk.co ? 'Agora toque no dia de saída.' : `${n} ${n > 1 ? 'noites' : 'noite'} selecionadas.`);
-    $('.bkc__calc', card).textContent = n ? (DIRETA ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${hospTxt()}` : `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)} · ${hospTxt()}`) : 'Escolha as datas para ver o valor';
-    $('.bkc__val', card).textContent = n ? money(tot) : '';
+    $('.bkc__calc', card).textContent = n ? (DIRETA ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${hospTxt()}` : (semPreco() ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${hospTxt()}` : `${n} ${n > 1 ? 'noites' : 'noite'} × ${money(p)} · ${hospTxt()}`)) : 'Escolha as datas para ver o valor';
+    $('.bkc__val', card).textContent = n && !semPreco() ? money(tot) : '';
     if (DIRETA) $$('.bkc__rm', card).forEach((b) => {
       const r = b.dataset.r, ok = cabe(r);
       b.classList.toggle('is-busy', !ok);
@@ -393,7 +394,7 @@
       if (ci) ci.value = bk.ci ? fmt(bk.ci) : ''; if (co) co.value = bk.co ? fmt(bk.co) : '';
       if (gb) { const t = bk.ad + bk.cr; gb.textContent = `${t} ${t > 1 ? 'hóspedes' : 'hóspede'}`; gb.title = hospTxt(); }
       if (room && [...room.options].some((o) => o.value === bk.room)) room.value = bk.room;
-      if (est) est.innerHTML = aviso ? `<em class="bk__warn">${esc(aviso)}</em>` : n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${esc(bk.room)} · ${hospTxt()} · <b>${money(tot)}</b>` : `${esc(bk.room)} · a partir de ${money(p)}/noite`;
+      if (est) est.innerHTML = aviso ? `<em class="bk__warn">${esc(aviso)}</em>` : n ? `${n} ${n > 1 ? 'noites' : 'noite'} · ${esc(bk.room)} · ${hospTxt()}${semPreco() ? '' : ` · <b>${money(tot)}</b>`}` : semPreco() ? `${esc(bk.room)} · valor sob consulta` : `${esc(bk.room)} · a partir de ${money(p)}/noite`;
       if (go) { go.href = href; go.classList.toggle('is-ready', !!n); }
     });
     // quarto escolhido fica marcado na lista
