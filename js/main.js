@@ -37,11 +37,9 @@
   const $ = (id) => document.getElementById(id);
   const brl = (n) => 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR');
   const num = (id) => { const n = parseFloat($(id).value); return isNaN(n) || n < 0 ? 0 : n; };
-  const NOME = { 200: 'Chamma Essencial', 399: 'Chamma Reserva Direta' };
   const calc = () => {
-    const plano = document.querySelector('input[name="cPlano"]:checked');
-    const PRECO = plano ? Number(plano.value) : 200;
-    $('rPlano').textContent = NOME[PRECO] || 'Chamma';
+    const PRECO = 100;
+    $('rPlano').textContent = 'Assinatura Chamma';
     $('rPreco').textContent = brl(PRECO);
     const valor = num('cDiaria') * num('cNoites');
     const porReserva = valor * num('cPct') / 100;
@@ -49,7 +47,7 @@
     const saldo = mensal - PRECO;
     const top = Math.max(mensal, PRECO, 1);
     const paga = porReserva > 0 ? Math.ceil(PRECO / porReserva) : 0;
-    $('rPaga').innerHTML = paga ? `Com só <b>${paga} ${paga > 1 ? 'reservas' : 'reserva'}</b> por mês pelo site, a Chamma já se paga.` : 'Preencha a diária e a comissão para ver a conta.';
+    $('rPaga').innerHTML = paga ? `Com só <b>${paga} ${paga > 1 ? 'reservas' : 'reserva'}</b> por mês pelo site, a assinatura já se paga.` : 'Preencha a diária e a comissão para ver a conta.';
     $('rMensal').textContent = brl(mensal);
     $('rMensal2').textContent = brl(mensal);
     $('barPlat').style.width = (mensal / top * 100) + '%';
@@ -58,9 +56,7 @@
     $('rSaldo').textContent = brl(Math.abs(saldo));
     $('rNota').textContent = `Cada reserva de ${brl(valor)} deixaria ${brl(porReserva)} de comissão. ` +
       (saldo >= 0 ? 'O site se paga e ainda sobra.'
-        : PRECO === 399 && num('cReservas') < 3 ? 'Com menos de 3 reservas pagas no mês, você não paga o mês (garantia).'
-        : PRECO === 399 ? 'Nesse cenário, o plano custa mais do que a comissão que você economiza.'
-        : 'Nesse cenário, o plano custa mais do que a comissão. Se o site não gerar 10 pedidos de reserva no mês, você não paga o mês.');
+        : 'Nesse cenário, a assinatura custa mais do que a comissão. Se menos de 10 hóspedes chamarem no WhatsApp pelo site no mês, você não paga o mês.');
     $('rSaldo').parentElement.classList.toggle('is-neg', saldo < 0);
   };
   $('calcForm').addEventListener('input', calc);
