@@ -8,5 +8,5 @@ setTimeout(()=>{for(const p of ps){const f=document.createElement('figure');f.in
 i.onload=()=>{setTimeout(()=>{try{const d=i.contentDocument,w2=i.contentWindow;let t=0;const m=p.match(/^([^+]*)\+?(-?\d*)$/);const sel=m[1],off=+(m[2]||0);
 if(sel&&isNaN(+sel)){const e=d.querySelector(sel);if(e)t=e.getBoundingClientRect().top+w2.scrollY;}else t=+sel||0;t+=off;
 d.documentElement.style.scrollBehavior='auto';w2.scrollTo(0,t);d.querySelectorAll('.reveal,.rv,.up').forEach(e=>{e.classList.add('is-in','in');e.style.opacity=1;e.style.transform='none'});}catch(e){f.firstChild.textContent+=' (erro: '+e.message+')'}},800)};
-f.appendChild(i);document.body.appendChild(f);}},2500);
+f.appendChild(i);document.body.appendChild(f);}},+(q.get("d")||9000));
 </script></body></html>
