@@ -602,3 +602,4 @@ p{margin:0}
   .precos{grid-template-columns:1fr}
   .hero__ctas{grid-template-columns:1fr}
 }
+@media (max-width:700px){.so-pc{display:none}}
