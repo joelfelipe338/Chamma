@@ -209,3 +209,15 @@
 .bx-revs .rv-note{margin-top:26px}
 .bx-card .bk__note{margin-top:12px}
 .bx-seal{margin-top:28px}
+/* Celular (dez/2026): quartos em carrossel, lista compacta */
+@media (max-width:640px){
+  .bx-rooms{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px -22px 0;padding:0 22px 8px;scrollbar-width:none}
+  .bx-rooms::-webkit-scrollbar{display:none}
+  .bx-room{flex:0 0 84%;scroll-snap-align:center;gap:14px;align-items:start}
+  .js .bx-rooms .rv{opacity:1;transform:none}
+  .bx-room h3{font-size:26px;margin:4px 0 8px}
+  .bx-room__txt>p{font-size:14.5px;line-height:1.6}
+  .bx-room ul{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:12px 0 14px}
+  .bx-room li{border:1px solid var(--line);padding:4px 10px;font-size:12.5px;gap:6px}
+  .bx-room li::before{width:5px;height:5px}
+}

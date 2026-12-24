@@ -208,3 +208,5 @@
 .gx-amen span{min-width:0}
 /* Selo de reserva direta segura */
 .gx-seal{border-radius:20px}
+/* Celular (dez/2026): preço da barra fixa numa linha só */
+@media (max-width:640px){.gx-mbar div{white-space:nowrap}.gx-mbar b{white-space:nowrap}}
