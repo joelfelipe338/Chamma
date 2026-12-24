@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Larguras</title>
+<style>body{margin:0;background:#333;font:13px sans-serif;color:#fff;display:flex;gap:24px;padding:12px;align-items:flex-start}
+figure{margin:0}figcaption{margin-bottom:6px}iframe{border:0;background:#fff;display:block}</style></head>
+<body><script>
+const q=new URLSearchParams(location.search),u=q.get('u'),ws=(q.get('w')||'375,414').split(','),h=+(q.get('h')||812),a=q.get('a'),y=+(q.get('y')||0);
+for(const w of ws){const f=document.createElement('figure');f.innerHTML='<figcaption>'+w+'px</figcaption>';const i=document.createElement('iframe');i.width=w;i.height=h;i.src=u;
+i.onload=()=>{setTimeout(()=>{try{const d=i.contentDocument,w2=i.contentWindow;let t=y;if(a){const e=d.getElementById(a)||d.querySelector(a);if(e)t+=e.getBoundingClientRect().top+w2.scrollY;}w2.scrollTo(0,t);d.querySelectorAll('.reveal,.rv').forEach(e=>e.classList.add('is-in','in','is-visible'));}catch(e){f.firstChild.textContent+=' (sem acesso: '+e.message+')'}},600)};
+f.appendChild(i);document.body.appendChild(f);}
+</script></body></html>
