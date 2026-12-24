@@ -153,3 +153,20 @@
   .cx-card__grid{grid-template-columns:1fr 1fr;gap:10px}
 }
 @media (max-width:380px){.cx-card__grid{grid-template-columns:1fr}}
+/* Celular (dez/2026): grade 2x2 com texto e foto alternados, mantendo o mosaico */
+@media (max-width:640px){
+  .cx-blocks .cx-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .cx-blocks .cx-row{display:contents}
+  .cx-blocks .cx-blk{height:auto;min-height:0;border-radius:10px}
+  .cx-blocks .cx-blk--soft,.cx-blocks .cx-blk--strong{padding:18px 16px}
+  .cx-blocks .cx-blk h2{font-size:20px;line-height:1.2;margin-bottom:8px}
+  .cx-blocks .cx-blk p:not(.cx-kick){font-size:13.5px;line-height:1.5}
+  .cx-blocks .cx-kick{font-size:10.5px;margin-bottom:6px}
+  .cx-blocks .cx-link{font-size:12px;margin-top:10px}
+  .cx-blocks .cx-blk--pic{min-height:200px}
+  .cx-row--3>.cx-blk:nth-child(1){order:1}
+  .cx-row--3>.cx-blk:nth-child(2){order:2}
+  .cx-row--2>.cx-blk:nth-child(1){order:3}
+  .cx-row--3>.cx-blk:nth-child(3){order:4}
+  .cx-row--2>.cx-blk:nth-child(2){order:5;grid-column:1/-1;min-height:150px}
+}
