@@ -544,7 +544,9 @@ p{margin:0}
   .launch-pill{font-size:10.5px}
   /* Planos: compra e assinatura lado a lado */
   .rd__lead{font-size:15.5px}
-  .precos{grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;align-items:stretch}
+  .precos{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:26px;align-items:stretch}
+  .precos .rd__card{min-width:0;grid-template-columns:minmax(0,1fr)}
+  .precos .rd__card>*{min-width:0}
   .precos .rd__card{padding:18px 12px 16px;border-radius:18px;gap:10px;align-content:start}
   .precos .rd__tag{font-size:10.5px;letter-spacing:.12em}
   .precos .rd__price{font-size:40px}
@@ -558,7 +560,8 @@ p{margin:0}
   .precos .rd__fee{font-size:11.5px;line-height:1.35}
   /* Tabela de 3 colunas que cabe na tela */
   .rd__cmpwrap{margin-top:28px;overflow:visible}
-  .rd__cmp{min-width:0;font-size:13px;border-radius:16px;table-layout:fixed}
+  .rd__cmp{min-width:0;width:100%;font-size:13px;border-radius:16px;table-layout:fixed}
+  .rd__cmp th,.rd__cmp td{overflow-wrap:anywhere}
   .rd__cmp caption{font-size:20px;margin-bottom:10px}
   .rd__cmp .lg{display:none}
   .rd__cmp .sh{display:inline}
