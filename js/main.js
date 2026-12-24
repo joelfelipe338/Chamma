@@ -56,7 +56,7 @@
     $('rSaldo').textContent = brl(Math.abs(saldo));
     $('rNota').textContent = `Cada reserva de ${brl(valor)} deixaria ${brl(porReserva)} de comissão. ` +
       (saldo >= 0 ? 'O site se paga e ainda sobra.'
-        : 'Nesse cenário, a assinatura custa mais do que a comissão. Se menos de 10 hóspedes chamarem no WhatsApp pelo site no mês, você não paga o mês.');
+        : 'Nesse cenário, a assinatura custa mais do que a comissão.');
     $('rSaldo').parentElement.classList.toggle('is-neg', saldo < 0);
   };
   $('calcForm').addEventListener('input', calc);
