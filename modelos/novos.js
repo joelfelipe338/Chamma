@@ -1,6 +1,6 @@
-/* Efeitos dos modelos Refúgio e Família: menu que ganha sombra ao rolar e barra "Reservar" fixa no celular */
+/* Efeitos dos modelos Refúgio, Família e Casa: menu que ganha sombra ao rolar e barra "Reservar" fixa no celular */
 (() => {
-  const nav = document.querySelector('.rx-nav, .fx-nav'), mbar = document.querySelector('.mbar'), book = document.getElementById('reservar');
+  const nav = document.querySelector('.rx-nav, .fx-nav, .cx-nav'), mbar = document.querySelector('.mbar'), book = document.getElementById('reservar');
   let tick = false;
   const frame = () => {
     const y = scrollY, h = innerHeight;
