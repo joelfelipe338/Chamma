@@ -222,3 +222,5 @@
   .gx-rcard blockquote{font-size:15px}
   .gx-revs__hint{display:block;margin:4px 0 0;font-size:12.5px;color:#7a878a;text-align:right}
 }
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.gx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}

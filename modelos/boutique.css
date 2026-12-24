@@ -221,3 +221,6 @@
   .bx-room li{border:1px solid var(--line);padding:4px 10px;font-size:12.5px;gap:6px}
   .bx-room li::before{width:5px;height:5px}
 }
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.bx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}
+@media (max-width:640px){.bx-nav__name{font-size:13px!important;letter-spacing:.14em!important}}

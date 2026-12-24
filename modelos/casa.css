@@ -170,3 +170,5 @@
   .cx-row--3>.cx-blk:nth-child(3){order:4}
   .cx-row--2>.cx-blk:nth-child(2){order:5;grid-column:1/-1;min-height:150px}
 }
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.cx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}
