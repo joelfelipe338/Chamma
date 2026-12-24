@@ -107,6 +107,7 @@
   // no meio da página para não disputar espaço com a barra "Reservar" e o WhatsApp.
   const dsw = $('.dswitch');
   if (dsw) {
+    const dOn = $('.dswitch a.is-on'); if (dOn && dsw.scrollWidth > dsw.clientWidth) dsw.scrollLeft = dOn.offsetLeft - 8;
     const mob = matchMedia('(max-width:760px)');
     let lastY = scrollY, up = false, tk = false;
     const upd = () => {

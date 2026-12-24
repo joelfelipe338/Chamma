@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="t-rx">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo Refúgio | Demonstração Chamma</title>
+<meta name="description" content="Demonstração do modelo de site Refúgio da Chamma, para chalés e pousadas no meio da natureza, com reserva direta pelo WhatsApp.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../modelos/demo.css?v=4">
+<link rel="stylesheet" href="../modelos/refugio.css?v=1">
+<link rel="stylesheet" href="../modelos/checkout.css?v=3">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="has-demo" data-modelo="Refúgio" data-c1="#2f6b4f" data-c2="#c4623a" data-reserva="whatsapp" data-cnpj="00.000.000/0001-00 (exemplo)" data-endereco="Estrada do Rio, km 4 · Cidade/RN">
+<div class="demo" role="region" aria-label="Barra da demonstração">
+  <div class="demo__in">
+    <a class="demo__back" href="../index.html#modelos" aria-label="Voltar à Chamma"><img src="../img/logo.png" alt="" width="26" height="26"><span>Voltar à Chamma</span></a>
+    <span class="demo__label">Modelo Refúgio com reserva pelo WhatsApp · pousada fictícia, nada é cobrado</span>
+    <div class="demo__sw" role="group" aria-label="Escolha até duas cores"><span>Cores:</span><button type="button" class="sw" data-c="#1f6f8b" style="--c:#1f6f8b" aria-pressed="false" aria-label="Cor azul"></button><button type="button" class="sw" data-c="#e0a43a" style="--c:#e0a43a" aria-pressed="false" aria-label="Cor dourado"></button><button type="button" class="sw" data-c="#c4623a" style="--c:#c4623a" aria-pressed="false" aria-label="Cor terracota"></button><button type="button" class="sw" data-c="#2f6b4f" style="--c:#2f6b4f" aria-pressed="false" aria-label="Cor verde"></button><button type="button" class="sw" data-c="#1d3557" style="--c:#1d3557" aria-pressed="false" aria-label="Cor marinho"></button><button type="button" class="sw" data-c="#e76f51" style="--c:#e76f51" aria-pressed="false" aria-label="Cor coral"></button></div>
+    <button type="button" class="demo__me" id="meBtn" aria-label="Usar minha logo" aria-expanded="false" aria-controls="mePanel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 16l4-4 4 4 3-3 5 5M4 5h16v14H4zM15 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Usar minha logo</span></button>
+    <a class="demo__cta" href="https://wa.me/5584999183580?text=Ol%C3%A1%21%20Quero%20o%20modelo%20Refúgio%20para%20a%20minha%20pousada." rel="noopener">Quero este modelo</a>
+  </div>
+  <div class="me-bg" id="meBg" hidden></div>
+  <div class="me" id="mePanel" role="dialog" aria-labelledby="meT" hidden>
+    <button type="button" class="me__x" id="meX" aria-label="Fechar">×</button>
+    <p class="me__eyebrow">Demonstração do modelo Refúgio</p>
+    <p class="me__t" id="meT">Veja este site com a sua marca</p>
+    <p class="me__intro">Envie a logo da pousada: o site troca a logo e puxa as cores dela na hora.</p>
+    <label class="me__file" id="meDrop"><input type="file" id="meLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"><span class="me__fileIco" aria-hidden="true">＋</span><span id="meFileTxt">Escolher a logo</span><small>PNG, JPG ou SVG</small></label>
+    <label class="me__lbl">Nome da pousada<input type="text" id="meNome" maxlength="40" placeholder="Ex.: Pousada Mar Azul" autocomplete="off"></label>
+    <div class="me__cores">
+      <div class="me__role"><span>Cor principal</span><div class="me__opts" data-role="c1"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c1" aria-label="Escolher a cor principal"></label></div>
+      <div class="me__role"><span>Cor de destaque</span><div class="me__opts" data-role="c2"></div><label class="me__pick" title="Escolher outra cor"><input type="color" data-role="c2" aria-label="Escolher a cor de destaque"></label></div>
+      <button type="button" class="me__swap" id="meSwap">⇄ Inverter as cores</button>
+    </div>
+    <p class="me__msg" id="meMsg" role="status"></p>
+    <div class="me__row"><button type="button" class="me__clear" id="meClear">Limpar</button><button type="button" class="me__ok" id="meOk">Ver o site</button></div>
+    <p class="me__priv">A imagem fica só no seu navegador. Nada é enviado.</p>
+  </div>
+</div>
+<nav class="dswitch" aria-label="Ver outro modelo"><span>Modelo</span><a href="vitrine.html">Vitrine</a><a href="galeria.html">Galeria</a><a href="boutique.html">Boutique</a><a href="refugio.html" class="is-on" aria-current="page">Refúgio</a><a href="familia.html">Família</a></nav>
+<header class="rx-nav" id="rxNav"><div class="wrap rx-nav__in">
+  <span class="rx-nav__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="rx-nav__name pn">Recanto da Mata</span></span>
+  <nav aria-label="Seções"><a href="#natureza">A natureza</a><a href="#chales">Chalés</a><a href="#dia">Seu dia aqui</a><a href="#avaliacoes">Hóspedes</a></nav>
+  <a class="rx-btn rx-nav__cta" href="#reservar">Reservar</a>
+</div></header>
+<main>
+<section class="rx-hero">
+  <div class="wrap rx-hero__in">
+    <div class="rx-hero__txt">
+      <p class="rx-kick up">Chalés na mata · a 10 minutos da praia</p>
+      <p class="rx-name pn pn-fx up">Recanto da Mata</p>
+      <h1 class="up up2">Chalés no meio do verde, <em>longe da pressa.</em></h1>
+      <p class="rx-hero__lead up up3">Quatro chalés entre árvores, café na varanda e uma trilha que termina no rio.</p>
+      <div class="rx-hero__btns up up3"><a class="rx-btn" href="#reservar">Reservar</a><a class="rx-btn rx-btn--ghost" href="#chales">Ver os chalés</a></div>
+      <ul class="rx-hero__chips up up3"><li>4 chalés</li><li>Café na varanda</li><li>Trilha até o rio</li></ul>
+    </div>
+    <div class="rx-hero__pic up up2">
+      <div class="rx-arch"><img class="ph-img" src="fotos/jardim-vertical.webp" alt="Jardim tropical em volta dos chalés" decoding="async"></div>
+      <div class="rx-hero__mini"><img class="ph-img" src="fotos/varanda-vertical.webp" alt="Varanda com rede" decoding="async"></div>
+      <span class="rx-hero__leaf" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 56C10 28 28 10 56 8c-2 28-20 46-48 48z"/><path d="M8 56L40 24"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="rx-sec rx-nat" id="natureza"><div class="wrap">
+  <p class="rx-kick rv">A natureza</p>
+  <h2 class="rx-h2 rv">Aqui o relógio anda <em>mais devagar</em></h2>
+  <ul class="rx-feats">
+    <li class="rv" style="--d:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l5-9 4 6 3-4 4 7z"/><circle cx="16" cy="6" r="2.2"/></svg><h3>Trilha até o rio</h3><p>20 minutos de caminhada leve, com sombra o caminho todo.</p></li>
+    <li class="rv" style="--d:100ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 4-6 6-6 10a6 6 0 0 0 12 0c0-4-3-6-6-10z"/><path d="M12 13v8"/></svg><h3>Silêncio de verdade</h3><p>Só se ouve o vento nas árvores e os pássaros de manhã.</p></li>
+    <li class="rv" style="--d:200ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M17 3v3M15.5 4.5h3"/></svg><h3>Céu estrelado</h3><p>Longe das luzes da cidade, a noite fica cheia de estrelas.</p></li>
+    <li class="rv" style="--d:300ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><circle cx="12" cy="8" r="3.5"/></svg><h3>Praia pertinho</h3><p>A 10 minutos de carro, para quem quer mar no mesmo dia.</p></li>
+  </ul>
+</div></section>
+
+<section class="rx-band" aria-label="A pousada à noite"><img class="ph-img" src="fotos/fachada-noite.webp" alt="Os chalés iluminados à noite" loading="lazy" decoding="async"><div class="wrap rx-band__in rv"><p>“Chegue com pressa, vá embora sem ela.”</p></div></section>
+
+<section class="rx-sec rx-chales" id="chales"><div class="wrap">
+  <div class="rx-head"><div><p class="rx-kick rv">Os chalés</p><h2 class="rx-h2 rv">Escolha o seu <em>canto na mata</em></h2></div><p class="rv">Todos com ar-condicionado, enxoval de algodão e café da manhã na diária.</p></div>
+  <div class="rx-chales__list">
+    <article class="rx-chale rv" style="--d:0ms">
+      <div class="rx-chale__img"><div class="rc" data-nome="Chalé Bromélia" data-fotos="fotos/quarto-duplo.webp,fotos/quarto-varanda.webp,fotos/cafe-da-manha.webp"><div class="rc__track"><img class="ph-img rc__i is-on" src="fotos/quarto-duplo.webp" alt="Chalé Bromélia, foto 1" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/quarto-varanda.webp" alt="Chalé Bromélia, foto 2" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/cafe-da-manha.webp" alt="Chalé Bromélia, foto 3" loading="lazy" decoding="async"></div><button type="button" class="rc__nav rc__prev" aria-label="Foto anterior">‹</button><button type="button" class="rc__nav rc__next" aria-label="Próxima foto">›</button><button type="button" class="rc__zoom" aria-label="Ver todas as fotos do quarto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rc__count">1/3</span></button><div class="rc__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div></div><span class="rx-chale__tag">a partir de <b>R$ 280</b></span></div>
+      <div class="rx-chale__b"><h3>Chalé Bromélia</h3><p>Cama de casal, janela para a mata e chuveiro quente para depois da trilha.</p><ul><li>Até 2 pessoas</li><li>Ar-condicionado</li><li>Frigobar</li></ul>
+        <a class="rx-btn rx-btn--line" href="#reservar" data-room="Chalé Bromélia">Reservar este chalé</a></div>
+    </article><article class="rx-chale rv" style="--d:120ms">
+      <div class="rx-chale__img"><div class="rc" data-nome="Chalé Ipê" data-fotos="fotos/quarto-varanda.webp,fotos/quarto-duplo.webp,fotos/varanda-vertical.webp"><div class="rc__track"><img class="ph-img rc__i is-on" src="fotos/quarto-varanda.webp" alt="Chalé Ipê, foto 1" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/quarto-duplo.webp" alt="Chalé Ipê, foto 2" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/varanda-vertical.webp" alt="Chalé Ipê, foto 3" loading="lazy" decoding="async"></div><button type="button" class="rc__nav rc__prev" aria-label="Foto anterior">‹</button><button type="button" class="rc__nav rc__next" aria-label="Próxima foto">›</button><button type="button" class="rc__zoom" aria-label="Ver todas as fotos do quarto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rc__count">1/3</span></button><div class="rc__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div></div><span class="rx-chale__tag">a partir de <b>R$ 340</b></span></div>
+      <div class="rx-chale__b"><h3>Chalé Ipê</h3><p>Varanda com rede de frente para o jardim. O mais pedido por casais.</p><ul><li>Até 2 pessoas</li><li>Varanda com rede</li><li>Ar-condicionado</li></ul>
+        <a class="rx-btn rx-btn--line" href="#reservar" data-room="Chalé Ipê">Reservar este chalé</a></div>
+    </article><article class="rx-chale rv" style="--d:240ms">
+      <div class="rx-chale__img"><div class="rc" data-nome="Chalé Família" data-fotos="fotos/quarto-familia.webp,fotos/quarto-duplo.webp,fotos/jardim-vertical.webp"><div class="rc__track"><img class="ph-img rc__i is-on" src="fotos/quarto-familia.webp" alt="Chalé Família, foto 1" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/quarto-duplo.webp" alt="Chalé Família, foto 2" loading="lazy" decoding="async"><img class="ph-img rc__i" src="fotos/jardim-vertical.webp" alt="Chalé Família, foto 3" loading="lazy" decoding="async"></div><button type="button" class="rc__nav rc__prev" aria-label="Foto anterior">‹</button><button type="button" class="rc__nav rc__next" aria-label="Próxima foto">›</button><button type="button" class="rc__zoom" aria-label="Ver todas as fotos do quarto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="rc__count">1/3</span></button><div class="rc__dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i></div></div><span class="rx-chale__tag">a partir de <b>R$ 420</b></span></div>
+      <div class="rx-chale__b"><h3>Chalé Família</h3><p>Dois ambientes e espaço para a família toda dormir bem.</p><ul><li>Até 4 pessoas</li><li>Dois ambientes</li><li>Ar-condicionado</li></ul>
+        <a class="rx-btn rx-btn--line" href="#reservar" data-room="Chalé Família">Reservar este chalé</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="rx-sec rx-dia" id="dia"><div class="wrap">
+  <p class="rx-kick rv">Seu dia aqui</p>
+  <h2 class="rx-h2 rv">Do café na varanda <em>ao céu estrelado</em></h2>
+  <ol class="rx-tl">
+    <li class="rv"><span class="rx-tl__h">7h</span><div class="rx-tl__img"><img class="ph-img" src="fotos/cafe-da-manha.webp" alt="Café da manhã" loading="lazy" decoding="async"></div><div class="rx-tl__t"><h3>Café na varanda</h3><p>Frutas do pomar, tapioca e bolo saindo do forno.</p></div></li>
+    <li class="rv"><span class="rx-tl__h">10h</span><div class="rx-tl__img"><img class="ph-img" src="fotos/praia-principal.webp" alt="Praia perto da pousada" loading="lazy" decoding="async"></div><div class="rx-tl__t"><h3>Trilha ou praia</h3><p>Rio pela trilha ou mar a 10 minutos. A gente indica o melhor horário.</p></div></li>
+    <li class="rv"><span class="rx-tl__h">16h</span><div class="rx-tl__img"><img class="ph-img" src="fotos/varanda-vertical.webp" alt="Rede na varanda" loading="lazy" decoding="async"></div><div class="rx-tl__t"><h3>Rede e leitura</h3><p>A varanda de cada chalé tem rede e vista para o jardim.</p></div></li>
+    <li class="rv"><span class="rx-tl__h">19h</span><div class="rx-tl__img"><img class="ph-img" src="fotos/por-do-sol.webp" alt="Pôr do sol" loading="lazy" decoding="async"></div><div class="rx-tl__t"><h3>Fim de tarde e estrelas</h3><p>Pôr do sol no mirante e noite tranquila em volta da fogueira.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="rx-sec rx-revs" id="avaliacoes"><div class="wrap">
+  <div class="rx-head"><div><p class="rx-kick rv">Hóspedes</p><h2 class="rx-h2 rv">Quem veio, <em>quer voltar</em></h2></div><div class="rx-score rv"><b>4,9</b><span class="rv-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><small>Nota média dos hóspedes</small></div></div>
+  <div class="rx-revs__grid"><figure class="rx-rev rv" style="--d:0ms"><span class="rv-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><blockquote>Acordar com o barulho dos pássaros e tomar café na varanda não tem preço. O chalé é impecável.</blockquote><figcaption><i>J</i><span><b>Juliana</b><small>Casal · avaliação de exemplo</small></span></figcaption></figure><figure class="rx-rev rv" style="--d:120ms"><span class="rv-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><blockquote>As crianças amaram a trilha até o rio, e à noite o céu fica cheio de estrelas. Voltaremos!</blockquote><figcaption><i>R</i><span><b>Rafael</b><small>Família · avaliação de exemplo</small></span></figcaption></figure><figure class="rx-rev rv" style="--d:240ms"><span class="rv-stars" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><blockquote>Silêncio de verdade e atendimento atencioso. Pedi a reserva pelo WhatsApp e foi tudo muito rápido.</blockquote><figcaption><i>P</i><span><b>Patrícia</b><small>Viagem sozinha · avaliação de exemplo</small></span></figcaption></figure></div>
+  <p class="rv-note rv">Avaliações de exemplo. No site de verdade entram as avaliações reais da pousada.</p>
+</div></section>
+
+<section class="rx-sec rx-book" id="reservar"><div class="wrap rx-book__in">
+  <div class="rx-book__txt rv">
+    <p class="rx-kick">Reservas</p>
+    <h2 class="rx-h2">Reserve direto <em>com a gente</em></h2>
+    <p>Escolha as datas e o chalé, veja o valor estimado e mande o pedido pronto no WhatsApp. A gente confirma tudo na conversa.</p>
+    <p class="rx-loc">Estrada do Rio, km 4 · Cidade/RN<br>Rio <b>1,2 km</b> · Praia <b>8 km</b> · Aeroporto <b>45 km</b></p>
+  </div>
+  <form class="rx-card bk rv" aria-label="Pedir reserva">
+    <div class="rx-card__grid"><label class="f-date">Entrada<input type="text" name="ci" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-date">Saída<input type="text" name="co" readonly placeholder="Escolher data" inputmode="none"></label>
+<label class="f-pax">Hóspedes<select name="pax"><option>1 hóspede</option><option selected>2 hóspedes</option><option>3 hóspedes</option><option>4 hóspedes</option><option>5 ou mais</option></select></label>
+<label>Quarto<select name="room"><option data-price="280">Chalé Bromélia</option><option data-price="340">Chalé Ipê</option><option data-price="420">Chalé Família</option></select></label></div>
+    <div class="bk__est"><span></span></div>
+    <a class="rx-btn rx-btn--full bk__go" href="#">Pedir reserva pelo WhatsApp</a>
+  </form>
+</div></section>
+
+<section class="rx-sec rx-faq"><div class="wrap rx-faq__in">
+  <div class="rv"><p class="rx-kick">Antes de vir</p><h2 class="rx-h2">Perguntas <em>frequentes</em></h2></div>
+  <div class="rx-faq__list rv"><details><summary>Qual o horário de check-in e check-out?</summary><p>Check-in a partir das 14h e check-out até as 12h. Precisa de outro horário? É só avisar no WhatsApp.</p></details><details><summary>O café da manhã está incluso?</summary><p>Sim, servido na varanda todos os dias, com frutas, tapioca, bolo caseiro e café passado na hora.</p></details><details><summary>Como é o acesso?</summary><p>A estrada é de terra nos últimos 2 km, tranquila para qualquer carro. Mandamos a localização certinha pelo WhatsApp.</p></details><details><summary>Tem sinal de celular e Wi-Fi?</summary><p>Tem Wi-Fi na área comum e nos chalés. O sinal de celular varia conforme a operadora.</p></details><details><summary>Como faço para reservar?</summary><p>Escolha as datas e o chalé aqui no site e toque em reservar. O pedido chega pronto no nosso WhatsApp, e a gente confirma a disponibilidade e o pagamento na conversa.</p></details></div>
+</div></section>
+</main>
+<footer class="rx-foot"><div class="wrap">
+  <div class="rx-foot__brand"><button type="button" class="logo-ph" aria-label="Colocar a sua logo">Sua logo</button><span class="pn">Recanto da Mata</span></div>
+  <p>Estrada do Rio, km 4 · Cidade/RN</p>
+  <p>Recanto da Mata Ltda · CNPJ 00.000.000/0001-00 (exemplo)</p>
+  <p class="rx-foot__note">Pousada fictícia, criada para demonstração. Site feito pela <a href="../index.html">Chamma</a>.</p>
+</div></footer>
+<div class="mbar rx-mbar"><a href="#reservar" class="rx-btn rx-btn--full">Reservar</a></div>
+<a class="wa-float" href="https://wa.me/5584999183580?text=Ol%C3%A1%21%20Vi%20a%20demonstra%C3%A7%C3%A3o%20do%20modelo%20Ref%C3%BAgio%20da%20Chamma." rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.5-.4z"/></svg></a>
+<script src="../modelos/checkout.js?v=3" defer></script>
+<script src="../modelos/demo.js?v=6" defer></script>
+<script src="../modelos/novos.js?v=1" defer></script>
+</body>
+</html>

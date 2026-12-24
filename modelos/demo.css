@@ -674,3 +674,10 @@ form.bk.flash{animation:flash .9s}
 @media (max-width:980px){.t-gx .dmenu-btn,.t-bx .dmenu-btn{display:flex}.t-bx .bx-nav .wrap{grid-template-columns:1fr auto auto}}
 @media (max-width:640px){.t-bx .bx-nav .wrap{grid-template-columns:1fr auto}}
 .t-gx .dmenu-btn{color:var(--adeep,#17262b)}
+
+/* Seletor de modelos com 5 opções: no celular ele rola de lado e não encosta no botão do WhatsApp */
+@media (max-width:760px){
+  .dswitch,.t-vx .dswitch,.t-gx .dswitch,.t-bx .dswitch,.t-rx .dswitch,.t-fx .dswitch{max-width:calc(100% - 96px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .dswitch::-webkit-scrollbar{display:none}
+  .dswitch a{flex:none}
+}
