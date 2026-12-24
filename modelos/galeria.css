@@ -210,3 +210,17 @@
 .gx-seal{border-radius:20px}
 /* Celular (dez/2026): preço da barra fixa numa linha só */
 @media (max-width:640px){.gx-mbar div{white-space:nowrap}.gx-mbar b{white-space:nowrap}}
+/* Celular (dez/2026): avaliações em carrossel para o lado */
+.gx-revs__hint{display:none}
+@media (max-width:760px){
+  .gx-revs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+  .gx-revs::-webkit-scrollbar{display:none}
+  .gx-rcard{flex:0 0 82%;scroll-snap-align:center}
+  .gx-rcard:hover{transform:none}
+  .js .gx-revs .rv{opacity:1;transform:none}
+  .gx-rcard:first-child blockquote{font-size:18px}
+  .gx-rcard blockquote{font-size:15px}
+  .gx-revs__hint{display:block;margin:4px 0 0;font-size:12.5px;color:#7a878a;text-align:right}
+}
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.gx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}

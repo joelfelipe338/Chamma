@@ -233,3 +233,5 @@
 /* Selo de reserva direta segura */
 .vx-seal{margin-top:18px}
 @media (min-width:821px){.vx-seal ul{grid-template-columns:1fr 1fr;column-gap:22px}}
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.vx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}

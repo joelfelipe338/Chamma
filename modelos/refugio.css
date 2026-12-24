@@ -171,3 +171,5 @@
   .rx-head{margin-bottom:28px}
 }
 @media (max-width:380px){.rx-card__grid{grid-template-columns:1fr}}
+/* Celular (dez/2026): nome da pousada inteiro no topo, em até duas linhas */
+@media (max-width:640px){.rx-nav__name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;min-width:0;line-height:1.12!important;font-size:18px!important}}
