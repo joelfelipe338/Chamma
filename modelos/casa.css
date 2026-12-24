@@ -58,7 +58,9 @@
 .cx-blk--strong .cx-kick{opacity:.85}
 .cx-blk h2{font-size:clamp(28px,2.8vw,38px);line-height:1.15;margin-bottom:16px}
 .cx-blk p:not(.cx-kick){margin:0;font-size:16px;line-height:1.6}
-.cx-blk--pic img{width:100%;height:100%;object-fit:cover;display:block}
+.cx-blk--pic{position:relative}
+.cx-blk--pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cx-row--2 .cx-blk{min-height:0;height:clamp(240px,28vw,380px)}
 
 /* Depoimento */
 .cx-quote{padding:clamp(56px,7vw,90px) 0 clamp(40px,5vw,60px);text-align:center}
@@ -146,7 +148,7 @@
   .cx-row--3,.cx-row--2{grid-template-columns:1fr}
   .cx-row--3 .cx-blk--pic{grid-row:auto}
   .cx-blk{min-height:0}
-  .cx-blk--pic{height:260px}
+  .cx-blk--pic,.cx-row--2 .cx-blk{height:240px}
   .cx-head{margin-bottom:28px}
   .cx-card__grid{grid-template-columns:1fr 1fr;gap:10px}
 }
